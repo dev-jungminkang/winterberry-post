@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>꽃 편지 도착 — Winterberry Post</title>
-<meta name="description" content="시들지 않는 겨울 꽃 편지. 눌러서 열기." />
-<meta property="og:title" content="꽃 편지 도착" />
-<meta property="og:description" content="시들지 않는 겨울 꽃 한 다발. 눌러서 열기." />
+<meta name="description" content="A winter flower letter that never wilts. Tap to open." />
+<meta property="og:title" content="A flower letter for you" />
+<meta property="og:description" content="A winter bouquet that never wilts. Tap to open." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Winterberry Post" />
 <meta property="og:image" content="https://dev-jungminkang.github.io/winterberry-post/assets/og-letter.jpg" />
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=46" />
+<link rel="stylesheet" href="letter.css?v=48" />
 <style>
   body { overflow: hidden; }
   body.is-open { overflow: auto; }
@@ -72,7 +72,7 @@
 
   /* 편지를 열면: 꽃잎 대신 고운 눈이 천천히 내리고, 꽃다발 뒤에 따뜻한 빛이 한 번 번진다 */
   .snow { position: fixed; top: -4vh; z-index: 2; width: var(--sz); height: var(--sz); border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); filter: blur(.3px); opacity: 0;
+    background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); opacity: 0;
     animation: snow var(--dur) cubic-bezier(.35,0,.65,1) var(--delay) forwards; }
   @keyframes snow {
     0% { opacity: 0; transform: translate(0, 0); }
@@ -91,7 +91,7 @@
   .invalid h1 { font-family: var(--ko-serif); font-weight: 400; font-size: 24px; }
   .invalid p { color: var(--muted); font-size: 14px; }
 </style>
-  <script src="js/i18n.js?v=3"></script>
+  <script src="js/i18n.js?v=6"></script>
 </head>
 <body>
   <header class="bar">

@@ -535,10 +535,11 @@ section { position: relative; }
 .mini__empty { position: absolute; inset: auto 0 72% 0; text-align: center; font: 400 13px var(--ko); color: rgba(244,239,230,.45); margin: 0; }
 .mini__stem { position: absolute; left: 50%; bottom: 6%; width: 70%; transform-origin: 50% 100%; pointer-events: none;
   transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1));
-  filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); transition: transform .8s cubic-bezier(.25,.1,.25,1), opacity .5s, filter .5s;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); transition: transform .8s cubic-bezier(.25,.1,.25,1), opacity .5s;
   animation: miniBloom 1.4s cubic-bezier(.25,.1,.25,1) both; }
-.mini__stem.is-out { opacity: 0; filter: blur(6px); }
-@keyframes miniBloom { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0) drop-shadow(0 14px 18px rgba(0,0,0,.45)); } }
+.mini__stem.is-out { opacity: 0; }
+/* 아이폰 사파리는 이미지의 blur 필터 애니메이션을 흰 사각형으로 그린다: 투명도만 움직인다 */
+@keyframes miniBloom { from { opacity: 0; } to { opacity: 1; } }
 .mini__picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 2px; width: min(560px, 94vw); }
 .mini__role { display: grid; justify-items: center; align-content: start; gap: 2px; }
 .mini__role > p { margin: 0 0 4px; font: 500 10px var(--ko); letter-spacing: .04em; color: rgba(244,239,230,.4); }
@@ -548,7 +549,11 @@ section { position: relative; }
 .mini__picks button:hover { color: #f4efe6; }
 .mini__picks button:hover img { transform: translateY(-3px); }
 .mini__picks button[aria-pressed="true"] { color: #f4efe6; font-weight: 600; }
-.mini__picks button[aria-pressed="true"] span::before { content: "· "; color: #d6dae0; }
+/* 이름은 늘 두 줄 높이: 한 줄·두 줄 이름이 섞여도 아래 칸이 같은 높이에서 시작한다 */
+.mini__picks button { position: relative; }
+.mini__picks span { display: block; min-height: 2.5em; line-height: 1.25; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+/* 고른 표시는 글자 앞 점 대신 그림 위 작은 점: 글자가 밀려 줄이 바뀌지 않게 */
+.mini__picks button[aria-pressed="true"]::after { content: ""; position: absolute; top: 4px; left: calc(50% + 20px); width: 5px; height: 5px; border-radius: 50%; background: #d9b46a; }
 .mini__picks button:disabled { opacity: .3; cursor: default; }
 .mini__count { margin: 0; font: 400 11px var(--sans); letter-spacing: .12em; color: rgba(244,239,230,.45); }
 .mini__go { font: 400 14px var(--ko); color: var(--lime); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: opacity .3s; }
@@ -564,3 +569,12 @@ section { position: relative; }
 
 /* 영문판: 한글 이름 줄은 영어 이름과 겹치므로 숨긴다 */
 html[lang="en"] .herb-info__ko, html[lang="en"] .eyebrow--ko:empty { display: none; }
+
+/* 휴대폰: 도감 탭 다섯 개를 한 줄에. 영어 이름이 길어 줄이 넘어가던 것 */
+@media (max-width: 520px) {
+  .herb-tabs { flex-wrap: nowrap; gap: 0 11px; width: 100%; padding: 0 4vw; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+  .herb-tabs::-webkit-scrollbar { display: none; }
+  .herb-tabs button { flex: none; font-size: 13px; white-space: nowrap; }
+  .herb-tabs button small { margin-left: 3px; }
+  .mini__role > p { letter-spacing: 0; white-space: nowrap; }
+}

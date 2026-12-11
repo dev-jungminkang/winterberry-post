@@ -51,12 +51,12 @@ a { color: inherit; }
 .bouquet .tie--img { width: 30%; }
 .bouquet .tie--img img { width: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
 .bouquet.is-anim .wrap { animation: tieIn 1.2s cubic-bezier(.25,.1,.25,1) both; }
-/* 꽃이 피는 모션: 튀어나오지 않고, 흐릿하게 번지며 제자리에 천천히 맺힌다 */
+/* 꽃이 피는 모션: 튀어나오지 않고, 제자리에서 천천히 떠오르듯 맺힌다 (blur 필터는 아이폰에서 흰 사각형이 되어 쓰지 않는다) */
 .bouquet.is-anim .stem { animation: bloom 1.6s cubic-bezier(.25,.1,.25,1) both; }
 .bouquet.is-anim .tie { animation: tieIn .6s ease both; }
 @keyframes bloom {
-  from { opacity: 0; filter: blur(8px) drop-shadow(0 14px 18px rgba(0,0,0,0)); transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--y) + 2.5%)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(calc(var(--s) * .97)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
-  to { opacity: 1; filter: blur(0) drop-shadow(0 14px 18px rgba(0,0,0,.45)); transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
+  from { opacity: 0; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--y) + 2.5%)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(calc(var(--s) * .97)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
+  to { opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
 }
 @keyframes tieIn { from { opacity: 0; transform: translateX(-50%) translateY(4%) scale(.96); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
 /* 센터피스 화분: 화분 테두리에서 꽃이 넓고 낮게 퍼진다 */
@@ -114,6 +114,7 @@ a { color: inherit; }
 .bouquet .tie--ring.tie--hang { top: calc(50% + 26cqw); transform: translateX(-50%); width: 17%; }
 .bouquet[data-rule="ring"].is-anim .tie--ring.tie--hang { animation-name: tieIn; }
 .bouquet:empty::after, .bouquet.is-empty::after { content: "꽃 고르기"; position: absolute; inset: 0; display: grid; place-content: center; font-family: var(--ko-serif); color: var(--muted); }
+html[lang="en"] .bouquet:empty::after, html[lang="en"] .bouquet.is-empty::after { content: "Pick flowers below"; }
 
 /* 편지 카드 */
 .note { position: relative; border-radius: 6px; padding: 26px 24px 22px; box-shadow: 0 30px 60px rgba(0,0,0,.55); }

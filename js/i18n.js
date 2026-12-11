@@ -1,5 +1,5 @@
 /* Winterberry Post — 영문판
-   언어: ?lang=en|ko → 저장해 둔 선택 → 브라우저 언어(한국어가 아니면 영어)
+   언어: ?lang=en|ko → 저장해 둔 선택 → 영어(기본)
    영어일 때 화면의 한국어 글자를 사전으로 바꾼다. 나중에 생기는 글자도 지켜보며 바꾼다.
    보내는 사람이 쓴 이름·메시지는 건드리지 않는다. */
 (() => {
@@ -8,7 +8,7 @@
   if (q === "en" || q === "ko") { try { localStorage.setItem("wp-lang", q); } catch (_) {} }
   let saved = null;
   try { saved = localStorage.getItem("wp-lang"); } catch (_) {}
-  const lang = q === "en" || q === "ko" ? q : saved || ((navigator.language || "ko").toLowerCase().startsWith("ko") ? "ko" : "en");
+  const lang = q === "en" || q === "ko" ? q : saved || "en"; // 영어가 기본. 한국어는 직접 고른 사람만
   WP.lang = lang;
   document.documentElement.lang = lang;
 
@@ -37,7 +37,7 @@
     "소재 묶음": "Material groups",
     "이전": "Previous",
     "다음": "Next",
-    "이 소재로 꽃다발 만들기 →": "Make a bouquet with this →",
+    "이 소재로 만들기 →": "Start with this →",
     "올해 가장 고마웠던 사람에게": "For the person who warmed your year the most,",
     "시들지 않는 꽃 한 다발.": "a bouquet that never wilts.",
     "무료로 꽃 편지 보내기": "Send a flower letter for free",
@@ -75,6 +75,7 @@
     "미리 열어 보기": "Preview as recipient",
     "편지 링크": "Letter link",
     "편지 링크 만들기": "Create letter link",
+    "완성하기 →": "Finish →",
     "복사": "Copy",
     "복사됨": "Copied",
     "공유하기": "Share",
@@ -302,8 +303,11 @@
     a.href = u.search + u.hash; a.textContent = en ? "한국어" : "EN"; // 상대 주소: 하위 경로에서도 같은 페이지
     a.setAttribute("aria-label", en ? "한국어로 보기" : "View in English");
     const st = document.createElement("style");
-    st.textContent = ".lang-switch{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));right:max(14px,4vw);transform:translateY(46px);font:500 11px/1 Archivo,Pretendard,sans-serif;letter-spacing:.14em;color:rgba(244,239,230,.6);text-decoration:none;padding:8px 4px}.lang-switch:hover{color:#f4efe6}";
-    document.head.appendChild(st); document.body.appendChild(a);
+    st.textContent = ".lang-switch{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));right:max(14px,4vw);transform:translateY(46px);font:500 11px/1 Archivo,Pretendard,sans-serif;letter-spacing:.14em;color:rgba(244,239,230,.6);text-decoration:none;padding:8px 4px}.lang-switch:hover{color:#f4efe6}.lang-switch--bar{position:static;transform:none;padding:10px 4px}";
+    document.head.appendChild(st);
+    // 만들기·받는 화면은 위쪽 바 오른쪽 칸에 넣는다(내용을 가리지 않게)
+    const slot = document.querySelector("header.bar .bar__right");
+    if (slot) { a.classList.add("lang-switch--bar"); slot.appendChild(a); } else document.body.appendChild(a);
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
 })();
