@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
 
@@ -64,14 +64,25 @@
         링크로 보내는 크리스마스 꽃 편지
       </p>
       <div class="hero__cta reveal">
-        <a class="pill pill--solid" href="create.html">무료로 꽃 편지 보내기</a>
-        <a class="pill pill--ghost" href="letter.html">받는 화면 보기</a>
+        <a class="hero__peek" href="letter.html">받는 화면 보기 →</a>
       </div>
       <img class="float float--anth" src="assets/anthurium.webp?v=17" alt="" data-depth="30" />
       <svg class="ribbon" viewBox="0 0 120 40" data-depth="24" aria-hidden="true">
         <path id="ribbonPath" d="" />
         <circle id="ribbonHead" r="3.2" />
       </svg>
+    </section>
+
+    <!-- 0-1. 미니 만들기: 꽃을 눌러 그 자리에서 담아 보고, 이어서 만들기 화면으로 -->
+    <section class="mini" id="mini">
+      <p class="eyebrow reveal">TRY A FEW STEMS</p>
+      <h2 class="mini__title reveal">한 송이씩, 먼저 꽂아 보기</h2>
+      <div class="mini__stage" id="miniStage" aria-live="polite">
+        <p class="mini__empty" id="miniEmpty">아래 꽃을 누르면 여기에 꽂힙니다</p>
+      </div>
+      <div class="mini__picks" id="miniPicks" role="group" aria-label="꽃 고르기"></div>
+      <p class="mini__count" id="miniCount">최대 5송이</p>
+      <a class="mini__go" id="miniGo" href="create.html?a=bare" aria-disabled="true">이어서 꾸미기 →</a>
     </section>
 
     <!-- 1-0. 엽서 더미 -->
@@ -248,6 +259,6 @@
 
   <script src="js/materials.js?v=34"></script>
   <script src="js/info.js?v=4"></script>
-  <script src="main.js?v=28"></script>
+  <script src="main.js?v=42"></script>
 </body>
 </html>

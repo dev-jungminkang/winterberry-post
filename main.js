@@ -324,6 +324,87 @@
   $("#next").addEventListener("click", () => go(current + 1));
   pickGroup(group);
 
+  /* ───── 미니 만들기: 고른 꽃을 역할별 자리에 담는다 (만들기 화면과 같은 자리 표의 일부) ───── */
+  {
+    const stage = $("#miniStage"), picksEl = $("#miniPicks");
+    // 역할마다 두 가지씩
+    const POOL = [["green", ["nf", "sx"]], ["focal", ["ro", "ps"]], ["second", ["ra", "tu"]], ["filler", ["wx", "bb"]], ["accent", ["wb", "na"]]];
+    // 고른 수에 맞춘 구도: 그린이 바깥, 메인 꽃이 가운데, 열매가 앞
+    const LAYOUT = [
+      [],
+      [[0, -4, 0, 1, 10]],
+      [[-7, -2, -8, 0.95, 8], [7, -5, 7, 0.95, 9]],
+      [[-10, 1, -13, 0.92, 6], [10, 0, 12, 0.9, 7], [0, -9, 0, 0.98, 10]],
+      [[-12, 3, -16, 0.9, 4], [12, 3, 16, 0.9, 4], [-4, -9, -3, 0.96, 10], [6, -1, 6, 0.86, 12]],
+      [[-13, 4, -18, 0.88, 3], [13, 4, 18, 0.88, 3], [-3, -10, -3, 0.95, 10], [8, -3, 8, 0.86, 11], [-7, 2, -6, 0.8, 12]],
+    ];
+    const ORDER = ["green", "filler", "second", "focal", "accent"];
+    const SIZE = { eu: 0.72, ra: 0.6, sx: 1.15 }; // 그림이 크게 그려진 소재는 줄인다
+    const HANG = { sx: [16, 12, 6, 1, 5] }; // 줄기는 가운데 곁, 덩굴은 오른쪽 앞으로 흘러내린다
+    const SPREAD = { bare: { x: 1, r: 1, y: 0 }, bouquet: { x: 1, r: 1, y: 0 }, vase: { x: 0.8, r: 0.8, y: 0 }, centerpiece: { x: 1, r: 1.1, y: 8 } };
+    const BASES = { bouquet: "assets/m/black-wrap.webp", vase: "assets/m/vase-black-long.webp", centerpiece: "assets/m/bowl-compote-silver.webp" };
+    const kind = "bare"; // 그릇 없이 꽃만
+    const MAX = 5, mat = (id) => (window.WP && WP.material ? WP.material(id) : null);
+    let picked = [];
+    const stems = new Map();
+    const place = () => {
+      const K = SPREAD[kind];
+      const rank = (id) => { const k = ORDER.indexOf(mat(id).role); return k < 0 ? 4 : k; };
+      // 늘어지는 소재는 정해 둔 자리(오른쪽 아래로 흘러내림), 나머지는 남은 수에 맞춘 구도
+      const rest = [...picked].filter((id) => !HANG[id]).sort((a, b) => rank(a) - rank(b));
+      const R = LAYOUT[rest.length];
+      const set = (id, [x, y, r, sc, z], fx) => {
+        const el = stems.get(id);
+        el.style.setProperty("--x", (x * K.x).toFixed(1) + "%"); el.style.setProperty("--y", y + K.y + "%");
+        el.style.setProperty("--r", (r * K.r).toFixed(1) + "deg"); el.style.setProperty("--s", (sc * (SIZE[id] || 1)).toFixed(2)); el.style.setProperty("--fx", fx);
+        el.style.zIndex = z;
+      };
+      rest.forEach((id, n) => set(id, R[n], R[n][0] > 2 ? -1 : 1));
+      picked.filter((id) => HANG[id]).forEach((id) => set(id, HANG[id], 1));
+      $("#miniEmpty").hidden = picked.length > 0;
+      $("#miniCount").textContent = picked.length ? `${picked.length} / ${MAX}송이` : `최대 ${MAX}송이`;
+      const go = $("#miniGo");
+      go.href = `create.html?a=${kind}` + (picked.length ? "&b=" + picked.join(",") : "");
+      go.setAttribute("aria-disabled", String(!picked.length));
+      picksEl.querySelectorAll("button").forEach((b) => {
+        const on = picked.includes(b.dataset.id);
+        b.setAttribute("aria-pressed", on);
+        b.disabled = !on && picked.length >= MAX;
+      });
+    };
+    const toggle = (id) => {
+      if (picked.includes(id)) {
+        picked = picked.filter((p) => p !== id);
+        const el = stems.get(id); stems.delete(id);
+        el.classList.add("is-out"); setTimeout(() => el.remove(), 600);
+      } else if (picked.length < MAX) {
+        picked.push(id);
+        const img = document.createElement("img");
+        img.className = "mini__stem"; img.alt = mat(id).ko; img.src = mat(id).src;
+        const lift = () => { const k = img.naturalHeight / img.naturalWidth; if (k > 1.1) img.style.setProperty("--lift", ((1 - 1 / k) * 85).toFixed(1) + "%"); };
+        img.complete ? lift() : img.addEventListener("load", lift, { once: true });
+        stems.set(id, img); stage.appendChild(img);
+      }
+      place();
+    };
+    const ROLE_KO = { green: "그리너리", focal: "메인 꽃", second: "서브 꽃", filler: "필러", accent: "포인트" };
+    POOL.forEach(([role, ids]) => {
+      const col = document.createElement("div");
+      col.className = "mini__role";
+      col.innerHTML = `<p>${ROLE_KO[role]}</p>`;
+      ids.filter(mat).forEach((id) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.id = id;
+        b.innerHTML = `<img src="${mat(id).src}" alt="" loading="lazy" decoding="async"><span>${mat(id).ko}</span>`;
+        b.addEventListener("click", () => toggle(id));
+        col.appendChild(b);
+      });
+      picksEl.appendChild(col);
+    });
+    $("#miniGo").addEventListener("click", (e) => { if (!picked.length) e.preventDefault(); });
+    place();
+  }
+
   /* ───── 책 언어 탭 ───── */
   $$("#tabs button").forEach((btn) => btn.addEventListener("click", () => {
     $$("#tabs button").forEach((b) => b.classList.toggle("is-on", b === btn));
