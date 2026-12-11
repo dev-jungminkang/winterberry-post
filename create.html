@@ -363,7 +363,9 @@
     let K = WP.kindOf(kind);
     // 처음에는 아무것도 고르지 않은 빈 상태로 시작한다(도감에서 ?b=로 넘어온 경우만 미리 담는다)
     // 리본도 처음에는 고르지 않은 상태("없음")로 시작한다. 빈 값은 예전 링크에서 벨벳 리본을 뜻하므로 그대로 두고 시작값만 바꾼다
-    const startOptions = (k) => { const o = WP.fixOptions(k); if ("k" in o) o.k = "no"; return o; };
+    /* 처음 고른 그릇: 화병·꽃다발은 블랙, 센터피스는 실버 */
+    const START_VESSEL = { vase: { vs: "bl" }, bouquet: { w: "bl" }, centerpiece: { pt: "cp" } };
+    const startOptions = (k) => { const o = WP.fixOptions(k); if ("k" in o) o.k = "no"; return Object.assign(o, START_VESSEL[k]); };
     const state = { b: [], L: [], o: startOptions(kind), p: "wine", t: "", f: "", m: "" };
     const HEADS = { vase: "ARRANGE A VASE", bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
     const KIND_ICONS = { vase: "assets/m/vase-black-long.webp", bouquet: "assets/m/black-wrap.webp", centerpiece: "assets/m/bowl-compote-silver.webp", wreath: "assets/m/wreath.webp" };
