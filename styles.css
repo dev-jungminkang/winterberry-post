@@ -406,18 +406,5 @@ section { position: relative; }
 /* 엽서 더미: 새 소재 */
 .card--kraft { background: radial-gradient(circle at 50% 40%, #d8b98c, #a98457 85%); }
 .card--kraft img { width: 100%; height: 100%; object-fit: contain; padding: 12%; filter: drop-shadow(0 18px 24px rgba(60,30,10,.45)); }
-.card--pink { position: relative; }
 .card__flower { position: absolute; right: 6%; bottom: 4%; width: 34%; filter: drop-shadow(0 14px 20px rgba(58,26,36,.35)); }
 .card--pink .script { position: relative; z-index: 1; }
-/* 엽서 앞면 작은 꽃다발 */
-.post__bouquet { position: absolute; left: 56%; bottom: -2%; width: 66%; aspect-ratio: 1; transform: translateX(-50%) rotate(-4deg); pointer-events: none; }
-.pb { position: absolute; left: 50%; transform-origin: 50% 100%; }
-.pb--wrap, .pb--front { width: 52%; bottom: -6%; transform: translateX(-50%); }
-.pb--front { clip-path: inset(46% 0 0 0); z-index: 6; }
-.pb--1, .pb--2, .pb--3, .pb--4 { width: 62%; bottom: 26%; }
-.pb--1 { transform: translateX(-50%) translateX(-34%) rotate(-30deg) scale(.85); z-index: 1; }
-.pb--2 { transform: translateX(-50%) translateX(34%) rotate(28deg) scale(.85); z-index: 2; }
-.pb--3 { transform: translateX(-50%) translateX(-14%) rotate(-10deg); z-index: 3; }
-.pb--4 { transform: translateX(-50%) translateX(14%) translateY(-6%) rotate(10deg); z-index: 4; }
-.pb--bow { width: 24%; bottom: 4%; transform: translateX(-50%); z-index: 7; }
-@media (max-width: 760px) { .post__bouquet { width: 60%; bottom: 0; } }
