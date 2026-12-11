@@ -483,3 +483,24 @@ section { position: relative; }
 .stack[data-side="left"] { cursor: w-resize; }
 .stack[data-side="right"] { cursor: e-resize; }
 .cards .hint { position: relative; z-index: 30; margin-top: 40px; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); }
+
+/* ── 테두리 없음 ── */
+.pill { border: 0; }
+.pill:not(.pill--solid) { background: rgba(244,239,230,.12); }
+.glass, .menu { border: 0 !important; }
+.book__page::after { display: none; }
+.tabs button { border-bottom: 0; }
+.tabs button.is-on { color: var(--ink); text-decoration: underline 0 transparent; }
+.sub-box input { border-bottom: 0; background: rgba(244,239,230,.08); border-radius: 999px; padding: 10px 16px; }
+.arrow, .dots, .dday, .sub-box, .how li { border: 0 !important; }
+.arrow, .dots { background: rgba(244,239,230,.1); }
+.dday { background: rgba(217,180,106,.14); }
+
+/* ── 각진 모서리 ── */
+.pill, .menu, .menu a, .glass, .strip, .photo, .arrow, .dots, .sub-box, .dday, .how__steps li, .cards .hint, .sub-box input { border-radius: 0 !important; }
+.card, .card * { border-radius: 0 !important; }
+.book, .book__page { border-radius: 0 !important; }
+
+/* ── 배경 면 없음 ── */
+.pill:not(.pill--solid), .menu a, .glass, .arrow, .dots, .sub-box, .dday, .how__steps li, .cards .hint, .sub-box input { background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+.menu { background: rgba(0,0,0,.92); }

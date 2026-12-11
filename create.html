@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>꽃 편지 쓰기 — Winterberry Post</title>
-<meta name="description" content="직접 고른 겨울 꽃으로 꽃다발을 묶고, 한 줄 마음을 적어 링크로 보내세요." />
+<meta name="description" content="겨울 꽃을 골라 묶고, 마음 한 줄 적어 링크로." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Winterberry Post" />
-<meta property="og:title" content="크리스마스 꽃 편지, 무료로 보내세요" />
-<meta property="og:description" content="겨울 꽃다발에 한 줄 마음을 담아 링크 하나로 보내요." />
+<meta property="og:title" content="크리스마스 꽃 편지, 무료" />
+<meta property="og:description" content="겨울 꽃다발에 한 줄 마음, 링크 하나로." />
 <meta property="og:image" content="https://dev-jungminkang.github.io/winterberry-post/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=29" />
+<link rel="stylesheet" href="letter.css?v=33" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -29,7 +29,7 @@
   /* 단계 */
   .steps { display: grid; gap: 34px; }
   .step__label { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-  .step__no { font: 500 11px var(--sans); letter-spacing: .2em; color: var(--gold); }
+  .step__no { display: none; } /* 단계 번호는 보이지 않게 */
   .step__title { font-family: var(--ko-serif); font-size: 20px; }
   .step__hint { margin-left: auto; font-size: 12px; color: var(--muted); }
 
@@ -175,6 +175,58 @@
     .fields { grid-template-columns: 1fr; }
     .papers { flex-direction: column; }
   }
+
+  /* ── 테두리 없음: 면(배경)으로만 구분하고, 고른 것은 금빛 면으로 ── */
+  .cats button, .qty, .kind, .flower, .swatch, .field input, .field textarea, .idea, .tools button,
+  .rot, .chip, .selinfo, .seltag, .preview__card, .linkbox, .done__box, .pill, .swatch i { border: 0 !important; }
+  .cats button, .qty, .kind, .idea, .tools button, .rot, .chip, .swatch, .field input, .field textarea, .linkbox { background-color: rgba(244,239,230,.07); }
+  .flower { background: rgba(244,239,230,.07); }
+  .kind[aria-pressed="true"], .chip[aria-pressed="true"], .swatch[aria-pressed="true"], .cats button[aria-selected="true"] { background: rgba(217,180,106,.2) !important; color: #fff; }
+  .flower[aria-pressed="true"] { background: radial-gradient(circle at 50% 35%, rgba(217,180,106,.28), rgba(217,180,106,.08) 75%) !important; }
+  .field input:focus, .field textarea:focus, .idea:hover, .tools button:hover:not(:disabled) { background-color: rgba(244,239,230,.12); }
+  .tools__magic { background-color: rgba(217,180,106,.2) !important; }
+  .tools__del:not(:disabled) { background-color: rgba(255,138,128,.14) !important; }
+  .tools__clear.is-confirm { background-color: rgba(217,83,79,.25) !important; }
+  .rot:not([aria-disabled="true"]) { background-color: rgba(217,180,106,.1); }
+  .mat.is-on .qty { background-color: rgba(217,180,106,.14); }
+  .preview__card { background: radial-gradient(circle at 50% 20%, #1b150f, #070504 75%); }
+
+  /* ── 각진 모서리 ── */
+  .cats button, .qty, .qty button, .selinfo, .seltag, .kind, .flower, .flower__no, .swatch, .swatch i, .field input, .field textarea,
+  .idea, .preview__card, .tools button, .rot, .rot__zero, .chip, .chip img, .done__box, .linkbox, .pill { border-radius: 0 !important; }
+  /* ── 고른 것은 짙은 실버 ── */
+  .kind[aria-pressed="true"], .chip[aria-pressed="true"], .swatch[aria-pressed="true"], .cats button[aria-selected="true"] { background: rgba(150,156,166,.26) !important; color: #fff !important; }
+  .flower[aria-pressed="true"] { background: radial-gradient(circle at 50% 35%, rgba(170,176,186,.3), rgba(120,126,136,.12) 75%) !important; }
+  .flower[aria-pressed="true"] .flower__no { background: #8d939c !important; color: #111 !important; }
+  .mat.is-on .qty { background-color: rgba(150,156,166,.2) !important; }
+  .tools__magic { background-color: rgba(150,156,166,.26) !important; color: #e6e9ee !important; }
+  .rot:not([aria-disabled="true"]) { background-color: rgba(150,156,166,.16) !important; }
+  .rot input { accent-color: #9aa1ab; }
+  .rot__val { color: #c3c8cf !important; }
+  .preview .bouquet .stem.is-sel { filter: drop-shadow(0 0 2px #d4d8de) drop-shadow(0 0 10px rgba(160,166,176,.75)) drop-shadow(0 14px 18px rgba(0,0,0,.45)) !important; }
+  .preview .bouquet.base-sel .base, .preview .bouquet.base-sel .wrap { filter: drop-shadow(0 0 2px #d4d8de) drop-shadow(0 0 10px rgba(160,166,176,.75)) !important; }
+  .seltag { background: rgba(40,42,46,.95) !important; }
+  .seltag small { color: #b4bac3 !important; }
+  .selinfo { background: rgba(150,156,166,.1) !important; }
+
+  /* ── 배경 면 없음: 글자색·투명도로만 구분 ── */
+  .cats button, .qty, .qty button, .kind, .flower, .swatch, .field input, .field textarea, .idea, .tools button,
+  .rot, .rot__zero, .chip, .selinfo, .seltag, .preview__card, .linkbox, .pill:not(.pill--solid) { background: none !important; box-shadow: none !important; }
+  .preview__card { padding-left: 0 !important; padding-right: 0 !important; }
+  .chip, .kind, .swatch, .cats button, .idea, .tools button { color: rgba(244,239,230,.5) !important; }
+  .chip img, .kind img { opacity: .5; transition: opacity .2s; }
+  .chip:hover, .kind:hover, .idea:hover, .tools button:hover:not(:disabled) { color: rgba(244,239,230,.85) !important; }
+  .chip[aria-pressed="true"], .kind[aria-pressed="true"], .swatch[aria-pressed="true"], .cats button[aria-selected="true"] { background: none !important; color: #d6dae0 !important; font-weight: 600; }
+  .chip[aria-pressed="true"] img, .kind[aria-pressed="true"] img { opacity: 1; }
+  .flower[aria-pressed="true"] { background: none !important; }
+  .flower[aria-pressed="true"] span { color: #d6dae0; font-weight: 600; }
+  .tools__magic { background: none !important; color: #c9ced6 !important; }
+  .tools__del:not(:disabled) { background: none !important; color: #ff8a80 !important; }
+  .tools__clear.is-confirm { background: none !important; color: #ff8a80 !important; }
+  .rot:not([aria-disabled="true"]), .mat.is-on .qty { background: none !important; }
+  .field input, .field textarea { padding-left: 0 !important; padding-right: 0 !important; }
+  .seltag { text-shadow: 0 1px 3px #000, 0 0 10px #000; padding: 0 !important; }
+  .selinfo { padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </head>
 <body>
@@ -189,12 +241,11 @@
     <div class="head">
       <p class="head__eyebrow">WRITE A LETTER</p>
       <h1 id="headTitle">TIE A BOUQUET</h1>
-      <p>꽃집에서 꽂는 순서대로 하나씩 고르고, 한 줄 마음을 적으면 링크로 전해져요.</p>
     </div>
 
     <form class="steps" id="form" autocomplete="off">
       <section>
-        <div class="step__label"><span class="step__no">00</span><span class="step__title">무엇을 만들까요?</span><span class="step__en">STYLE</span></div>
+        <div class="step__label"><span class="step__no">00</span><span class="step__title">작품 고르기</span><span class="step__en">STYLE</span></div>
         <div class="kinds" id="kinds"></div>
       </section>
 
@@ -210,10 +261,10 @@
         <div class="step__label"><span class="step__no" id="msgNo">09</span><span class="step__title">마음 적기</span><span class="step__en">MESSAGE</span></div>
         <div class="fields">
           <div class="field"><label for="to">받는 사람</label><input id="to" maxlength="12" placeholder="예: 엄마" /></div>
-          <div class="field"><label for="from">보내는 사람</label><input id="from" maxlength="12" placeholder="예: 막내 정민" /></div>
+          <div class="field"><label for="from">보내는 사람</label><input id="from" maxlength="12" placeholder="예: 막내" /></div>
           <div class="field field--full">
             <label for="msg">메시지</label>
-            <textarea id="msg" maxlength="120" placeholder="올해 고마웠던 마음을 적어 주세요."></textarea>
+            <textarea id="msg" maxlength="120" placeholder="올해 고마웠던 마음 한 줄"></textarea>
             <div class="count"><span id="count">0</span> / 120</div>
             <div class="ideas" id="ideas"></div>
           </div>
@@ -222,7 +273,7 @@
 
       <div class="make">
         <button type="submit" class="pill pill--solid">편지 링크 만들기</button>
-        <small id="makeHint">받는 사람은 앱 없이 링크만 열면 돼요.</small>
+        <small id="makeHint"></small>
       </div>
     </form>
 
@@ -256,7 +307,6 @@
             <p class="selinfo__mean"></p>
             <p class="selinfo__desc"></p>
           </div>
-          <p class="tools__hint" id="toolsHint">소재를 눌러 고른 뒤 끌어서 옮기고, 필요 없으면 빼기로 지워요. 각도는 슬라이더로, PC는 Shift+휠, 휴대폰은 두 손가락으로 비틀어 돌려요.</p>
         </div>
         <div class="note" id="note">
           <p class="note__to">To. <b id="pTo">You</b></p>
@@ -271,8 +321,7 @@
   <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
     <div class="done__box">
       <img class="done__seal" src="assets/stamp.webp?v=13" alt="" />
-      <h2 id="doneTitle">꽃 편지가 준비됐어요</h2>
-      <p>아래 링크를 카카오톡이나 문자로 보내 주세요.<br />받는 사람이 열면 꽃이 피어나요.</p>
+      <h2 id="doneTitle">꽃 편지 완성</h2>
       <div class="linkbox"><input id="link" readonly aria-label="편지 링크" /><button class="pill pill--solid" id="copy" type="button">복사</button></div>
       <div class="done__actions">
         <a class="pill" id="open" href="#" target="_blank" rel="noopener">미리 열어 보기</a>
@@ -282,11 +331,11 @@
     </div>
   </div>
 
-  <script src="js/materials.js?v=28"></script>
-  <script src="js/kinds.js?v=30"></script>
-  <script src="js/arrange.js?v=28"></script>
-  <script src="js/link.js?v=28"></script>
-  <script src="js/info.js?v=1"></script>
+  <script src="js/materials.js?v=31"></script>
+  <script src="js/kinds.js?v=31"></script>
+  <script src="js/arrange.js?v=31"></script>
+  <script src="js/link.js?v=31"></script>
+  <script src="js/info.js?v=41"></script>
   <script>
   (() => {
     const $ = (s) => document.querySelector(s);
@@ -300,7 +349,6 @@
     const state = { b: [], L: [], o: startOptions(kind), p: "wine", t: "", f: "", m: "" };
     const HEADS = { vase: "ARRANGE A VASE", bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
     const KIND_ICONS = { vase: "assets/m/glass-vase.webp", bouquet: "assets/m/kraft-wrap.webp", centerpiece: "assets/m/terracotta-pot.webp", wreath: "assets/m/wreath.webp" };
-    const KIND_NOTES = { vase: "길게 꽂는 한 병", bouquet: "손에 쥐는 한 다발", centerpiece: "식탁 위 낮은 화분", wreath: "문에 거는 둥근 링" };
     let sel = -1; // 미리보기에서 고른 꽃 번호
     // 메인 사이트에서 넘어온 꽃 구성: create.html?b=wb,an,hi&w=kraft&k=tb
     if (q.get("b")) {
@@ -378,21 +426,18 @@
       const row = document.createElement("div"); row.className = "chips";
       box.appendChild(row); chipRow(row, items, key);
     };
-    const VESSEL_NOTE = { vase: "물을 채운 병에 꽂아요. 줄기는 병 높이의 1.5~2배가 보기 좋아요.", bouquet: "손에 쥐고 묶은 뒤 포장해요. 포장 없이 줄기를 보여 줘도 좋아요.",
-      centerpiece: "낮은 화분에 플로랄폼을 넣고 가장자리부터 둘러 꽂아요.", wreath: "둥근 덩굴 틀에 한 방향으로 돌아가며 붙여요." };
     let stepNo = 0;
     const nextNo = () => String(++stepNo).padStart(2, "0");
     const addStep = (title, en, desc) => {
       const s = document.createElement("section");
-      s.innerHTML = `<div class="step__label"><span class="step__no">${nextNo()}</span><span class="step__title"></span><span class="step__en">${en}</span></div><p class="step__desc"></p>`;
+      s.innerHTML = `<div class="step__label"><span class="step__no">${nextNo()}</span><span class="step__title"></span><span class="step__en">${en}</span></div>`;
       s.querySelector(".step__title").textContent = title;
-      s.querySelector(".step__desc").textContent = desc;
       $("#flow").appendChild(s);
       return s;
     };
     /* 한 개 더 담기 / 한 개 빼기. 단계별 제한은 없고 작품 전체 한도만 넘지 않는다 */
     const addOne = (role, id) => {
-      if (total() >= K.max) return flash(role, `${K.ko}에는 모두 ${K.max}개까지 담을 수 있어요`);
+      if (total() >= K.max) return flash(role, `${K.ko} 최대 ${K.max}개`);
       pick[role].push(id); applyPicks(); render(true);
     };
     const removeOne = (role, id) => {
@@ -428,7 +473,6 @@
         m.querySelector("span").textContent = f.ko;
         const info = WP.infoOf(f.id);
         if (info.w) { const em = document.createElement("em"); em.textContent = info.w; m.querySelector(".flower").appendChild(em); }
-        m.querySelector(".flower").title = f.ko + (info.w ? " · 꽃말 " + info.w : "") + (info.d ? "\n" + info.d : "");
         m.querySelector("img").addEventListener("error", () => (m.hidden = true)); // 아직 파일이 없는 소재는 숨긴다
         // 카드: 안 담겼으면 하나 담고, 담겼으면 모두 뺀다
         m.querySelector(".flower").addEventListener("click", () => {
@@ -446,10 +490,10 @@
     const buildOptions = () => {
       $("#flow").innerHTML = ""; stepNo = 0;
       const baseOpts = K.options.filter((o) => o.key !== "k"), finOpts = K.options.filter((o) => o.key === "k");
-      const v = addStep("그릇 준비", "VESSEL", VESSEL_NOTE[kind] || "");
+      const v = addStep("그릇 준비", "VESSEL");
       baseOpts.forEach((o) => optRow(v, o, baseOpts.length > 1));
       WP.ROLES.forEach((r) => matRow(addStep(r.ko, r.en, r.hint), r));
-      if (finOpts.length) { const f = addStep("마무리", "FINISH", "리본이나 방울로 묶어 완성해요."); finOpts.forEach((o) => optRow(f, o, false)); }
+      if (finOpts.length) { const f = addStep("마무리", "FINISH", "리본이나 방울로 마무리."); finOpts.forEach((o) => optRow(f, o, false)); }
       $("#paperNo").textContent = nextNo(); $("#msgNo").textContent = nextNo();
       $("#headTitle").textContent = HEADS[kind] || "MAKE A LETTER";
     };
@@ -458,7 +502,7 @@
     Object.entries(WP.KINDS).forEach(([k, it]) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "kind"; b.dataset.kind = k;
-      b.innerHTML = `<img src="${KIND_ICONS[k]}${WP.V}" alt="" /><b>${it.ko}</b><small>${KIND_NOTES[k] || ""}</small>`;
+      b.innerHTML = `<img src="${KIND_ICONS[k]}${WP.V}" alt="" /><b>${it.ko}</b>`;
       b.addEventListener("click", () => {
         if (k === kind) return;
         kind = k; K = WP.kindOf(k);
@@ -638,7 +682,7 @@
         const btn = $("#clearBtn");
         if (!state.b.length) return;
         if (!btn.classList.contains("is-confirm")) {
-          btn.classList.add("is-confirm"); btn.textContent = "한 번 더 누르면 비워요";
+          btn.classList.add("is-confirm"); btn.textContent = "한 번 더 누르면 비웁니다";
           clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove("is-confirm"); btn.textContent = "구성 모두 비우기"; }, 2500);
           return;
         }
@@ -663,7 +707,7 @@
     });
 
     // 메시지 예시
-    const IDEAS = ["올해도 곁에 있어 줘서 고마워요.", "덕분에 따뜻한 한 해였어요.", "내년에도 같이 웃어요.", "시들지 않는 꽃 한 다발 보내요."];
+    const IDEAS = ["올해도 고마웠습니다.", "덕분에 따뜻한 한 해였습니다.", "내년에도 함께 웃고 싶습니다.", "시들지 않는 꽃 한 다발 보냅니다."];
     IDEAS.forEach((t) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "idea"; b.textContent = t;
@@ -701,7 +745,7 @@
       $("#bouquet").classList.toggle("is-empty", state.b.length === 0);
       $("#note").className = "note paper--" + state.p;
       $("#pTo").textContent = state.t || "You";
-      $("#pMsg").textContent = state.m || "올해도 곁에 있어 줘서 고마워요.\n시들지 않는 꽃 한 다발 보내요.";
+      $("#pMsg").textContent = state.m || "올해도 고마웠습니다.\n시들지 않는 꽃 한 다발 보냅니다.";
       $("#pFrom").textContent = state.f ? "— " + state.f : "";
     }
 
@@ -709,8 +753,8 @@
     const done = $("#done");
     $("#form").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!state.b.length) { $("#makeHint").textContent = "소재를 하나 이상 골라 주세요."; $("#flow").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-      if (!state.m.trim()) { $("#msg").focus(); $("#msg").placeholder = "한 줄이라도 마음을 적어 주세요."; return; }
+      if (!state.b.length) { $("#makeHint").textContent = "소재를 하나 이상 골라야 합니다."; $("#flow").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (!state.m.trim()) { $("#msg").focus(); $("#msg").placeholder = "마음 한 줄이 필요합니다."; return; }
       const data = WP.makeLetter({ kind, b: state.b, L: state.L, opts: state.o, p: state.p, t: state.t, f: state.f, m: state.m.trim() });
       const url = WP.letterUrl(data);
       $("#link").value = url; $("#open").href = url;
@@ -723,7 +767,7 @@
       try { await navigator.clipboard.writeText(v); } catch { $("#link").select(); document.execCommand("copy"); }
       $("#copy").textContent = "복사됨";
     });
-    $("#share").addEventListener("click", () => navigator.share({ title: "꽃 편지가 도착했어요", text: (state.t ? state.t + "님, " : "") + "꽃 편지가 도착했어요.", url: $("#link").value }).catch(() => {}));
+    $("#share").addEventListener("click", () => navigator.share({ title: "꽃 편지 도착", text: (state.t ? state.t + "님, " : "") + "꽃 편지가 도착했습니다.", url: $("#link").value }).catch(() => {}));
     $("#closeDone").addEventListener("click", () => done.classList.remove("is-on"));
     done.addEventListener("click", (e) => { if (e.target === done) done.classList.remove("is-on"); });
 

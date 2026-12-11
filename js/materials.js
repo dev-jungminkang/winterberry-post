@@ -86,11 +86,11 @@
 
   /* 꽃꽂이 역할: 실제로 꽂는 순서대로. 만들기 화면은 이 순서로 한 단계씩 고른다(단계별 개수 제한 없음, 작품 전체 한도만 있다) */
   const ROLES = [
-    { id: "green", ko: "그린",    en: "GREENERY",  hint: "잎과 가지로 전체 모양과 크기를 먼저 잡아요." },
-    { id: "focal", ko: "메인 꽃", en: "FOCAL",     hint: "가장 크고 눈에 띄는 꽃을 가운데 높이 놓아요." },
-    { id: "second", ko: "서브 꽃", en: "SECONDARY", hint: "메인 꽃 곁을 받쳐 줄 중간 크기 꽃이에요." },
-    { id: "filler", ko: "필러",    en: "FILLER",    hint: "작은 꽃으로 빈틈을 부드럽게 메워요." },
-    { id: "accent", ko: "포인트",  en: "ACCENT",    hint: "열매와 건조 소재, 장식으로 질감과 색을 더해요." },
+    { id: "green", ko: "그린",    en: "GREENERY",  hint: "잎과 가지로 전체 모양부터." },
+    { id: "focal", ko: "메인 꽃", en: "FOCAL",     hint: "가장 큰 꽃, 가운데 높이." },
+    { id: "second", ko: "서브 꽃", en: "SECONDARY", hint: "메인 곁을 받치는 중간 꽃." },
+    { id: "filler", ko: "필러",    en: "FILLER",    hint: "작은 꽃으로 빈틈 채우기." },
+    { id: "accent", ko: "포인트",  en: "ACCENT",    hint: "열매·건조 소재·장식으로 포인트." },
   ];
   const ROLE_OF = {
     green: "hi fe eu ho mi pi bi dm ju lf pw br ru ol ce iv sx ne sl nf bj",
