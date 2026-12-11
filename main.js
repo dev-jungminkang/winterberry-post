@@ -15,18 +15,56 @@
 
   /* ───── 소재 목록 (흐르는 띠, 터지는 띠, 도감에서 공통 사용) ───── */
   const HERBS = [
-    { id: "wb", src: "assets/winterberry.webp?v=13", en: "Winterberry", ko: "낙상홍",
+    { id: "wb", src: "assets/winterberry.webp?v=14", en: "Winterberry", ko: "낙상홍",
       desc: "잎 없이 빨간 열매만 달린 겨울 가지예요. 물에 꽂아 2~3주, 마른 뒤에도 그대로 예뻐요." },
-    { id: "an", src: "assets/anthurium.webp?v=13", en: "Anthurium", ko: "안스리움",
+    { id: "an", src: "assets/anthurium.webp?v=14", en: "Anthurium", ko: "안스리움",
       desc: "빨간 하트는 꽃잎이 아니라 잎이 변한 포엽이에요. 생화 중에서도 오래가요." },
-    { id: "hi", src: "assets/cypress.webp?v=13", en: "Hinoki", ko: "편백",
+    { id: "hi", src: "assets/cypress.webp?v=14", en: "Hinoki", ko: "편백",
       desc: "비늘 같은 잎이 부채처럼 겹쳐요. 뒷면의 흰 Y자 무늬와 은은한 나무 향이 특징이에요." },
-    { id: "fe", src: "assets/fern.webp?v=13", en: "Asparagus Fern", ko: "아스파라거스 펀",
+    { id: "fe", src: "assets/fern.webp?v=14", en: "Asparagus Fern", ko: "아스파라거스 펀",
       desc: "머리카락처럼 가는 잎이 층층이 퍼져요. 가장 먼저 마르니 마지막에 꽂아 주세요." },
-    { id: "eu", src: "assets/eucalyptus.webp?v=13", en: "Eucalyptus Pods", ko: "유칼립투스 열매",
+    { id: "eu", src: "assets/eucalyptus.webp?v=14", en: "Eucalyptus Pods", ko: "유칼립투스 열매",
       desc: "은빛 회녹색이 빨강과 초록 사이를 차분하게 이어 줘요. 말라도 모양이 그대로예요." },
-    { id: "pc", src: "assets/pinecone.webp?v=13", en: "Pinecone", ko: "솔방울",
+    { id: "pc", src: "assets/pinecone.webp?v=14", en: "Pinecone", ko: "솔방울",
       desc: "리스와 스웨그에 질감을 더해요. 와이어로 감아 고정하세요." },
+    { id: "ps", src: "assets/m/poinsettia.webp?v=14", en: "Poinsettia", ko: "포인세티아",
+      desc: "빨간 별처럼 보이는 건 꽃잎이 아니라 잎이에요. 진짜 꽃은 가운데 노란 알갱이예요." },
+    { id: "ro", src: "assets/m/rose.webp?v=14", en: "Red Rose", ko: "빨간 장미",
+      desc: "가장 익숙한 마음의 꽃이에요. 겨울 꽃다발에서는 초록 가지 사이에 한두 송이면 충분해요." },
+    { id: "cm", src: "assets/m/camellia.webp?v=14", en: "Camellia", ko: "빨간 동백",
+      desc: "눈 속에서 피는 겨울 꽃이에요. 꽃잎이 아니라 꽃송이째 떨어지는 것으로 유명해요." },
+    { id: "ra", src: "assets/m/ranunculus.webp?v=14", en: "Ranunculus", ko: "흰 라넌큘러스",
+      desc: "얇은 꽃잎이 수십 겹 동그랗게 겹쳐요. 붉은 꽃 옆에 두면 다발이 한층 밝아져요." },
+    { id: "am", src: "assets/m/amaryllis.webp?v=14", en: "Amaryllis", ko: "아마릴리스",
+      desc: "굵은 줄기 끝에 커다란 나팔꽃이 두세 송이 피어요. 한 줄기만으로도 주인공이 돼요." },
+    { id: "he", src: "assets/m/hellebore.webp?v=14", en: "Christmas Rose", ko: "크리스마스 로즈",
+      desc: "한겨울에 고개를 숙이고 피는 헬레보어예요. 크림색 꽃잎 끝이 살짝 분홍빛이에요." },
+    { id: "bb", src: "assets/m/babys-breath.webp?v=14", en: "Baby's Breath", ko: "안개꽃",
+      desc: "작은 흰 꽃이 구름처럼 모여요. 꽃 사이 빈 곳을 채우면 다발이 부드러워져요." },
+    { id: "ho", src: "assets/m/holly.webp?v=14", en: "Holly", ko: "호랑가시나무",
+      desc: "윤기 나는 뾰족한 잎과 빨간 열매. 가장 크리스마스다운 초록이에요." },
+    { id: "mi", src: "assets/m/mistletoe.webp?v=14", en: "Mistletoe", ko: "겨우살이",
+      desc: "다른 나무에 기대어 자라는 겨울 가지예요. 그 아래에서 만나면 입을 맞추는 풍습이 있어요." },
+    { id: "pi", src: "assets/m/pine.webp?v=14", en: "Pine", ko: "소나무 가지",
+      desc: "짧은 바늘잎이 소복하게 모여요. 오래 두어도 향과 색이 잘 남아요." },
+    { id: "bi", src: "assets/m/blue-ice.webp?v=14", en: "Blue Ice", ko: "블루 아이스",
+      desc: "서리가 내린 듯한 은청색 측백 가지예요. 다발에 겨울 공기를 더해 줘요." },
+    { id: "dm", src: "assets/m/dusty-miller.webp?v=14", en: "Dusty Miller", ko: "은사철",
+      desc: "솜털 덮인 은빛 잎이에요. 강한 빨강 사이에 두면 색을 차분하게 눌러 줘요." },
+    { id: "na", src: "assets/m/nandina.webp?v=14", en: "Nandina", ko: "남천 열매",
+      desc: "작은 빨간 열매가 포도송이처럼 늘어져요. 잎도 겨울이면 붉게 물들어요." },
+    { id: "rh", src: "assets/m/rose-hip.webp?v=14", en: "Rose Hip", ko: "찔레 열매",
+      desc: "장미가 지고 남은 길쭉한 주황 열매예요. 말려도 색이 오래가요." },
+    { id: "co", src: "assets/m/cotton.webp?v=14", en: "Cotton", ko: "목화",
+      desc: "갈색 껍질 위로 하얀 솜이 터져 나와요. 눈 쌓인 가지처럼 보여요." },
+    { id: "lo", src: "assets/m/lotus-pod.webp?v=14", en: "Lotus Pod", ko: "연밥",
+      desc: "연꽃이 지고 남은 씨방을 말린 거예요. 독특한 모양이 건조 다발의 포인트가 돼요." },
+    { id: "or", src: "assets/m/orange.webp?v=14", en: "Dried Orange", ko: "말린 오렌지",
+      desc: "얇게 썰어 천천히 말리면 빛이 비치는 호박색이 돼요. 은은한 귤 향이 남아요." },
+    { id: "ci", src: "assets/m/cinnamon.webp?v=14", en: "Cinnamon", ko: "시나몬 스틱",
+      desc: "세 개를 끈으로 묶어 꽂아요. 따뜻한 향이 겨울 다발과 잘 어울려요." },
+    { id: "sa", src: "assets/m/star-anise.webp?v=14", en: "Star Anise", ko: "팔각",
+      desc: "여덟 갈래 별 모양 향신료예요. 글루건으로 붙여 작은 별 장식처럼 써요." },
   ];
 
   /* ───── 메뉴 ───── */
@@ -113,10 +151,6 @@
     d.innerHTML = `<img src="${h.src}" alt="${h.ko}" onerror="this.style.visibility='hidden'">`;
     d.addEventListener("click", () => go(i));
     carousel.appendChild(d);
-    const dot = document.createElement("button");
-    dot.setAttribute("aria-label", h.ko);
-    dot.addEventListener("click", () => go(i));
-    dots.appendChild(dot);
     return d;
   });
   const go = (i) => {
@@ -136,7 +170,7 @@
       el.style.zIndex = 10 - abs;
       el.style.filter = off === 0 ? "none" : "saturate(0.8) brightness(0.8)";
     });
-    $$("button", dots).forEach((b, j) => b.classList.toggle("is-on", j === current));
+    dots.textContent = String(current + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
     $("#herbKo").textContent = HERBS[current].ko;
     $("#herbName").textContent = HERBS[current].en;
     $("#herbDesc").textContent = HERBS[current].desc;
