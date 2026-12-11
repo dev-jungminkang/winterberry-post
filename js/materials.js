@@ -120,8 +120,8 @@
     second: ["tu", "cn", "ae", "at", "sc", "ra", "hy", "pa", "xc"],
     // 흰 잔꽃 → 분홍·빨강 → 밀
     filler: ["bb", "rf", "wx", "bt", "co", "sr", "gm", "wh"],
-    // 열매 → 과일 → 솔방울·말린 소재 → 장식
-    accent: ["wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "rv", "rk", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
+    // 리본 매듭(찾기 쉽게 맨 앞) → 열매 → 과일 → 솔방울·말린 소재 → 장식
+    accent: ["rv", "rk", "wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
   };
 
   Object.assign(WP, { V, MATERIALS, CATS, ROLES, SHOW_ORDER, material, materialsFor });

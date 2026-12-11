@@ -153,17 +153,18 @@ section { position: relative; }
 /* ───────── 3. 작은 문장 + 전구 ───────── */
 .whisper { height: 60vh; display: grid; place-content: center; overflow: hidden; z-index: 3; }
 .bokeh {
-  position: absolute; inset: 15% 25%; filter: blur(14px); opacity: 0.55;
+  /* blur 필터는 휴대폰에서 매 프레임 다시 그려 무겁다: 처음부터 번진 그라데이션으로 */
+  position: absolute; inset: 15% 25%; opacity: 0.55;
   background:
-    radial-gradient(circle at 20% 40%, #ffcf7a 0 3%, transparent 6%),
-    radial-gradient(circle at 35% 60%, #ffd98f 0 2%, transparent 5%),
-    radial-gradient(circle at 50% 35%, #ff6b5a 0 2.5%, transparent 6%),
-    radial-gradient(circle at 62% 55%, #ffe3a3 0 3%, transparent 7%),
-    radial-gradient(circle at 78% 42%, #ffcf7a 0 2%, transparent 5%),
-    radial-gradient(circle at 44% 70%, #b7d36a 0 2%, transparent 5%);
+    radial-gradient(circle at 20% 40%, rgba(255,207,122,.9), transparent 8%),
+    radial-gradient(circle at 35% 60%, rgba(255,217,143,.9), transparent 7%),
+    radial-gradient(circle at 50% 35%, rgba(255,107,90,.9), transparent 8%),
+    radial-gradient(circle at 62% 55%, rgba(255,227,163,.9), transparent 9%),
+    radial-gradient(circle at 78% 42%, rgba(255,207,122,.9), transparent 7%),
+    radial-gradient(circle at 44% 70%, rgba(183,211,106,.9), transparent 7%);
   animation: bokeh 6s ease-in-out infinite alternate;
 }
-@keyframes bokeh { to { opacity: 0.25; transform: scale(1.08); } }
+@keyframes bokeh { to { opacity: 0.25; } }
 .whisper__text { position: relative; font-size: 13px; letter-spacing: 0.08em; line-height: 1.6; text-align: center; }
 
 /* ───────── 4·5. 가로로 들어오는 카드 ───────── */

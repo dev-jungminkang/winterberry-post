@@ -227,6 +227,7 @@
       const ty = fromTop === 0 ? 0 : fromTop * (fanned ? 22 : 10);
       card.style.zIndex = i + 1;
       card.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg)`;
+      card.style.visibility = n - 1 - i > 6 ? "hidden" : ""; // 7장 넘게 뒤에 깔린 카드는 보이지 않으니 그리지 않는다
     });
   };
   stack.addEventListener("mouseenter", () => { fanned = true; layoutCards(); });
@@ -245,6 +246,7 @@
       setTimeout(() => { order = [front, ...order.slice(0, -1)]; layoutCards(); busy = false; }, 260);
     } else {
       const back = order[0];
+      back.style.visibility = "";
       back.style.transition = "none";
       back.style.zIndex = order.length + 1;
       back.style.transform = `translate(${-out}px, -24px) rotate(-14deg)`;
@@ -298,9 +300,10 @@
       const scale = off === 0 ? 1.35 : 0.8 - abs * 0.08;
       const y = abs * 26;
       el.style.transform = `translateX(${off * gap}px) translateY(${y}px) scale(${scale}) rotate(${off * 6}deg)`;
-      el.style.opacity = abs > 2 ? 0 : 1 - abs * 0.18;
+      el.style.opacity = abs > 2 ? 0 : 1 - abs * 0.28;
       el.style.zIndex = 10 - abs;
-      el.style.filter = off === 0 ? "none" : "saturate(0.8) brightness(0.8)";
+      // 화면 밖 소재는 아예 그리지 않는다(그림자 필터가 걸린 이미지 73장을 매번 그리면 휴대폰이 끊긴다)
+      el.style.visibility = abs > 3 ? "hidden" : "";
     });
     const h = list[current];
     dots.textContent = String(current + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
@@ -505,74 +508,89 @@
   const eyePos = { x: innerWidth * 0.72, y: innerHeight * 0.68 };
   const smooth = { mx: 0, my: 0 };
 
+  // 터치 기기에는 마우스가 없다: 마우스 따라가기 계산을 건너뛴다
+  const noHover = matchMedia("(hover: none)").matches;
+  let eyeHalf = 0;
+  const near = (r, vh) => r.bottom > -vh * 0.5 && r.top < vh * 1.5; // 화면 근처에 있을 때만 움직인다
+
   const frame = (t) => {
     const vh = innerHeight, vw = innerWidth, sy = scrollY;
-    smooth.mx = lerp(smooth.mx, mouse.nx, 0.06);
-    smooth.my = lerp(smooth.my, mouse.ny, 0.06);
+    if (!noHover) {
+      smooth.mx = lerp(smooth.mx, mouse.nx, 0.06);
+      smooth.my = lerp(smooth.my, mouse.ny, 0.06);
+    }
 
+    // ── 읽기를 먼저 모두 끝낸다(읽기·쓰기가 섞이면 매번 레이아웃을 다시 계산해 끊긴다) ──
+    const speedR = speedEls.map((el) => el.parentElement.getBoundingClientRect());
+    const slideR = slideEls.map((el) => el.parentElement.getBoundingClientRect());
+    const cardR = cardinal ? cardinal.parentElement.getBoundingClientRect() : null;
+    let best = sections[0], bestDist = Infinity;
+    sections.forEach((sec) => {
+      const r = sec.getBoundingClientRect();
+      const dist = Math.abs(r.top + r.height / 2 - vh / 2);
+      if (dist < bestDist) { bestDist = dist; best = sec; }
+    });
+    if (!eyeHalf) eyeHalf = eye.offsetWidth / 2;
+
+    // ── 그다음 쓰기 ──
     // 첫 화면 식물: 왼쪽 위 묶음은 스크롤보다 조금 빨리 위로 사라지고,
     // 오른쪽 덩굴은 첫 화면에 붙어 페이지와 함께 올라간다(따라오지 않음)
-    const page = sy / vh;
-    flora.forEach((el, i) => {
-      const d = +el.dataset.depth;
-      const follow = i === 0 ? -sy * 0.25 : 0;
-      el.style.transform = `translate(${smooth.mx * d}px, ${follow + smooth.my * d}px) rotate(${Math.sin(page * 0.8 + i) * 3}deg)`;
-    });
+    if (sy < vh * 1.5) {
+      const page = sy / vh;
+      flora.forEach((el, i) => {
+        const d = +el.dataset.depth;
+        const follow = i === 0 ? -sy * 0.25 : 0;
+        el.style.transform = `translate(${smooth.mx * d}px, ${follow + smooth.my * d}px) rotate(${Math.sin(page * 0.8 + i) * 3}deg)`;
+      });
+      // 첫 화면 요소의 마우스 패럴랙스
+      if (!noHover) depthEls.forEach((el) => {
+        if (el.parentElement.classList.contains("flora")) return;
+        const d = +el.dataset.depth;
+        el.style.transform = `translate(${smooth.mx * d}px, ${smooth.my * d}px)`;
+      });
+    }
     topFade.classList.toggle("is-on", sy > vh * 0.6);
 
-    // 첫 화면 요소의 마우스 패럴랙스
-    depthEls.forEach((el) => {
-      if (el.parentElement.classList.contains("flora")) return;
-      const d = +el.dataset.depth;
-      el.style.transform = `translate(${smooth.mx * d}px, ${smooth.my * d}px)`;
-    });
-
     // 스크롤 패럴랙스
-    speedEls.forEach((el) => {
-      const r = el.parentElement.getBoundingClientRect();
+    speedEls.forEach((el, k) => {
+      const r = speedR[k]; if (!near(r, vh)) return;
       const off = (r.top + r.height / 2 - vh / 2) * +el.dataset.speed;
       const flip = el.classList.contains("flip") ? " scaleX(-1)" : "";
-      el.style.transform = `translateY(${off}px) rotate(${Math.sin(off / 300) * 4}deg)${flip}`;
+      el.style.transform = `translateY(${off.toFixed(1)}px) rotate(${(Math.sin(off / 300) * 4).toFixed(2)}deg)${flip}`;
     });
 
     // 가로로 밀려 들어오는 카드
-    slideEls.forEach((el) => {
-      const r = el.parentElement.getBoundingClientRect();
+    slideEls.forEach((el, k) => {
+      const r = slideR[k]; if (!near(r, vh)) return;
       const p = clamp((vh - r.top) / (vh + r.height), 0, 1); // 0 → 1
       const from = +el.dataset.from;
-      const x = lerp(from, -from, p); // 오른쪽에서 들어와 왼쪽으로 빠짐
-      el.style.transform = `translateX(${x}vw)`;
+      el.style.transform = `translateX(${lerp(from, -from, p).toFixed(2)}vw)`;
     });
 
     // 빨간 새: 문장 장면을 가로질러 날아감
-    if (cardinal) {
-      const r = cardinal.parentElement.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+    if (cardinal && near(cardR, vh)) {
+      const p = clamp((vh - cardR.top) / (vh + cardR.height), 0, 1);
       const x = lerp(-15, 105, p) * vw / 100;
       const y = Math.sin(p * Math.PI * 3) * 40;
-      cardinal.style.transform = `translate(${x}px, ${y}px) rotate(${Math.cos(p * Math.PI * 3) * 10}deg)`;
+      cardinal.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(Math.cos(p * Math.PI * 3) * 10).toFixed(2)}deg)`;
     }
 
     // 눈알: 화면 가운데에 가장 가까운 장면의 자리로 이동, 동공은 마우스를 봄
-    let best = sections[0], bestDist = Infinity;
-    sections.forEach((s) => {
-      const r = s.getBoundingClientRect();
-      const dist = Math.abs(r.top + r.height / 2 - vh / 2);
-      if (dist < bestDist) { bestDist = dist; best = s; }
-    });
     let [ex, ey] = best.dataset.eye.split(",").map(Number);
     // 휴대폰: 글자와 겹치지 않게 눈알을 화면 가장자리로
     if (vw < 760) { ex = ex < 50 ? 8 : 92; ey = ey < 50 ? 16 : 84; }
     const bob = Math.sin(t * 0.0015) * 8;
     eyePos.x = lerp(eyePos.x, (ex / 100) * vw, 0.05);
     eyePos.y = lerp(eyePos.y, (ey / 100) * vh + bob, 0.05);
-    const half = eye.offsetWidth / 2;
-    eye.style.transform = `translate(${eyePos.x - half}px, ${eyePos.y - half}px)`;
-    const ang = Math.atan2(mouse.y - eyePos.y, mouse.x - eyePos.x);
-    const reach = Math.min(half * 0.28, Math.hypot(mouse.x - eyePos.x, mouse.y - eyePos.y) / 30);
-    pupil.style.transform = `translate(${Math.cos(ang) * reach}px, ${Math.sin(ang) * reach}px)`;
+    const half = eyeHalf;
+    eye.style.transform = `translate(${(eyePos.x - half).toFixed(1)}px, ${(eyePos.y - half).toFixed(1)}px)`;
+    if (!noHover) {
+      const ang = Math.atan2(mouse.y - eyePos.y, mouse.x - eyePos.x);
+      const reach = Math.min(half * 0.28, Math.hypot(mouse.x - eyePos.x, mouse.y - eyePos.y) / 30);
+      pupil.style.transform = `translate(${Math.cos(ang) * reach}px, ${Math.sin(ang) * reach}px)`;
+    }
 
-    drawRibbon(t);
+    if (sy < vh * 1.2) drawRibbon(t); // 첫 화면에 있을 때만 꿈틀(쓰기 뒤에 위치를 읽지 않는다)
     drawBurst();
     requestAnimationFrame(frame);
   };
@@ -584,5 +602,5 @@
     requestAnimationFrame(frame);
   }
 
-  addEventListener("resize", () => go(current));
+  addEventListener("resize", () => { eyeHalf = 0; go(current); });
 })();
