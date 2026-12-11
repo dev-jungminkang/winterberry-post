@@ -7,11 +7,17 @@
 <meta name="description" content="시들지 않는 겨울 꽃 편지가 도착했어요. 눌러서 열어 보세요." />
 <meta property="og:title" content="꽃 편지가 도착했어요" />
 <meta property="og:description" content="시들지 않는 겨울 꽃 한 다발, 눌러서 열어 보세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Winterberry Post" />
+<meta property="og:image" content="https://dev-jungminkang.github.io/winterberry-post/assets/og-letter.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=13" />
+<link rel="stylesheet" href="letter.css?v=20" />
 <style>
   body { overflow: hidden; }
   body.is-open { overflow: auto; }
@@ -106,7 +112,10 @@
     </section>
   </main>
 
-  <script src="letter-common.js?v=13"></script>
+  <script src="js/materials.js?v=18"></script>
+  <script src="js/kinds.js?v=18"></script>
+  <script src="js/arrange.js?v=18"></script>
+  <script src="js/link.js?v=18"></script>
   <script>
   (() => {
     const $ = (s) => document.querySelector(s);
@@ -116,16 +125,16 @@
     // 링크에 편지가 없으면 예시 편지를 보여 준다
     const SAMPLE = { v: 1, b: ["wb", "an", "hi", "eu"], p: "wine", t: "엄마", f: "막내", m: "올해도 곁에 있어 줘서 고마워요.\n시들지 않는 꽃 한 다발 보내요." };
     const raw = location.hash.slice(1);
-    const data = raw ? WP.decode(raw) : SAMPLE;
+    // v1(예전 꽃다발)·v3 링크를 같은 모양으로 읽는다
+    const data = WP.readLetter(raw ? WP.decode(raw) : SAMPLE);
 
-    if (!data || !Array.isArray(data.b)) {
+    if (!data) {
       $("#scene").innerHTML = '<div class="invalid"><h1>편지를 열 수 없어요</h1><p>링크가 잘렸을 수 있어요. 보낸 분께 다시 받아 주세요.</p><a class="pill" href="create.html">꽃 편지 쓰기</a></div>';
       document.body.style.overflow = "auto";
       return;
     }
-    const to = (data.t || "").slice(0, 12), from = (data.f || "").slice(0, 12), msg = (data.m || "").slice(0, 120);
-    const paper = WP.PAPERS[data.p] ? data.p : "wine";
-    if (to) { $("#aTo").textContent = to + "님"; document.title = to + "님, 꽃 편지가 도착했어요"; }
+    const to = data.t, from = data.f, msg = data.m, paper = data.p;
+    if (to) { const nim = /님$/.test(to) ? to : to + "님"; $("#aTo").textContent = nim; document.title = nim + ", 꽃 편지가 도착했어요"; }
     $("#oTo").textContent = to || "You";
     $("#oFrom").textContent = from ? "— " + from : "";
     $("#note").classList.add("paper--" + paper);
@@ -159,8 +168,8 @@
       document.body.classList.add("is-opening");
       setTimeout(() => {
         document.body.classList.add("is-open");
-        WP.renderBouquet($("#bouquet"), data.b, { animate: true, layout: WP.unpackLayout(data.l), wrap: WP.WRAPS[data.w] ? data.w : "", tie: WP.TIES[data.k] ? data.k : "" });
-        const bloomEnd = 0.3 + data.b.length * 0.18 + 0.6;
+        WP.renderArrangement($("#bouquet"), data.kind, data.b, { animate: true, layout: data.l, opts: data.opts });
+        const bloomEnd = WP.bloomTime(data.kind, data.b.length);
         $("#note").style.animationDelay = bloomEnd + "s";
         const end = typeMsg(bloomEnd + 0.6);
         const after = $("#after"); after.hidden = false; after.style.animationDelay = end + 0.4 + "s";

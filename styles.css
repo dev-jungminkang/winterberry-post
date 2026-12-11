@@ -451,3 +451,34 @@ section { position: relative; }
 .card--ink { background: radial-gradient(circle at 50% 45%, #243042, #0b111b 85%); }
 .card--sand { background: radial-gradient(circle at 50% 45%, #e9cfa5, #c79d64 85%); }
 .card--mint { background: radial-gradient(circle at 50% 45%, #d3e3da, #9dbbab 85%); }
+
+/* ───────── 크리스마스 서비스: 첫 화면 문구 · D-day · 보내는 방법 · 마지막 권유 ───────── */
+.dday { display: inline-block; padding: 6px 14px; border: 1px solid rgba(217,180,106,.55); border-radius: 999px; font: 500 11px var(--sans); letter-spacing: .22em; color: var(--gold); }
+.dday[hidden] { display: none; }
+.hero__ko { font-family: var(--ko); font-weight: 400; font-size: clamp(15px, 1.1vw, 19px); line-height: 1.7; text-align: center; color: var(--ink); text-wrap: balance; transition-delay: .2s; }
+.hero__note { margin-top: -10px; font-size: 12px; color: var(--muted); text-align: center; }
+
+.how { min-height: 80vh; display: grid; place-content: center; justify-items: center; gap: 30px; padding: 10vh 6vw; z-index: 3; }
+.how__steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); gap: 22px; transition-delay: .15s; }
+.how__steps li { padding: 26px 24px; border-radius: 16px; border: 1px solid rgba(244,239,230,.22); background: rgba(10,10,10,.55); backdrop-filter: blur(6px); text-align: left; }
+.how__num { display: block; font: 500 11px var(--sans); letter-spacing: .2em; color: var(--lime); margin-bottom: 14px; }
+.how__steps b { display: block; font-family: var(--ko); font-weight: 600; color: var(--ink); font-size: clamp(18px, 1.4vw, 22px); margin-bottom: 10px; }
+.how__steps p { font-family: var(--ko); font-size: 14px; line-height: 1.7; color: var(--muted); }
+.how__go { padding: 13px 26px; font-size: 13px; }
+
+.sub-box { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.sub-box .sub-box__title { margin-bottom: 0; }
+.end__ko { font-family: var(--ko-serif); font-size: clamp(15px, 1.1vw, 18px); line-height: 1.7; color: rgba(244,239,230,.82); }
+.end__go { padding: 13px 26px; font-size: 13px; }
+
+@media (max-width: 760px) {
+  .how { min-height: auto; padding: 12vh 6vw; }
+  .how__steps { grid-template-columns: 1fr; width: 100%; max-width: 380px; gap: 12px; }
+  .how__steps li { padding: 20px; }
+  .hero__ko { font-size: 15px; padding: 0 6vw; }
+}
+
+/* 엽서 더미: 누르는 쪽으로 넘어간다 */
+.stack[data-side="left"] { cursor: w-resize; }
+.stack[data-side="right"] { cursor: e-resize; }
+.cards .hint { position: relative; z-index: 30; margin-top: 40px; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); }

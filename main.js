@@ -65,6 +65,68 @@
       desc: "세 개를 끈으로 묶어 꽂아요. 따뜻한 향이 겨울 다발과 잘 어울려요." },
     { id: "sa", src: "assets/m/star-anise.webp?v=15", en: "Star Anise", ko: "팔각",
       desc: "여덟 갈래 별 모양 향신료예요. 글루건으로 붙여 작은 별 장식처럼 써요." },
+    { id: "ge", src: "assets/m/gerbera.webp?v=16", en: "Gerbera", ko: "거베라",
+      desc: "동그란 얼굴처럼 활짝 핀 꽃이에요. 보는 사람까지 밝게 만들어요." },
+    { id: "cn", src: "assets/m/carnation.webp?v=16", en: "Carnation", ko: "카네이션",
+      desc: "주름진 꽃잎이 풍성하게 겹쳐요. 진한 버건디는 깊은 고마움을 뜻해요." },
+    { id: "pa", src: "assets/m/paperwhite.webp?v=16", en: "Paperwhite", ko: "수선화",
+      desc: "한겨울 실내에서 피는 작은 흰 수선화예요. 향이 아주 좋아요." },
+    { id: "hy", src: "assets/m/hyacinth.webp?v=16", en: "Hyacinth", ko: "히아신스",
+      desc: "작은 별 모양 꽃이 줄기를 따라 빽빽하게 피어요. 향이 방을 채워요." },
+    { id: "sc", src: "assets/m/scabiosa.webp?v=16", en: "Scabiosa", ko: "스카비오사",
+      desc: "바늘꽂이처럼 생긴 동그란 꽃이에요. 가는 줄기가 다발에 움직임을 줘요." },
+    { id: "xc", src: "assets/m/xmas-cactus.webp?v=16", en: "Christmas Cactus", ko: "크리스마스 선인장",
+      desc: "마디 끝에 분홍빛 꽃이 매달려요. 크리스마스 무렵에 꽃을 피워 이 이름이 붙었어요." },
+    { id: "ae", src: "assets/m/anemone.webp?v=16", en: "Anemone", ko: "아네모네",
+      desc: "하얀 꽃잎 가운데 까만 눈동자가 있어요. 또렷한 대비가 다발의 중심이 돼요." },
+    { id: "tu", src: "assets/m/tulip.webp?v=16", en: "Tulip", ko: "빨간 튤립",
+      desc: "꽃병에 꽂은 뒤에도 계속 자라며 고개를 돌려요. 사랑의 고백을 뜻해요." },
+    { id: "bt", src: "assets/m/bunny-tail.webp?v=16", en: "Bunny Tail", ko: "토끼꼬리풀",
+      desc: "토끼 꼬리처럼 보송한 이삭이 달린 풀이에요. 말려도 모양이 그대로예요." },
+    { id: "ju", src: "assets/m/juniper.webp?v=16", en: "Juniper", ko: "향나무",
+      desc: "푸른 비늘잎에 파란 열매가 맺혀요. 상쾌한 숲 향이 나요." },
+    { id: "lf", src: "assets/m/leatherleaf.webp?v=16", en: "Leatherleaf", ko: "레더리프",
+      desc: "꽃집에서 가장 흔히 쓰는 고사리 잎이에요. 오래가고 어떤 꽃과도 어울려요." },
+    { id: "pw", src: "assets/m/pussy-willow.webp?v=16", en: "Pussy Willow", ko: "버들강아지",
+      desc: "가지에 은빛 솜털 눈이 몽글몽글 맺혀요. 봄을 가장 먼저 알리는 가지예요." },
+    { id: "br", src: "assets/m/birch.webp?v=16", en: "Birch", ko: "자작나무",
+      desc: "하얀 껍질에 검은 줄무늬가 있는 가지예요. 눈 덮인 숲을 떠올리게 해요." },
+    { id: "ru", src: "assets/m/ruscus.webp?v=16", en: "Italian Ruscus", ko: "루스커스",
+      desc: "작고 윤기 나는 잎이 줄지어 달려요. 물 없이도 오래 버텨요." },
+    { id: "ol", src: "assets/m/olive.webp?v=16", en: "Olive", ko: "올리브",
+      desc: "가늘고 은빛 도는 잎이에요. 평화를 뜻하는 가지라 인사 다발에 좋아요." },
+    { id: "ce", src: "assets/m/cedar.webp?v=16", en: "Cedar", ko: "삼나무",
+      desc: "부드럽게 늘어지는 잎이 다발 아래로 흘러내려요. 숲 향이 진해요." },
+    { id: "iv", src: "assets/m/ivy.webp?v=16", en: "Ivy", ko: "아이비",
+      desc: "덩굴로 길게 늘어지는 잎이에요. 다발 가장자리에서 흐르듯 걸쳐 주세요." },
+    { id: "wh", src: "assets/m/wheat.webp?v=16", en: "Wheat", ko: "밀 이삭",
+      desc: "풍요를 뜻하는 금빛 이삭이에요. 건조 다발에 따뜻한 색을 더해요." },
+    { id: "ac", src: "assets/m/acorns.webp?v=16", en: "Acorns", ko: "도토리",
+      desc: "참나무 가지에 달린 도토리 한 쌍이에요. 숲에서 주운 듯한 느낌을 줘요." },
+    { id: "ca", src: "assets/m/crabapple.webp?v=16", en: "Crabapple", ko: "꽃사과",
+      desc: "작고 동그란 빨간 사과예요. 겨울까지 가지에 매달려 새들의 먹이가 돼요." },
+    { id: "pg", src: "assets/m/pomegranate.webp?v=16", en: "Pomegranate", ko: "석류",
+      desc: "속에 붉은 알이 가득 찬 열매예요. 풍성함과 행운을 뜻해요." },
+    { id: "py", src: "assets/m/pyracantha.webp?v=16", en: "Pyracantha", ko: "피라칸타",
+      desc: "작은 주황빛 열매가 가지를 빽빽하게 덮어요. 겨울 정원의 색이에요." },
+    { id: "st", src: "assets/m/stocking.webp?v=16", en: "Stocking", ko: "양말",
+      desc: "산타가 선물을 넣어 두는 빨간 양말이에요. 벽난로나 문고리에 걸어 두세요." },
+    { id: "gb", src: "assets/m/gift-box.webp?v=16", en: "Gift Box", ko: "선물 상자",
+      desc: "초록 포장지에 빨간 리본. 꽃다발 옆에 작은 상자 하나면 마음이 두 배가 돼요." },
+    { id: "gi", src: "assets/m/gingerbread.webp?v=16", en: "Gingerbread", ko: "진저브레드",
+      desc: "생강과 계피를 넣어 구운 사람 모양 쿠키예요. 겨울 향이 가장 먼저 나는 과자예요." },
+    { id: "cc", src: "assets/m/candy-cane.webp?v=16", en: "Candy Cane", ko: "캔디케인",
+      desc: "지팡이 모양 박하 사탕이에요. 트리에 걸면 바로 크리스마스가 돼요." },
+    { id: "cd", src: "assets/m/candle.webp?v=16", en: "Candle", ko: "초",
+      desc: "겨울 저녁을 밝히는 작은 불빛이에요. 꽃 근처에서는 꼭 불을 조심하세요." },
+    { id: "sn", src: "assets/m/snowflake.webp?v=16", en: "Snowflake", ko: "눈송이",
+      desc: "같은 모양이 하나도 없다는 여섯 갈래 눈 결정이에요." },
+    { id: "gs", src: "assets/m/gold-star.webp?v=16", en: "Gold Star", ko: "금별",
+      desc: "트리 맨 꼭대기에 올리는 별이에요. 동방박사를 이끈 별을 뜻해요." },
+    { id: "om", src: "assets/m/ornaments.webp?v=16", en: "Ornaments", ko: "오너먼트",
+      desc: "빨강, 금색, 초록 유리 방울이에요. 가지 끝에 걸면 빛을 받아 반짝여요." },
+    { id: "gp", src: "assets/m/gold-pinecones.webp?v=16", en: "Gilded Pinecones", ko: "금은 솔방울",
+      desc: "솔방울에 금색과 은색을 입혔어요. 리스와 다발에 반짝임을 더해요." },
   ];
 
   /* ───── 메뉴 ───── */
@@ -106,7 +168,7 @@
     const h = HERBS[i % HERBS.length];
     return `<span class="marquee__item"><img src="${h.src}" alt="" onerror="this.style.display='none'">${n}</span>`;
   }).join("");
-  track.innerHTML = itemHTML + itemHTML;
+  if (track) track.innerHTML = itemHTML + itemHTML;
 
   /* ───── 마우스 ───── */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0 };
@@ -135,10 +197,34 @@
   };
   stack.addEventListener("mouseenter", () => { fanned = true; layoutCards(); });
   stack.addEventListener("mouseleave", () => { fanned = false; layoutCards(); });
+  /* 오른쪽 절반을 누르면 맨 앞 카드가 오른쪽으로 빠져 뒤로 가고(다음),
+     왼쪽 절반을 누르면 맨 뒤 카드가 왼쪽에서 들어와 맨 앞으로 온다(이전) */
+  let busy = false;
+  const sideOf = (e) => { const r = stack.getBoundingClientRect(); return e.clientX < r.left + r.width / 2 ? -1 : 1; };
+  const flipCards = (dir) => {
+    if (busy) return;
+    busy = true;
+    const out = stack.offsetWidth * 0.75;
+    if (dir > 0) {
+      const front = order[order.length - 1];
+      front.style.transform = `translate(${out}px, -24px) rotate(14deg)`;
+      setTimeout(() => { order = [front, ...order.slice(0, -1)]; layoutCards(); busy = false; }, 260);
+    } else {
+      const back = order[0];
+      back.style.transition = "none";
+      back.style.zIndex = order.length + 1;
+      back.style.transform = `translate(${-out}px, -24px) rotate(-14deg)`;
+      void back.offsetWidth;
+      back.style.transition = "";
+      order = [...order.slice(1), back];
+      layoutCards();
+      setTimeout(() => { busy = false; }, 320);
+    }
+  };
+  stack.addEventListener("mousemove", (e) => { stack.dataset.side = sideOf(e) < 0 ? "left" : "right"; });
   stack.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
-    order = [order[order.length - 1], ...order.slice(0, -1)];
-    layoutCards();
+    flipCards(sideOf(e));
   });
   layoutCards();
 
@@ -148,7 +234,7 @@
   const herbEls = HERBS.map((h, i) => {
     const d = document.createElement("div");
     d.className = "herb";
-    d.innerHTML = `<img src="${h.src}" alt="${h.ko}" onerror="this.style.visibility='hidden'">`;
+    d.innerHTML = `<img src="${h.src}" alt="${h.ko}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
     d.addEventListener("click", () => go(i));
     carousel.appendChild(d);
     return d;
@@ -186,21 +272,30 @@
     $$(".story").forEach((s) => (s.hidden = s.dataset.lang !== btn.dataset.lang));
   }));
 
-  /* ───── 구독 (서버 없음: 화면에서만 완료 표시) ───── */
-  $("#subForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    $("#subDone").hidden = false;
-    e.target.reset();
-  });
+  /* ───── 크리스마스 D-day (한국 시간 기준) ───── */
+  {
+    const kst = new Date(Date.now() + 9 * 3600e3);
+    const y = kst.getUTCFullYear(), m = kst.getUTCMonth(), d = kst.getUTCDate();
+    const left = Math.round((Date.UTC(y, 11, 25) - Date.UTC(y, m, d)) / 86400e3);
+    const text = left > 0 && left <= 60 ? `CHRISTMAS D-${left}` : left === 0 ? "MERRY CHRISTMAS · D-DAY" : "";
+    $$("[data-dday]").forEach((el) => { el.textContent = text; el.hidden = !text; });
+  }
 
   /* ───── 터지는 띠 (캔버스 파티클) ───── */
   const canvas = $("#burst"), ctx = canvas.getContext("2d");
   const sprites = [];
-  HERBS.forEach((h) => {
-    const img = new Image();
-    img.onload = () => sprites.push(img);
-    img.src = h.src;
-  });
+  // 소재 이미지는 띠가 화면 가까이 올 때 한 번만 불러온다(첫 화면 로딩을 가볍게)
+  const loadSprites = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    loadSprites.disconnect();
+    HERBS.forEach((h) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => sprites.push(img);
+      img.src = h.src;
+    });
+  }, { rootMargin: "800px 0px" });
+  loadSprites.observe(canvas);
   const fallbackColors = ["#c8202b", "#e33b3b", "#7aa63a", "#c9d86a", "#b8c7b0", "#8a5a34"];
   let particles = [];
   let stripVisible = false;

@@ -1,0 +1,127 @@
+/* Winterberry Post — 작품 그리기
+   배치(layout): 소재마다 { x, y, r, s, f, z } — 규칙(rule)마다 뜻을 다르게 읽는다
+     stem 줄기형: 바탕의 한 점을 기준으로 위치(x,y %)·각도·크기 (꽃다발, 센터피스)
+     ring 링형: x = 링 위의 각도(°), y = 링 안팎 거리(%), r = 소재 자체 각도 (리스)
+   renderArrangement(el, kind, ids, { animate, layout, opts }) 가 작품을 그린다 */
+(() => {
+  const WP = (window.WP = window.WP || {});
+
+  const clamp = (v, [a, b], d) => (Number.isFinite(+v) ? Math.min(b, Math.max(a, +v)) : d);
+
+  /* 링크에서 읽은 배치를 작품의 범위 안으로 정리. 비어 있으면 기본 자리 */
+  const fixLayout = (kind, ids, layout = []) => {
+    const K = WP.kindOf(kind), lim = K.limits;
+    return ids.map((_, i) => {
+      const d = WP.slotOf(kind, i, ids.length), l = layout[i] || {};
+      return { x: clamp(l.x, lim.x, d.x), y: clamp(l.y, lim.y, d.y), r: clamp(l.r, lim.r, d.r),
+        s: clamp(l.s, lim.s, d.s), f: l.f === -1 ? -1 : 1, z: clamp(l.z, lim.z, d.z) };
+    });
+  };
+  /* 링크에 담을 때는 짧은 숫자 배열로 */
+  const packLayout = (L) => L.map((l) => [Math.round(l.x), Math.round(l.y), Math.round(l.r), Math.round(l.s * 100), l.f, l.z]);
+  const unpackLayout = (a) => (Array.isArray(a) ? a.map((v) => (Array.isArray(v) ? { x: v[0], y: v[1], r: v[2], s: v[3] / 100, f: v[4], z: v[5] } : {})) : []);
+
+  /* 알아서 예쁘게: 가운데를 높게, 양옆으로 부채꼴 + 약간의 흔들림 (리스는 링 위에 고르게) */
+  const shuffleLayout = (kind, n) => {
+    const K = WP.kindOf(kind), sp = K.spread;
+    const rnd0 = (a) => (Math.random() * 2 - 1) * a;
+    if (K.rule === "ring") {
+      const start = Math.random() * 360, dir = Math.random() < 0.5 ? 1 : -1;
+      return [...Array(n).keys()].map((i) => {
+        let a = start + (360 / n) * i + rnd0(10);
+        a = ((a + 180) % 360 + 360) % 360 - 180;
+        return { x: a, y: rnd0(12), r: dir * 70 + rnd0(20), s: 0.9 + rnd0(0.15), f: dir, z: 5 + Math.round(Math.random() * 4) };
+      });
+    }
+    const order = [...Array(n).keys()].sort(() => Math.random() - 0.5);
+    const rnd = (a) => (Math.random() * 2 - 1) * a;
+    return order.map((k) => {
+      const side = k === 0 ? 0 : (k % 2 ? -1 : 1) * Math.ceil(k / 2);
+      return { x: side * sp.x + rnd(6), y: Math.abs(side) * sp.y + rnd(4), r: side * sp.r + rnd(10),
+        s: 1 - Math.abs(side) * sp.s + rnd(0.06), f: Math.random() < 0.3 ? -1 : 1, z: 10 - Math.abs(side) * 2 + (Math.random() < 0.5 ? 1 : 0) };
+    });
+  };
+
+  /* 링 반지름(컨테이너 너비 대비 cqw) — letter.css 의 리스 크기와 맞춘다 */
+  const RING_R = 31;
+  const applyStem = (img, l) => {
+    img.style.setProperty("--x", l.x + "%"); img.style.setProperty("--y", l.y + "%");
+    img.style.setProperty("--a", l.x + "deg"); img.style.setProperty("--rad", (RING_R * (1 + l.y / 100)).toFixed(2) + "cqw");
+    img.style.setProperty("--r", l.r + "deg"); img.style.setProperty("--s", l.s); img.style.setProperty("--fx", l.f);
+    img.style.zIndex = l.z;
+  };
+
+  const addImg = (el, cls, src, onFail) => {
+    const img = document.createElement("img");
+    img.className = cls; img.src = src; img.alt = ""; img.draggable = false;
+    img.onerror = () => { img.remove(); onFail && onFail(); };
+    el.appendChild(img);
+    return img;
+  };
+
+  /* 작품별 바탕: 소재 뒤(back)와 앞(front)에 그릴 것 */
+  /* 바탕 이미지를 뒤에 하나, 앞(아래쪽만 보이게)에 하나 깔아 줄기 끝을 덮는다 */
+  const potBase = (items, key) => ({
+    back(el, o) { const it = items[o[key]]; if (it && it.src) addImg(el, "base", it.src); return it; },
+    front(el, o, n, animate, it) { if (it && it.src) addImg(el, "base base--front", it.src); },
+  });
+  const BASES = {
+    centerpiece: potBase(WP.POTS, "pt"),
+    wreath: {
+      back(el) { addImg(el, "base base--ring", "assets/m/wreath.webp" + WP.V); },
+      front(el, o, n, animate) {
+        const t = WP.TIES[o.k] ? o.k : "";
+        if (t === "no" || !n) return;
+        const k = document.createElement("div");
+        k.className = "tie tie--img tie--ring";
+        addImg(k, "", WP.TIES[t].src, () => k.remove());
+        if (animate) k.style.animationDelay = 0.2 + n * 0.14 + "s";
+        el.appendChild(k);
+      },
+    },
+    bouquet: {
+      back(el, o) {
+        const w = WP.WRAPS[o.w] && WP.WRAPS[o.w].src ? WP.WRAPS[o.w] : null;
+        el.classList.toggle("has-wrap", !!w);
+        if (w) addImg(el, "wrap", w.src, () => el.classList.remove("has-wrap"));
+        return w;
+      },
+      front(el, o, n, animate, w) {
+        if (w) addImg(el, "wrap wrap--front", w.src);
+        const t = WP.TIES[o.k] ? o.k : "";
+        if (t !== "no" && n) {
+          const k = document.createElement("div");
+          k.className = "tie tie--img";
+          addImg(k, "", WP.TIES[t].src, () => k.remove());
+          if (animate) k.style.animationDelay = 0.2 + n * 0.18 + "s";
+          el.appendChild(k);
+        }
+      },
+    },
+  };
+
+  const renderArrangement = (el, kind, ids, { animate = false, layout, opts = {} } = {}) => {
+    const K = WP.kindOf(kind), base = BASES[kind] || BASES.bouquet;
+    const o = WP.fixOptions(kind, opts);
+    el.innerHTML = "";
+    el.dataset.kind = kind; el.dataset.rule = K.rule;
+    const list = ids.slice(0, K.max);
+    const L = fixLayout(kind, list, layout);
+    const ctx = base.back(el, o);
+    list.forEach((id, i) => {
+      const f = WP.material(id);
+      if (!f) return;
+      const img = addImg(el, "stem", f.src);
+      img.alt = f.ko; img.dataset.i = i;
+      applyStem(img, L[i]);
+      if (animate) img.style.animationDelay = 0.15 + i * (K.rule === "ring" ? 0.14 : 0.18) + "s";
+    });
+    base.front(el, o, list.length, animate, ctx);
+    el.classList.toggle("is-anim", animate);
+    return L;
+  };
+  /* 작품이 다 피어나는 데 걸리는 시간(초) */
+  const bloomTime = (kind, n) => 0.3 + n * (WP.kindOf(kind).rule === "ring" ? 0.14 : 0.18) + 0.6;
+
+  Object.assign(WP, { fixLayout, packLayout, unpackLayout, shuffleLayout, applyStem, renderArrangement, bloomTime });
+})();

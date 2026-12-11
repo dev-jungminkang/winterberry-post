@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>꽃 편지 쓰기 — Winterberry Post</title>
 <meta name="description" content="직접 고른 겨울 꽃으로 꽃다발을 묶고, 한 줄 마음을 적어 링크로 보내세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Winterberry Post" />
+<meta property="og:title" content="크리스마스 꽃 편지, 무료로 보내세요" />
+<meta property="og:description" content="겨울 꽃다발에 한 줄 마음을 담아 링크 하나로 보내요." />
+<meta property="og:image" content="https://dev-jungminkang.github.io/winterberry-post/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=13" />
+<link rel="stylesheet" href="letter.css?v=20" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -30,6 +38,13 @@
   .cats button[aria-selected="true"] { border-color: var(--gold); color: #000; background: var(--gold); }
   .cats button i { font-style: normal; opacity: .6; margin-left: 4px; }
   .flower[hidden] { display: none; }
+  /* 00 작품 고르기 */
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kind { display: grid; justify-items: center; gap: 6px; padding: 14px 8px 12px; border: 1px solid var(--line); border-radius: 14px; transition: .25s; }
+  .kind img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+  .kind b { font: 400 15px var(--ko-serif); }
+  .kind small { font-size: 11px; color: var(--muted); }
+  .kind[aria-pressed="true"] { border-color: var(--gold); background: rgba(217,180,106,.08); }
   .flowers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .flower { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px 10px; background: radial-gradient(circle at 50% 35%, #15120f, #050505 75%); transition: border-color .25s, transform .25s, background .25s; }
   .flower img { width: 72%; margin: 0 auto; aspect-ratio: 1; object-fit: contain; transition: transform .35s; }
@@ -117,23 +132,25 @@
   <main>
     <div class="head">
       <p class="head__eyebrow">WRITE A LETTER</p>
-      <h1>TIE A BOUQUET</h1>
+      <h1 id="headTitle">TIE A BOUQUET</h1>
       <p>꽃을 고르고, 한 줄 마음을 적으면 링크 하나로 전해져요.</p>
     </div>
 
     <form class="steps" id="form" autocomplete="off">
       <section>
-        <div class="step__label"><span class="step__no">01</span><span class="step__title">꽃 고르기</span><span class="step__hint" id="pickHint">최대 5송이</span></div>
+        <div class="step__label"><span class="step__no">00</span><span class="step__title">무엇을 만들까요?</span></div>
+        <div class="kinds" id="kinds"></div>
+      </section>
+
+      <section>
+        <div class="step__label"><span class="step__no">01</span><span class="step__title">소재 고르기</span><span class="step__hint" id="pickHint">최대 5개</span></div>
         <div class="cats" id="cats" role="tablist"></div>
         <div class="flowers" id="flowers"></div>
       </section>
 
       <section>
-        <div class="step__label"><span class="step__no">02</span><span class="step__title">꽃다발 꾸미기</span><span class="step__hint">미리보기에서 꽃을 끌어 옮겨요</span></div>
-        <p class="opt__label">포장</p>
-        <div class="chips" id="wraps"></div>
-        <p class="opt__label">묶음 장식</p>
-        <div class="chips" id="ties"></div>
+        <div class="step__label"><span class="step__no">02</span><span class="step__title" id="optTitle">꽃다발 꾸미기</span><span class="step__hint">미리보기에서 소재를 끌어 옮겨요</span></div>
+        <div id="opts"></div>
       </section>
 
       <section>
@@ -176,7 +193,7 @@
             <button type="button" data-act="front">맨 앞</button>
           </div>
           <button type="button" class="tools__reset" data-act="reset">처음대로</button>
-          <p class="tools__hint" id="toolsHint">꽃을 눌러 고른 뒤 끌어서 옮기고, 크기와 각도를 바꿔 보세요.</p>
+          <p class="tools__hint" id="toolsHint">소재를 눌러 고른 뒤 끌어서 옮기고, 크기와 각도를 바꿔 보세요.</p>
         </div>
         <div class="note" id="note">
           <p class="note__to">To. <b id="pTo">You</b></p>
@@ -191,8 +208,8 @@
   <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
     <div class="done__box">
       <img class="done__seal" src="assets/stamp.webp?v=13" alt="" />
-      <h2 id="doneTitle">꽃 편지가 묶였어요</h2>
-      <p>아래 링크를 카카오톡이나 문자로 보내 주세요.<br />받는 사람이 열면 꽃다발이 피어나요.</p>
+      <h2 id="doneTitle">꽃 편지가 준비됐어요</h2>
+      <p>아래 링크를 카카오톡이나 문자로 보내 주세요.<br />받는 사람이 열면 꽃이 피어나요.</p>
       <div class="linkbox"><input id="link" readonly aria-label="편지 링크" /><button class="pill pill--solid" id="copy" type="button">복사</button></div>
       <div class="done__actions">
         <a class="pill" id="open" href="#" target="_blank" rel="noopener">미리 열어 보기</a>
@@ -202,20 +219,28 @@
     </div>
   </div>
 
-  <script src="letter-common.js?v=13"></script>
+  <script src="js/materials.js?v=18"></script>
+  <script src="js/kinds.js?v=18"></script>
+  <script src="js/arrange.js?v=18"></script>
+  <script src="js/link.js?v=18"></script>
   <script>
   (() => {
     const $ = (s) => document.querySelector(s);
-    const state = { b: ["wb", "an", "hi"], L: [], w: "", k: "", p: "wine", t: "", f: "", m: "" };
+    // 지금 만드는 작품: create.html?a=wreath 처럼 바로 열 수도 있다
+    const q = new URLSearchParams(location.search);
+    let kind = WP.KINDS[q.get("a")] ? q.get("a") : "bouquet";
+    let K = WP.kindOf(kind);
+    const state = { b: [...K.defaults], L: [], o: WP.fixOptions(kind), p: "wine", t: "", f: "", m: "" };
+    const HEADS = { bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
+    const KIND_ICONS = { bouquet: "assets/m/kraft-wrap.webp", centerpiece: "assets/m/terracotta-pot.webp", wreath: "assets/m/wreath.webp" };
+    const KIND_NOTES = { bouquet: "손에 쥐는 한 다발", centerpiece: "식탁 위 낮은 화분", wreath: "문에 거는 둥근 링" };
     let sel = -1; // 미리보기에서 고른 꽃 번호
     // 메인 사이트에서 넘어온 꽃 구성: create.html?b=wb,an,hi&w=kraft&k=tb
-    const q = new URLSearchParams(location.search);
     if (q.get("b")) {
-      const picked = [...new Set(q.get("b").split(","))].filter((id) => WP.FLOWERS.some((f) => f.id === id)).slice(0, 5);
+      const picked = [...new Set(q.get("b").split(","))].filter((id) => WP.material(id)).slice(0, K.max);
       if (picked.length) state.b = picked;
     }
-    if (WP.WRAPS[q.get("w")]) state.w = q.get("w");
-    if (WP.TIES[q.get("k")]) state.k = q.get("k");
+    K.options.forEach(({ key, items }) => { if (items[q.get(key)]) state.o[key] = q.get(key); });
 
     // 반짝이
     const sp = $("#sparkles");
@@ -239,23 +264,23 @@
       t.addEventListener("click", () => { cat = k; showCat(); });
       catsEl.appendChild(t);
     });
-    WP.FLOWERS.forEach((f) => {
+    WP.materialsFor(kind).forEach((f) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "flower"; b.dataset.id = f.id; b.dataset.cat = f.cat;
-      b.innerHTML = `<i class="flower__no"></i><img src="${f.src}" alt="" /><span>${f.ko}</span>`;
+      b.innerHTML = `<i class="flower__no"></i><img src="${f.src}" alt="" loading="lazy" decoding="async" /><span>${f.ko}</span>`;
       // 아직 파일이 없는 소재는 숨긴다
       b.querySelector("img").addEventListener("error", () => { b.dataset.missing = "1"; showCat(); countCats(); });
       b.addEventListener("click", () => {
         const i = state.b.indexOf(f.id);
         if (i >= 0) { state.b.splice(i, 1); state.L.splice(i, 1); sel = -1; }
-        else if (state.b.length < 5) state.b.push(f.id);
-        else { $("#pickHint").textContent = "5송이까지 고를 수 있어요"; return; }
-        $("#pickHint").textContent = "최대 5송이";
+        else if (state.b.length < K.max) state.b.push(f.id);
+        else { $("#pickHint").textContent = K.max + "개까지 고를 수 있어요"; return; }
+        $("#pickHint").textContent = "최대 " + K.max + "개";
         render(true);
       });
       flowersEl.appendChild(b);
     });
-    const firstPick = WP.FLOWERS.find((f) => f.id === state.b[0]);
+    const firstPick = WP.material(state.b[0]);
     if (firstPick) cat = firstPick.cat;
     showCat(); countCats();
 
@@ -269,17 +294,42 @@
       papersEl.appendChild(b);
     });
 
-    // 포장 · 묶음 장식
+    // 바탕 옵션 (꽃다발: 포장 · 묶음 장식)
     const chipRow = (el, items, keyName) => Object.entries(items).forEach(([key, it]) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.dataset.key = key; b.dataset.group = keyName;
       b.innerHTML = (it.src ? `<img src="${it.src}" alt="" />` : "<i>—</i>") + it.ko;
       if (it.src) b.querySelector("img").addEventListener("error", () => b.remove());
-      b.addEventListener("click", () => { state[keyName] = key; render(true); });
+      b.addEventListener("click", () => { state.o[keyName] = key; render(true); });
       el.appendChild(b);
     });
-    chipRow($("#wraps"), WP.WRAPS, "w");
-    chipRow($("#ties"), WP.TIES, "k");
+    const buildOptions = () => {
+      const box = $("#opts"); box.innerHTML = "";
+      K.options.forEach(({ key, ko, items }) => {
+        const label = document.createElement("p"); label.className = "opt__label"; label.textContent = ko;
+        const row = document.createElement("div"); row.className = "chips";
+        box.append(label, row); chipRow(row, items, key);
+      });
+      $("#optTitle").textContent = K.ko + " 꾸미기";
+      $("#headTitle").textContent = HEADS[kind] || "MAKE A LETTER";
+      $("#pickHint").textContent = "최대 " + K.max + "개";
+    };
+
+    // 00 작품 고르기: 바꾸면 고른 소재는 그대로, 배치와 바탕은 새 작품의 기본으로
+    Object.entries(WP.KINDS).forEach(([k, it]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "kind"; b.dataset.kind = k;
+      b.innerHTML = `<img src="${KIND_ICONS[k]}${WP.V}" alt="" /><b>${it.ko}</b><small>${KIND_NOTES[k] || ""}</small>`;
+      b.addEventListener("click", () => {
+        if (k === kind) return;
+        kind = k; K = WP.kindOf(k);
+        state.b = state.b.slice(0, K.max); state.L = []; state.o = WP.fixOptions(k); sel = -1;
+        const u = new URL(location.href); u.searchParams.set("a", k); history.replaceState(null, "", u);
+        buildOptions(); lastBouquet = ""; render(true);
+      });
+      $("#kinds").appendChild(b);
+    });
+    buildOptions();
 
     // 미리보기에서 직접 꾸미기: 꽃을 눌러 고르고 끌어서 옮긴다
     const bq = $("#bouquet");
@@ -298,15 +348,25 @@
       bq.classList.remove("is-anim");
       const i = +st.dataset.i;
       select(i);
-      drag = { i, x: e.clientX, y: e.clientY, w: st.offsetWidth, h: st.offsetHeight, l0: { ...state.L[i] } };
+      const box = bq.getBoundingClientRect();
+      drag = { i, x: e.clientX, y: e.clientY, w: st.offsetWidth, h: st.offsetHeight, l0: { ...state.L[i] },
+        cx: box.left + box.width / 2, cy: box.top + box.height / 2, R: box.width * 0.31 };
       st.setPointerCapture(e.pointerId);
       bq.classList.add("is-drag");
     });
     bq.addEventListener("pointermove", (e) => {
       if (!drag) return;
       const l = state.L[drag.i];
-      l.x = Math.max(-70, Math.min(70, drag.l0.x + ((e.clientX - drag.x) / drag.w) * 100));
-      l.y = Math.max(-60, Math.min(40, drag.l0.y + ((e.clientY - drag.y) / drag.h) * 100));
+      const lim = K.limits, cl = (v, [a, b]) => Math.max(a, Math.min(b, v));
+      if (K.rule === "ring") {
+        // 링 위로 끌면 각도가, 안팎으로 끌면 링에서의 거리가 바뀐다
+        const dx = e.clientX - drag.cx, dy = e.clientY - drag.cy;
+        l.x = Math.round((Math.atan2(dx, -dy) * 180) / Math.PI);
+        l.y = cl((Math.hypot(dx, dy) / drag.R - 1) * 100, lim.y);
+      } else {
+        l.x = cl(drag.l0.x + ((e.clientX - drag.x) / drag.w) * 100, lim.x);
+        l.y = cl(drag.l0.y + ((e.clientY - drag.y) / drag.h) * 100, lim.y);
+      }
       update(drag.i);
     });
     const endDrag = () => { drag = null; bq.classList.remove("is-drag"); };
@@ -316,21 +376,22 @@
     bq.addEventListener("wheel", (e) => {
       if (sel < 0 || !e.target.closest(".stem")) return;
       e.preventDefault();
-      const l = state.L[sel]; l.s = Math.max(0.4, Math.min(1.6, l.s - Math.sign(e.deltaY) * 0.05)); update(sel);
+      const l = state.L[sel]; l.s = Math.max(K.limits.s[0], Math.min(K.limits.s[1], l.s - Math.sign(e.deltaY) * 0.05)); update(sel);
     }, { passive: false });
 
     $("#tools").addEventListener("click", (e) => {
       const act = e.target.closest("button")?.dataset.act;
       if (!act) return;
-      if (act === "shuffle") { state.L = WP.shuffleLayout(state.b.length); lastBouquet = ""; render(true); return; }
+      if (act === "shuffle") { state.L = WP.shuffleLayout(kind, state.b.length); lastBouquet = ""; render(true); return; }
       if (act === "reset") { state.L = []; lastBouquet = ""; render(true); return; }
       if (sel < 0) return;
       const l = state.L[sel];
       bq.classList.remove("is-anim");
-      if (act === "smaller") l.s = Math.max(0.4, l.s - 0.08);
-      if (act === "bigger") l.s = Math.min(1.6, l.s + 0.08);
-      if (act === "left") l.r = Math.max(-90, l.r - 8);
-      if (act === "right") l.r = Math.min(90, l.r + 8);
+      const lim = K.limits;
+      if (act === "smaller") l.s = Math.max(lim.s[0], l.s - 0.08);
+      if (act === "bigger") l.s = Math.min(lim.s[1], l.s + 0.08);
+      if (act === "left") l.r = Math.max(lim.r[0], l.r - 8);
+      if (act === "right") l.r = Math.min(lim.r[1], l.r + 8);
       if (act === "flip") l.f = l.f === -1 ? 1 : -1;
       if (act === "front") l.z = Math.min(20, Math.max(...state.L.map((x) => x.z)) + 1);
       update(sel);
@@ -358,12 +419,13 @@
         b.setAttribute("aria-pressed", i >= 0);
         b.querySelector(".flower__no").textContent = i >= 0 ? i + 1 : "";
       });
+      document.querySelectorAll(".kind").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === kind));
       document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === state.p));
-      document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", state[b.dataset.group] === b.dataset.key));
-      state.L = WP.fixLayout(state.b, state.L);
-      const key = [state.b.join(","), state.w, state.k].join("|");
+      document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", state.o[b.dataset.group] === b.dataset.key));
+      state.L = WP.fixLayout(kind, state.b, state.L);
+      const key = [kind, state.b.join(","), JSON.stringify(state.o)].join("|");
       if (key !== lastBouquet) {
-        WP.renderBouquet(bq, state.b, { animate, layout: state.L, wrap: state.w, tie: state.k });
+        WP.renderArrangement(bq, kind, state.b, { animate, layout: state.L, opts: state.o });
         lastBouquet = key; select(sel < state.b.length ? sel : -1);
       }
       $("#bouquet").classList.toggle("is-empty", state.b.length === 0);
@@ -377,11 +439,9 @@
     const done = $("#done");
     $("#form").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!state.b.length) { $("#pickHint").textContent = "꽃을 한 송이 이상 골라 주세요"; flowersEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!state.b.length) { $("#pickHint").textContent = "소재를 하나 이상 골라 주세요"; flowersEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       if (!state.m.trim()) { $("#msg").focus(); $("#msg").placeholder = "한 줄이라도 마음을 적어 주세요."; return; }
-      const data = { v: 1, b: state.b, l: WP.packLayout(state.L), p: state.p, t: state.t, f: state.f, m: state.m.trim() };
-      if (state.w) data.w = state.w;
-      if (state.k) data.k = state.k;
+      const data = WP.makeLetter({ kind, b: state.b, L: state.L, opts: state.o, p: state.p, t: state.t, f: state.f, m: state.m.trim() });
       const url = WP.letterUrl(data);
       $("#link").value = url; $("#open").href = url;
       $("#share").hidden = !navigator.share;

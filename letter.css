@@ -56,6 +56,28 @@ a { color: inherit; }
   to { opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)); }
 }
 @keyframes tieIn { from { opacity: 0; transform: translateX(-50%) scale(.4); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+/* 센터피스 화분: 화분 테두리에서 꽃이 넓고 낮게 퍼진다 */
+.bouquet .base { position: absolute; left: 50%; bottom: -2%; width: 52%; transform: translateX(-50%); z-index: 0; pointer-events: none;
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
+.bouquet .base--front { z-index: 30; clip-path: inset(32% 0 0 0); filter: none; }
+.bouquet[data-kind="centerpiece"] .stem { bottom: 34%; width: 54%; }
+.bouquet.is-anim .base { animation: tieIn .6s ease both; }
+
+/* 리스: 링 위에 소재를 돌려 붙인다 (x = 각도, y = 링 안팎) */
+.bouquet[data-rule="ring"] { aspect-ratio: 1; container-type: inline-size; }
+.bouquet .base--ring { left: 4%; top: 4%; bottom: auto; width: 92%; transform: none; }
+.bouquet.is-anim .base--ring { animation: ringBase .7s ease both; }
+.bouquet[data-rule="ring"] .stem { left: 50%; top: 50%; bottom: auto; width: 29%; transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)); }
+.bouquet[data-rule="ring"].is-anim .stem { animation: ringIn .8s cubic-bezier(.2,.8,.2,1.2) both; }
+.bouquet .tie--ring { left: 50%; top: calc(50% + 30cqw); bottom: auto; width: 26%; transform: translate(-50%, -50%); z-index: 40; }
+.bouquet[data-rule="ring"].is-anim .tie--ring { animation: ringTie .6s ease both; }
+@keyframes ringIn {
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(.2); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)); }
+}
+@keyframes ringBase { from { opacity: 0; transform: rotate(-30deg) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes ringTie { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .bouquet:empty::after, .bouquet.is-empty::after { content: "꽃을 골라 주세요"; position: absolute; inset: 0; display: grid; place-content: center; font-family: var(--ko-serif); color: var(--muted); }
 
 /* 편지 카드 */
