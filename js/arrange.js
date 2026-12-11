@@ -123,7 +123,20 @@
     },
   };
 
-  const renderArrangement = (el, kind, ids, { animate = false, layout, opts = {} } = {}) => {
+  /* 리본 위치 [가로, 세로] 정리: 작품 너비의 %, 범위 밖은 잘라 내고 제자리면 null */
+  const fixTie = (tp) => {
+    if (!Array.isArray(tp)) return null;
+    const c = (v, a, b) => Math.max(a, Math.min(b, Math.round(+v || 0)));
+    const x = c(tp[0], -40, 40), y = c(tp[1], -70, 20);
+    return x || y ? [x, y] : null;
+  };
+  const setTie = (el, tp) => {
+    const T = fixTie(tp);
+    if (T) { el.style.setProperty("--tx", T[0]); el.style.setProperty("--ty", T[1]); }
+    else { el.style.removeProperty("--tx"); el.style.removeProperty("--ty"); }
+  };
+
+  const renderArrangement = (el, kind, ids, { animate = false, layout, opts = {}, tie = null } = {}) => {
     const K = WP.kindOf(kind), base = BASES[kind] || BASES.bouquet;
     const o = WP.fixOptions(kind, opts);
     el.innerHTML = "";
@@ -146,11 +159,12 @@
       if (animate) img.style.animationDelay = 0.2 + i * (K.rule === "ring" ? 0.08 : 0.07) + "s"; // 거의 함께, 살짝 번지듯
     });
     base.front(el, o, list.length, animate, ctx);
+    setTie(el, tie);
     el.classList.toggle("is-anim", animate);
     return L;
   };
   /* 작품이 다 피어나는 데 걸리는 시간(초) */
   const bloomTime = (kind, n) => 0.2 + n * (WP.kindOf(kind).rule === "ring" ? 0.08 : 0.07) + 1.6;
 
-  Object.assign(WP, { fixLayout, packLayout, unpackLayout, shuffleLayout, applyStem, renderArrangement, bloomTime });
+  Object.assign(WP, { fixTie, setTie, fixLayout, packLayout, unpackLayout, shuffleLayout, applyStem, renderArrangement, bloomTime });
 })();

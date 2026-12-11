@@ -30,15 +30,18 @@
       l: WP.unpackLayout(raw.l),
       p: WP.PAPERS[raw.p] ? raw.p : "wine",
       t: String(raw.t || "").slice(0, 12), f: String(raw.f || "").slice(0, 12), m: String(raw.m || "").slice(0, 120),
+      tp: WP.fixTie(raw.tp),
     };
   };
 
   /* 작품 → v3 링크 데이터 (기본값인 옵션은 빼서 링크를 짧게) */
-  const makeLetter = ({ kind, b, L, opts, p, t, f, m }) => {
+  const makeLetter = ({ kind, b, L, opts, p, t, f, m, tp }) => {
     const o = {};
     Object.entries(WP.fixOptions(kind, opts)).forEach(([k, v]) => { if (v) o[k] = v; });
     const d = { v: 3, a: kind, b, l: WP.packLayout(L), p, t, f, m };
     if (Object.keys(o).length) d.o = o;
+    const T = WP.fixTie(tp);
+    if (T) d.tp = T;
     return d;
   };
 

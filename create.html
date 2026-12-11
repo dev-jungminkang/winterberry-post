@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=42" />
+<link rel="stylesheet" href="letter.css?v=46" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -87,7 +87,7 @@
   .flower__no { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #000; font: 600 11px/22px var(--sans); text-align: center; opacity: 0; transform: scale(.5); transition: .25s; }
   .flower[aria-pressed="true"] .flower__no { opacity: 1; transform: none; }
 
-  .papers { display: flex; gap: 12px; }
+  .papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
   .swatch { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
   .swatch i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); flex: none; }
   .swatch[aria-pressed="true"] { border-color: var(--gold); }
@@ -124,6 +124,8 @@
   .seltag.is-on { opacity: 1; }
   .seltag small { margin-left: 6px; font-weight: 500; font-size: 10px; letter-spacing: .06em; color: var(--gold); }
   .preview .bouquet .stem { cursor: grab; touch-action: none; }
+  .preview .bouquet .tie { cursor: grab; touch-action: none; }
+  .preview .bouquet.is-tie .tie { cursor: grabbing; filter: drop-shadow(0 0 6px rgba(244,239,230,.35)); }
   .preview .bouquet .stem.is-sel { filter: drop-shadow(0 0 2px #f3d98f) drop-shadow(0 0 10px rgba(217,180,106,.7)) drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
   .preview .bouquet.is-drag .stem { transition: none; cursor: grabbing; }
   .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0 0 16px; position: relative; z-index: 40; }
@@ -155,6 +157,8 @@
   .chip i { width: 30px; height: 30px; display: grid; place-items: center; font-style: normal; color: var(--muted); }
   .chip[aria-pressed="true"] { border-color: var(--gold); background: rgba(217,180,106,.12); color: #fff; }
   /* 미리보기 편지: 한 줄짜리 얇은 띠 */
+  .preview .note::before { width: 54px !important; top: -16px !important; right: -12px !important; }
+  .preview .note { border-image-width: 14px; } /* 얇은 띠: 금박 테두리만 가늘게 */
   .preview .note { margin: 0 6px; display: flex; align-items: baseline; gap: 12px; padding: 10px 16px !important; box-shadow: none; }
   .preview .note__to { flex: none; font-size: 20px; }
   .preview .note__msg { flex: 1; min-width: 0; margin: 0; min-height: 0; line-height: 1.4; font-size: 14px;
@@ -182,7 +186,7 @@
     .preview .bouquet { width: 70%; }
     .head { grid-row: 1; }
     .fields { grid-template-columns: 1fr; }
-    .papers { flex-direction: column; }
+    .papers { grid-template-columns: repeat(2, 1fr); }
   }
 
   /* ── 테두리 없음: 면(배경)으로만 구분하고, 고른 것은 금빛 면으로 ── */
@@ -258,6 +262,16 @@
   .ctl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -5px; border: 0; border-radius: 50%; background: #d6dae0; }
   .ctl input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #d6dae0; }
   .ctl input[type=range]:disabled { cursor: default; }
+  /* 모바일: 입력칸 글자를 16px로 (iOS가 확대하지 않게), 바·작은 버튼은 누르는 영역만 넓힌다 */
+  @media (pointer: coarse) {
+    input[type=text], input:not([type]), input[type=search], textarea { font-size: 16px !important; }
+    .ctl { height: 40px; }
+    .ctl input[type=range] { height: 40px; }
+    .ctl input[type=range]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -8.5px; }
+    .ctl input[type=range]::-moz-range-thumb { width: 18px; height: 18px; }
+    .ctl button, .done__close { position: relative; }
+    .ctl button::before, .done__close::before { content: ""; position: absolute; inset: -14px -6px; }
+  }
   .ctl__val { width: 44px; height: auto !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: right; font: 400 12px var(--sans) !important; color: rgba(244,239,230,.75) !important; cursor: pointer; }
   .tools__del, .tools__del:not(:disabled) { color: inherit !important; font-size: 16px !important; }
   /* ── 꽃 레이어 패널 ── */
@@ -289,6 +303,7 @@
   .tools__flip i { font-style: normal; font-size: 14px; }
   .layer__name b { font-size: 12px !important; }
 </style>
+  <script src="js/i18n.js?v=3"></script>
 </head>
 <body>
   <header class="bar">
@@ -397,9 +412,9 @@
   </div>
 
   <script src="js/materials.js?v=34"></script>
-  <script src="js/kinds.js?v=35"></script>
-  <script src="js/arrange.js?v=37"></script>
-  <script src="js/link.js?v=32"></script>
+  <script src="js/kinds.js?v=37"></script>
+  <script src="js/arrange.js?v=38"></script>
+  <script src="js/link.js?v=33"></script>
   <script src="js/info.js?v=42"></script>
   <script>
   (() => {
@@ -413,7 +428,7 @@
     /* 처음 고른 그릇: 화병·꽃다발은 블랙, 센터피스는 실버 */
     const START_VESSEL = { vase: { vs: "bl" }, bouquet: { w: "bl" }, centerpiece: { pt: "cp" } };
     const startOptions = (k) => { const o = WP.fixOptions(k); if ("k" in o) o.k = "no"; return Object.assign(o, START_VESSEL[k]); };
-    const state = { b: [], L: [], o: startOptions(kind), p: "wine", t: "", f: "", m: "" };
+    const state = { b: [], L: [], o: startOptions(kind), p: "wine", t: "", f: "", m: "", tp: null };
     const HEADS = { bare: "JUST FLOWERS", vase: "ARRANGE A VASE", bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
     const KIND_ICONS = { vase: "assets/m/vase-black-long.webp", bouquet: "assets/m/black-wrap.webp", centerpiece: "assets/m/bowl-compote-silver.webp", wreath: "assets/m/wreath.webp", bare: "assets/m/rose.webp" };
     let sel = -1; // 미리보기에서 고른 꽃 번호
@@ -500,7 +515,7 @@
     Object.entries(WP.PAPERS).forEach(([key, p]) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "swatch"; b.dataset.key = key;
-      b.innerHTML = `<i style="background:${p.bg}"></i>${p.ko}`;
+      b.innerHTML = `<i style="background:${p.img ? `url(${p.img}) center / 260% no-repeat, ` : ""}${p.bg}"></i>${p.ko}`;
       b.addEventListener("click", () => { state.p = key; render(); });
       papersEl.appendChild(b);
     });
@@ -599,7 +614,7 @@
       b.addEventListener("click", () => {
         if (k === kind) return;
         kind = k; K = WP.kindOf(k);
-        state.L = []; state.o = startOptions(k);
+        state.L = []; state.o = startOptions(k); state.tp = null;
         // 새 작품의 한도를 넘으면 포인트 → 필러 → … 순으로 뒤에서부터 덜어 낸다
         while (total() > K.max) { const r = [...WP.ROLES].reverse().find((x) => pick[x.id].length); pick[r.id].pop(); }
         applyPicks();
@@ -760,7 +775,7 @@
     };
     const update = (i) => { const el = stemEl(i); if (el) WP.applyStem(el, state.L[i]); if (i === sel) { requestAnimationFrame(placeTag); syncRot(); } };
     window.addEventListener("resize", () => requestAnimationFrame(placeTag));
-    let drag = null, twist = null;
+    let drag = null, twist = null, tieDrag = null;
     const fingers = new Map(); // 화면에 닿은 손가락(pointerId → 위치)
     const twoFinger = () => { const [a, b] = [...fingers.values()]; return { ang: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, dist: Math.hypot(b.x - a.x, b.y - a.y) }; };
     bq.addEventListener("pointerdown", (e) => {
@@ -773,6 +788,16 @@
         drag = null; bq.classList.remove("is-anim");
         return;
       }
+      // 리본: 끌어서 옮긴다
+      const tieEl = fingers.size === 1 && e.target.closest(".tie");
+      if (tieEl) {
+        e.preventDefault(); select(-1);
+        const w = bq.getBoundingClientRect().width, t0 = state.tp || [0, 0];
+        tieDrag = { x: e.clientX, y: e.clientY, w, t0 };
+        try { tieEl.setPointerCapture(e.pointerId); } catch (_) {}
+        bq.classList.add("is-drag", "is-tie");
+        return;
+      }
       const st = e.target.closest(".stem");
       if (!st && fingers.size === 1 && K.rule !== "ring" && e.target.closest(".base, .wrap")) { selectBase(); return; }
       if (!st) { if (fingers.size === 1) select(-1); return; }
@@ -783,7 +808,7 @@
       const box = bq.getBoundingClientRect();
       drag = { i, x: e.clientX, y: e.clientY, w: st.offsetWidth, h: st.offsetHeight, l0: { ...state.L[i] },
         cx: box.left + box.width / 2, cy: box.top + box.height / 2, R: box.width * 0.31 };
-      st.setPointerCapture(e.pointerId);
+      try { st.setPointerCapture(e.pointerId); } catch (_) {}
       bq.classList.add("is-drag");
     });
     bq.addEventListener("pointermove", (e) => {
@@ -794,6 +819,11 @@
         l.r = Math.max(lim.r[0], Math.min(lim.r[1], twist.r0 + d));
         l.s = Math.max(lim.s[0], Math.min(lim.s[1], twist.s0 * (g.dist / twist.dist)));
         update(sel); syncRot();
+        return;
+      }
+      if (tieDrag) {
+        state.tp = WP.fixTie([tieDrag.t0[0] + ((e.clientX - tieDrag.x) / tieDrag.w) * 100, tieDrag.t0[1] + ((e.clientY - tieDrag.y) / tieDrag.w) * 100]);
+        WP.setTie(bq, state.tp);
         return;
       }
       if (!drag) return;
@@ -813,8 +843,11 @@
     const endDrag = (e) => {
       fingers.delete(e.pointerId);
       if (fingers.size < 2) twist = null;
+      if (tieDrag) { tieDrag = null; bq.classList.remove("is-tie"); }
       drag = null; bq.classList.remove("is-drag");
     };
+    // 리본을 두 번 누르면 제자리로
+    bq.addEventListener("dblclick", (e) => { if (e.target.closest(".tie")) { state.tp = null; WP.setTie(bq, null); } });
     bq.addEventListener("pointerup", endDrag);
     bq.addEventListener("pointercancel", endDrag);
     // PC: 고른 꽃을 Delete·Backspace로 빼기 (글 입력 중에는 무시)
@@ -912,7 +945,7 @@
       const key = [kind, state.b.join(","), JSON.stringify(state.o)].join("|");
       if (key !== lastBouquet) {
         const sameBase = lastBouquet && lastBouquet.split("|")[0] === kind && lastBouquet.split("|")[2] === JSON.stringify(state.o);
-        WP.renderArrangement(bq, kind, state.b, { animate, layout: state.L, opts: state.o });
+        WP.renderArrangement(bq, kind, state.b, { animate, layout: state.L, opts: state.o, tie: state.tp });
         if (animate && sameBase) {
           const left = {}; lastIds.forEach((id) => (left[id] = (left[id] || 0) + 1));
           let n = 0;
@@ -940,7 +973,7 @@
       e.preventDefault();
       if (!state.b.length) { $("#makeHint").textContent = "소재를 하나 이상 골라야 합니다."; $("#flow").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
       if (!state.m.trim()) { $("#msg").focus(); $("#msg").placeholder = "마음 한 줄이 필요합니다."; return; }
-      const data = WP.makeLetter({ kind, b: state.b, L: state.L, opts: state.o, p: state.p, t: state.t, f: state.f, m: state.m.trim() });
+      const data = WP.makeLetter({ kind, b: state.b, L: state.L, opts: state.o, p: state.p, t: state.t, f: state.f, m: state.m.trim(), tp: state.tp });
       const url = WP.letterUrl(data);
       $("#link").value = url; $("#open").href = url;
       $("#share").hidden = !navigator.share;

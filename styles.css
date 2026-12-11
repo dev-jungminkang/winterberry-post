@@ -553,3 +553,14 @@ section { position: relative; }
 .mini__count { margin: 0; font: 400 11px var(--sans); letter-spacing: .12em; color: rgba(244,239,230,.45); }
 .mini__go { font: 400 14px var(--ko); color: var(--lime); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: opacity .3s; }
 .mini__go[aria-disabled="true"] { opacity: .3; pointer-events: none; }
+
+/* 모바일: 글자 링크·탭도 손가락으로 누르기 쉽게 (보이는 모양은 그대로, 누르는 영역만 넓힌다) */
+@media (pointer: coarse) {
+  .hero__peek, .mini__go, .herb-info__go { position: relative; }
+  .hero__peek::before, .mini__go::before, .herb-info__go::before { content: ""; position: absolute; inset: -13px -8px; }
+  .herb-tabs button { padding: 12px 2px; }
+  .mini__picks button { padding: 8px 0; }
+}
+
+/* 영문판: 한글 이름 줄은 영어 이름과 겹치므로 숨긴다 */
+html[lang="en"] .herb-info__ko, html[lang="en"] .eyebrow--ko:empty { display: none; }

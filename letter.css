@@ -34,7 +34,9 @@ a { color: inherit; }
 @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.6); } 50% { opacity: .9; transform: scale(1); } }
 
 /* 꽃다발 */
-.bouquet { position: relative; width: 100%; aspect-ratio: 1 / 1.05; }
+.bouquet { position: relative; width: 100%; aspect-ratio: 1 / 1.05; container-type: inline-size; }
+/* 리본은 보내는 사람이 옮긴 만큼 따로 움직인다 */
+.bouquet .tie { translate: calc(var(--tx, 0) * 1cqw) calc(var(--ty, 0) * 1cqw); }
 .bouquet .stem { position: absolute; left: 50%; bottom: 20%; width: 70%; transform-origin: 50% 100%;
   transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1));
   filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
@@ -126,6 +128,13 @@ a { color: inherit; }
 .paper--wine { background: radial-gradient(circle at 50% 30%, #7a1d26, #2a070b 80%); color: #f4efe6; }
 .paper--paper { background: linear-gradient(160deg, #fbf6e4, #efe5c8); color: #2a2420; }
 .paper--pine { background: radial-gradient(circle at 50% 30%, #23402c, #08140c 80%); color: #f4efe6; }
+/* 크리스마스 편지지: 금박 테두리·눈송이 모서리는 모양 그대로, 가운데만 늘어난다(9칸 자르기) */
+.note[class*="paper--"] { border-image: var(--paper) 96 fill / 32px / 0 round; }
+.paper--wine { --paper: url("assets/m/paper-wine.webp?v=1"); }
+.paper--paper { --paper: url("assets/m/paper-ivory.webp?v=1"); }
+.paper--pine { --paper: url("assets/m/paper-pine.webp?v=1"); }
+/* 오른쪽 위 모서리에 얹는 호랑가시·솔가지 장식 */
+.note[class*="paper--"]::before { content: ""; position: absolute; top: -22px; right: -18px; width: min(26%, 118px); aspect-ratio: 821 / 832; background: url("assets/m/paper-sprig.webp?v=1") center / contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); pointer-events: none; z-index: 2; }
 .paper--paper .note__mark { filter: grayscale(1) brightness(.35); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -136,3 +145,24 @@ a { color: inherit; }
 .note::after { display: none; }
 .pill, .note { border-radius: 0 !important; }
 .pill:not(.pill--solid) { background: none !important; backdrop-filter: none !important; }
+
+/* 편지 카드: 얇게 — 여백과 글자 간격을 줄이고, 보낸 사람은 메시지 바로 아래 한 줄로 */
+.note { padding: 16px 22px 12px; }
+.note__to { font-size: 28px; line-height: 1; }
+.note__msg { line-height: 1.55; margin: 6px 0 2px; min-height: 0; }
+.note__from { font-size: 13px; line-height: 1.4; }
+.note__mark { width: 24px; left: 18px; bottom: 10px; }
+.note[class*="paper--"] { border-image-width: 22px; }
+.note[class*="paper--"]::before { width: min(18%, 84px); top: -16px; right: -12px; }
+
+/* 편지지 추가: 블랙·실버·골드·양피지 (질감 이미지 없이 색과 얇은 테두리로) */
+.paper--black { background: radial-gradient(circle at 50% 30%, #2a2a2c, #050506 80%); color: #f4efe6; }
+.paper--silver { background: linear-gradient(150deg, #f1f2f4, #c9ccd2 55%, #e6e8eb); color: #26282c; }
+.paper--gold { background: linear-gradient(150deg, #f3e2b0, #c99e4f 55%, #ead08c); color: #3a2a12; }
+.paper--vellum { background: radial-gradient(ellipse at 50% 40%, #f1e3c2 30%, #d9bf8e 100%); color: #3b2a1a; }
+.paper--black, .paper--silver, .paper--gold, .paper--vellum { border-image: none !important; }
+.paper--black { box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(217,180,106,.55), 0 30px 60px rgba(0,0,0,.55); }
+.paper--silver { box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(38,40,44,.3), 0 30px 60px rgba(0,0,0,.55); }
+.paper--gold { box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(58,42,18,.35), 0 30px 60px rgba(0,0,0,.55); }
+.paper--vellum { box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(59,42,26,.3), inset 0 0 40px rgba(120,80,30,.25), 0 30px 60px rgba(0,0,0,.55); }
+.paper--silver .note__mark, .paper--gold .note__mark, .paper--vellum .note__mark { filter: grayscale(1) brightness(.35); }
