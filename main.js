@@ -407,14 +407,11 @@
     smooth.my = lerp(smooth.my, mouse.ny, 0.06);
 
     // 첫 화면 식물: 왼쪽 위 묶음은 스크롤보다 조금 빨리 위로 사라지고,
-    // 오른쪽 덩굴은 절반 속도로 따라와 처음 세 장면 동안 오른쪽에 머무름
+    // 오른쪽 덩굴은 첫 화면에 붙어 페이지와 함께 올라간다(따라오지 않음)
     const page = sy / vh;
     flora.forEach((el, i) => {
       const d = +el.dataset.depth;
-      // 오른쪽 덩굴: 화면 2.4장 동안은 아주 천천히 올라가다가, 그 뒤 빠르게 빠져나감
-      const hold = vh * 2.4;
-      const rise = sy < hold ? sy * 0.12 : hold * 0.12 + (sy - hold) * 1.3;
-      const follow = i === 0 ? -sy * 0.25 : sy - rise;
+      const follow = i === 0 ? -sy * 0.25 : 0;
       el.style.transform = `translate(${smooth.mx * d}px, ${follow + smooth.my * d}px) rotate(${Math.sin(page * 0.8 + i) * 3}deg)`;
     });
     topFade.classList.toggle("is-on", sy > vh * 0.6);
