@@ -61,7 +61,7 @@
     /* stem·clip: 입구가 낮은 그릇은 줄기 끝 높이(%)와 앞쪽 그릇이 보이기 시작하는 높이(%)를 따로 준다 */
     bk: { ko: "손잡이 바구니", src: "assets/m/basket.webp" + V, stem: 22, clip: 47 },
     hb: { ko: "플라워 박스", src: "assets/m/hat-box.webp" + V, stem: 22, clip: 46 },
-    cr: { ko: "나무 상자", src: "assets/m/wood-crate.webp" + V, stem: 30, clip: 31 },
+    cr: { ko: "나무 상자", src: "assets/m/wood-crate.webp" + V, stem: 22, clip: 31 },
     tm: { ko: "크림 트러프", src: "assets/m/trough-cream.webp" + V, low: true },
     tw: { ko: "화이트 트러프", src: "assets/m/trough-white.webp" + V, low: true },
     tk: { ko: "블랙 트러프", src: "assets/m/trough-black.webp" + V, low: true },

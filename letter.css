@@ -60,11 +60,20 @@ a { color: inherit; }
 .bouquet .base { position: absolute; left: 50%; bottom: -2%; width: 52%; transform: translateX(-50%); z-index: 0; pointer-events: none;
   filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
 .bouquet .base--front { z-index: 30; clip-path: inset(32% 0 0 0); filter: none; }
-.bouquet[data-kind="centerpiece"] .stem { bottom: var(--pot-stem, 34%); width: 54%; }
-.bouquet[data-kind="centerpiece"] .base--front { clip-path: inset(var(--pot-clip, 32%) 0 0 0); }
+.bouquet[data-kind="centerpiece"] .stem { bottom: var(--pot-stem, 23%); width: 54%; } /* 줄기 끝이 입구 아래로 들어가는 높이 */
+/* 센터피스 앞 그릇: 일자로 자르지 않고 앞 테두리처럼 가운데가 살짝 내려간 곡선으로, 경계는 부드럽게 */
+.bouquet[data-kind="centerpiece"] .base--front { clip-path: none;
+  -webkit-mask-image: radial-gradient(ellipse 64% calc(var(--pot-clip, 32%) + 4%) at 50% 0, transparent 96%, #000 100%);
+          mask-image: radial-gradient(ellipse 64% calc(var(--pot-clip, 32%) + 4%) at 50% 0, transparent 96%, #000 100%); }
+/* 그릇 입구 그림자 */
+.bouquet .base--hole { display: none; }
+.bouquet[data-kind="centerpiece"] .base--hole { display: block; filter: none;
+  background: radial-gradient(ellipse 36% 5% at 50% calc(var(--pot-clip, 32%) + 1.5%), rgba(0,0,0,.8), rgba(0,0,0,.4) 55%, transparent 100%); }
+
 /* 키 낮은 그릇: 그릇을 넓게, 꽃을 입구 가까이 */
 .bouquet.is-low .base { width: 64%; }
-.bouquet.is-low .base--front { clip-path: inset(var(--pot-clip, 40%) 0 0 0); }
+.bouquet.is-low { --pot-clip: 40%; }
+.bouquet.is-low .base--front { clip-path: none; }
 .bouquet.is-low .stem { bottom: var(--pot-stem, 20%); }
 /* 화병: 좁은 병 위로 길게. 앞 바탕은 병 몸통만 보이게 해 줄기가 병 안에 잠긴 것처럼 */
 .bouquet[data-kind="vase"] .base { width: 60%; bottom: -6%; }

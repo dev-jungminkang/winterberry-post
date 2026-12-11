@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=36" />
+<link rel="stylesheet" href="letter.css?v=37" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -277,6 +277,11 @@
   .layer.is-on b { font-weight: 600; }
   .layer.is-on .layer__grip { color: #d6dae0; }
   .layer.is-drag { background: rgba(214,218,224,.08); }
+
+  /* ── 고른 소재 표시: 상자 없이 작은 실버 글자 ── */
+  .flower__no, .flower[aria-pressed="true"] .flower__no { width: auto !important; height: auto !important; top: 4px !important; right: 6px !important;
+    background: none !important; color: #d6dae0 !important; font: 500 12px/1 var(--sans) !important; letter-spacing: .02em; }
+  .qty button { color: rgba(244,239,230,.7) !important; }
 </style>
 </head>
 <body>
@@ -385,8 +390,8 @@
   </div>
 
   <script src="js/materials.js?v=32"></script>
-  <script src="js/kinds.js?v=33"></script>
-  <script src="js/arrange.js?v=32"></script>
+  <script src="js/kinds.js?v=34"></script>
+  <script src="js/arrange.js?v=33"></script>
   <script src="js/link.js?v=32"></script>
   <script src="js/info.js?v=41"></script>
   <script>

@@ -68,7 +68,15 @@
       el.classList.toggle("no-base", !(it && it.src)); // 그릇 없음: 꽃만 보인다
       const setVar = (k, v) => (v == null ? el.style.removeProperty(k) : el.style.setProperty(k, v + "%"));
       setVar("--pot-stem", it && it.stem); setVar("--pot-clip", it && it.clip);
-      if (it && it.src) addImg(el, "base", it.src);
+      if (it && it.src) {
+        const img = addImg(el, "base", it.src);
+        // 그릇 입구 그림자: 그릇과 같은 자리·크기에 깔아, 줄기가 어둠 속에서 솟아나게 한다
+        const hole = document.createElement("div");
+        hole.className = "base base--hole";
+        const fit = () => img.naturalWidth && (hole.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight);
+        img.complete ? fit() : img.addEventListener("load", fit, { once: true });
+        el.appendChild(hole);
+      }
       return it;
     },
     front(el, o, n, animate, it) {
