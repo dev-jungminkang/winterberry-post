@@ -85,7 +85,7 @@
   .kind { min-width: 0; }
   .kind img { max-width: 100%; }
   .kind b { display: block; min-height: 2.5em; line-height: 1.25; text-align: center; }
-  @media (max-width: 520px) { .kinds .kind { padding: 10px 1px 8px; } .kinds .kind img { width: 48px; height: 48px; } .kinds .kind b { font: 400 11px/1.25 var(--sans); letter-spacing: -.01em; } }
+  @media (max-width: 520px) { .kinds .kind { padding: 10px 1px 8px; } .kinds .kind img { width: 48px; height: 48px; } .kinds .kind b { font: 400 clamp(9px, 3vw, 11px)/1.25 var(--sans); letter-spacing: -.02em; word-break: keep-all; } }
   .kind { display: grid; justify-items: center; gap: 6px; padding: 14px 8px 12px; border: 1px solid var(--line); border-radius: 14px; transition: .25s; }
   .kind img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
   .kind b { font: 400 15px var(--ko-serif); }
@@ -264,7 +264,7 @@
   .mats .flower { padding: 6px 2px 4px !important; }
   .mats .flower img { width: 64%; }
   /* 이름은 두 줄까지, 늘 두 줄 높이: 길고 짧은 이름이 섞여도 꽃말 줄이 나란히 선다 */
-  .mats .flower span { font-size: 11.5px; line-height: 1.2; margin-top: 2px; min-height: 2.4em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .mats .flower span { font-size: 11.5px; line-height: 1.2; margin-top: 2px; min-height: 2.4em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: normal; word-break: keep-all; }
   .mats .flower em { font-size: 9.5px; }
   .mats .qty { display: none; height: 26px; }
   .mats .mat.is-on .qty { display: flex; }
@@ -524,6 +524,7 @@
 
     /* 고른 것이 바뀌면 꽂는 순서로 다시 줄 세운다. 이미 옮겨 둔 소재(같은 소재의 n번째까지)의 자리는 그대로 두고,
        리스는 개수가 바뀌면 링 위에 고르게 다시 나눈다 */
+    const savedL = {};
     const keysOf = (ids) => { const seen = {}; return ids.map((id) => id + "#" + (seen[id] = (seen[id] || 0) + 1)); };
     const applyPicks = () => {
       const prev = {}; keysOf(state.b).forEach((k, i) => (prev[k] = state.L[i]));
@@ -640,8 +641,13 @@
       b.innerHTML = `<img src="${KIND_ICONS[k]}${WP.V}" alt="" /><b>${it.ko}</b>`;
       b.addEventListener("click", () => {
         if (k === kind) return;
+        // 꽃만·화병·부케·센터피스끼리는 옮겨 둔 배치를 그대로 쓴다(리스는 원 위 좌표라 새로 놓는다)
+        const prevRule = K.rule, sameRule = prevRule === WP.kindOf(k).rule;
         kind = k; K = WP.kindOf(k);
-        state.L = []; state.o = startOptions(k); state.tp = null;
+        // 리스로 갔다 돌아와도 원래 배치로: 규칙별로 마지막 배치를 기억해 둔다
+        if (!sameRule) { savedL[prevRule] = { b: state.b.slice(), L: state.L.map((l) => ({ ...l })) };
+          const m = savedL[K.rule]; state.L = m ? state.b.map((id, i) => (m.b[i] === id ? m.L[i] : undefined)) : []; }
+        state.o = startOptions(k); state.tp = null;
         // 새 작품의 한도를 넘으면 포인트 → 필러 → … 순으로 뒤에서부터 덜어 낸다
         while (total() > K.max) { const r = [...WP.ROLES].reverse().find((x) => pick[x.id].length); pick[r.id].pop(); }
         applyPicks();
@@ -836,6 +842,58 @@
     };
     const update = (i) => { const el = stemEl(i); if (el) WP.applyStem(el, state.L[i]); if (i === sel) { requestAnimationFrame(placeTag); syncRot(); } };
     window.addEventListener("resize", () => requestAnimationFrame(placeTag));
+    /* 소재 그림은 사방이 투명하다. 상자 대신 실제로 그려진 픽셀로 어느 꽃을 눌렀는지 고른다
+       (안 그러면 위에 겹친 다른 꽃의 투명한 상자가 손가락을 가로챈다) */
+    const alphaOf = new Map();
+    const alphaMap = (img) => {
+      let m = alphaOf.get(img.src);
+      if (m || !img.complete || !img.naturalWidth) return m || null;
+      const W = 96, H = Math.max(1, Math.round(W * img.naturalHeight / img.naturalWidth));
+      try {
+        const c = document.createElement("canvas"); c.width = W; c.height = H;
+        const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
+        const d = g.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H);
+        for (let k = 0; k < a.length; k++) a[k] = d[k * 4 + 3];
+        m = { W, H, a };
+      } catch (_) { m = { W: 0 }; }
+      alphaOf.set(img.src, m);
+      return m;
+    };
+    /* 화면의 한 점이 이 소재의 그려진 부분 위인가 (손가락 굵기만큼 여유) */
+    const hits = (img, cx, cy) => {
+      const m = alphaMap(img); if (!m || !m.W) return null; // 알 수 없으면 판단 보류
+      const cs = getComputedStyle(img);
+      const M = cs.transform && cs.transform !== "none" ? new DOMMatrix(cs.transform) : new DOMMatrix();
+      const [ox, oy] = cs.transformOrigin.split(" ").map(parseFloat);
+      const pr = img.offsetParent.getBoundingClientRect();
+      const inv = M.inverse();
+      const w = img.offsetWidth, h = img.offsetHeight, pad = 10;
+      for (const [dx, dy] of [[0, 0], [pad, 0], [-pad, 0], [0, pad], [0, -pad]]) {
+        const q = inv.transformPoint(new DOMPoint(cx + dx - pr.left - img.offsetLeft - ox, cy + dy - pr.top - img.offsetTop - oy));
+        const u = (q.x + ox) / w, v = (q.y + oy) / h;
+        if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+        if (m.a[Math.floor(v * m.H) * m.W + Math.floor(u * m.W)] > 40) return true;
+      }
+      return false;
+    };
+    const stemAt = (cx, cy) => {
+      const stems = [...bq.querySelectorAll(".stem")];
+      // 이미 고른 꽃을 눌렀다면 그 꽃(다른 꽃 밑에 깔려 있어도)
+      const cur = sel >= 0 ? stemEl(sel) : null;
+      if (cur && hits(cur, cx, cy)) return cur;
+      // 앞에 있는 꽃부터: z가 높을수록, 같으면 나중에 그린 것이 위
+      const order = stems.map((el, k) => ({ el, z: +el.style.zIndex || 0, k })).sort((a, b) => b.z - a.z || b.k - a.k);
+      let unsure = null;
+      for (const { el } of order) {
+        const h = hits(el, cx, cy);
+        if (h) return el;
+        if (h === null && !unsure) unsure = el;
+      }
+      if (unsure) return unsure;
+      // 빈 곳: 고른 꽃의 상자 안이면 그 꽃을 잡는다(끌기 쉬움), 아니면 아무것도 안 고름
+      if (cur) { const r = cur.getBoundingClientRect(); if (cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom) return cur; }
+      return null;
+    };
     let drag = null, twist = null, tieDrag = null;
     const fingers = new Map(); // 화면에 닿은 손가락(pointerId → 위치)
     const twoFinger = () => { const [a, b] = [...fingers.values()]; return { ang: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, dist: Math.hypot(b.x - a.x, b.y - a.y) }; };
@@ -859,7 +917,7 @@
         bq.classList.add("is-drag", "is-tie");
         return;
       }
-      const st = e.target.closest(".stem");
+      const st = e.target.closest(".stem") ? stemAt(e.clientX, e.clientY) : null;
       if (!st && fingers.size === 1 && K.rule !== "ring" && e.target.closest(".base, .wrap")) { selectBase(); return; }
       if (!st) { if (fingers.size === 1) select(-1); return; }
       const i = +st.dataset.i;
@@ -1042,7 +1100,25 @@
       $("#share").hidden = !navigator.share;
       $("#copy").textContent = "복사";
       done.classList.add("is-on");
+      shorten(data, url);
     });
+    /* 짧은 링크: 서버에 편지를 맡기고 /l/<id> 를 받는다. 안 되면(깃허브 페이지 등) 긴 링크 그대로 */
+    const shortCache = {};
+    let shortReq = 0;
+    const shorten = async (data, longUrl) => {
+      const d = WP.encode(data), mine = ++shortReq;
+      const put = (u) => { if (mine !== shortReq) return; $("#link").value = u; $("#copy").textContent = "복사"; };
+      if (shortCache[d]) return put(shortCache[d]);
+      if (!/^https:/.test(location.protocol) || /github\.io$/.test(location.hostname)) return;
+      $("#copy").disabled = true; $("#share").disabled = true;
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 5000);
+        const r = await fetch("/api/letter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ d, lang: WP.lang === "ko" ? "ko" : "en" }), signal: ctl.signal });
+        clearTimeout(tm);
+        if (r.ok) { const { id } = await r.json(); if (id) put((shortCache[d] = location.origin + "/l/" + id)); }
+      } catch (_) { /* 긴 링크 그대로 */ }
+      finally { if (mine === shortReq) { $("#copy").disabled = false; $("#share").disabled = false; } }
+    };
     // 완성하기: 메시지가 비었으면 편지지·메시지를 펼치고 그리로, 다 썼으면 바로 링크
     $("#finishBtn").addEventListener("click", () => {
       if (!state.b.length) return;

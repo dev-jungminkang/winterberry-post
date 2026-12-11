@@ -552,7 +552,8 @@ section { position: relative; }
 .mini__picks button[aria-pressed="true"] { color: #f4efe6; font-weight: 600; }
 /* 이름은 늘 두 줄 높이: 한 줄·두 줄 이름이 섞여도 아래 칸이 같은 높이에서 시작한다 */
 .mini__picks button { position: relative; }
-.mini__picks span { display: block; min-height: 2.5em; line-height: 1.25; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+/* 좁은 폰(320px)에서도 영어 이름이 단어 중간에서 끊기지 않게 글자를 폭에 맞춰 줄인다 */
+.mini__picks span { display: block; min-height: 2.5em; line-height: 1.25; text-align: center; font-size: clamp(9px, 3.1vw, 11px); overflow-wrap: normal; word-break: keep-all; }
 /* 고른 표시는 글자 앞 점 대신 그림 위 작은 점: 글자가 밀려 줄이 바뀌지 않게 */
 .mini__picks button[aria-pressed="true"]::after { content: ""; position: absolute; top: 4px; left: calc(50% + 20px); width: 5px; height: 5px; border-radius: 50%; background: #d9b46a; }
 .mini__picks button:disabled { opacity: .3; cursor: default; }
