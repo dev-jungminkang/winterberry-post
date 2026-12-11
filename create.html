@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=34" />
+<link rel="stylesheet" href="letter.css?v=35" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -72,8 +72,7 @@
   .selinfo__desc { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(244,239,230,.75); }
   .flower__no { font-size: 12px !important; }
   /* 00 작품 고르기 */
-  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  @media (max-width: 420px) { .kinds { grid-template-columns: repeat(2, 1fr); } }
+  .kinds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .kind { display: grid; justify-items: center; gap: 6px; padding: 14px 8px 12px; border: 1px solid var(--line); border-radius: 14px; transition: .25s; }
   .kind img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
   .kind b { font: 400 15px var(--ko-serif); }
@@ -245,6 +244,39 @@
   .mats .flower em { font-size: 9.5px; }
   .mats .qty { display: none; height: 26px; }
   .mats .mat.is-on .qty { display: flex; }
+
+  /* ── 각도·크기 바: 얇은 선과 작은 점, 다른 글자 UI와 같은 톤 ── */
+  .rot { display: grid !important; gap: 2px; padding: 0 !important; flex-basis: 100%; }
+  .rot[aria-disabled="true"] { opacity: .35; }
+  .ctl { display: flex; align-items: center; gap: 14px; height: 30px; }
+  .ctl__label { width: 30px; font: 400 12px var(--sans); color: rgba(244,239,230,.6); }
+  .ctl input[type=range] { flex: 1; min-width: 0; height: 20px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+  .ctl input[type=range]::-webkit-slider-runnable-track { height: 1px; background: rgba(244,239,230,.28); }
+  .ctl input[type=range]::-moz-range-track { height: 1px; background: rgba(244,239,230,.28); }
+  .ctl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -5px; border: 0; border-radius: 50%; background: #d6dae0; }
+  .ctl input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #d6dae0; }
+  .ctl input[type=range]:disabled { cursor: default; }
+  .ctl__val { width: 44px; height: auto !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: right; font: 400 12px var(--sans) !important; color: rgba(244,239,230,.75) !important; cursor: pointer; }
+  .tools__del, .tools__del:not(:disabled) { color: inherit !important; font-size: 16px !important; }
+  /* ── 꽃 레이어 패널 ── */
+  .layers { margin: 6px 0 10px; }
+  .layers[hidden] { display: none; }
+  .layers__head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font: 500 11px/1 var(--sans); letter-spacing: .12em; color: rgba(244,239,230,.55); }
+  .layers__head small { letter-spacing: 0; font-size: 10.5px; opacity: .7; }
+  .layers__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(244,239,230,.1); max-height: 246px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } /* 6줄까지 보이고 나머지는 패널 안에서 내린다 */
+  .layer { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 2px; border-bottom: 1px solid rgba(244,239,230,.1); cursor: pointer; color: rgba(244,239,230,.6); user-select: none; }
+  .layer__grip { width: 22px; text-align: center; font-size: 16px; color: rgba(244,239,230,.35); cursor: grab; touch-action: none; }
+  .layer img { width: 30px; height: 30px; object-fit: contain; opacity: .55; }
+  .layer__name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; }
+  .layer__name b { font-weight: 400; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+  .layer__name small { font-size: 10.5px; opacity: .55; }
+  .layer button { width: 30px; height: 30px; padding: 0; border: 0; background: none; color: rgba(244,239,230,.5); font-size: 10px; cursor: pointer; }
+  .layer button:disabled { opacity: .15; cursor: default; }
+  .layer:hover img, .layer.is-on img { opacity: 1; }
+  .layer.is-on { color: #d6dae0; }
+  .layer.is-on b { font-weight: 600; }
+  .layer.is-on .layer__grip { color: #d6dae0; }
+  .layer.is-drag { background: rgba(214,218,224,.08); }
 </style>
 </head>
 <body>
@@ -300,23 +332,26 @@
       <div class="preview__card">
         <div class="bouquet" id="bouquet"></div>
         <div class="seltag" id="selTag" aria-live="polite"></div>
+        <!-- 꽃 레이어 패널: 위가 앞. 뒤에 가려진 꽃도 여기서 고른다 -->
+        <div class="layers" id="layers" hidden><p class="layers__head">레이어</p><ol class="layers__list"></ol></div>
         <div class="tools" id="tools">
           <button type="button" class="tools__magic" data-act="shuffle">✦ 알아서 예쁘게</button>
           <div class="tools__sel" id="toolsSel">
-            <button type="button" data-act="smaller" aria-label="작게">－</button>
-            <button type="button" data-act="bigger" aria-label="크게">＋</button>
             <button type="button" data-act="left" aria-label="왼쪽으로 기울이기">⟲</button>
             <button type="button" data-act="right" aria-label="오른쪽으로 기울이기">⟳</button>
             <button type="button" data-act="flip" aria-label="좌우 뒤집기">⇋</button>
             <button type="button" data-act="front">맨 앞</button>
-            <button type="button" class="tools__del" data-act="remove" aria-label="고른 소재 빼기">빼기</button>
+            <button type="button" data-act="back">맨 뒤</button>
+            <button type="button" class="tools__del" data-act="remove" aria-label="고른 소재 빼기">−</button>
           </div>
-          <!-- 고른 소재의 각도: 끌어서 돌리고, 가운데 눈금을 누르면 똑바로 -->
+          <!-- 고른 소재의 각도와 크기: 끌어서 맞추고, 숫자를 누르면 처음 값으로 -->
           <div class="rot" id="rot" aria-disabled="true">
-            <span class="rot__label">각도</span>
-            <input type="range" id="rotRange" min="-90" max="90" step="1" value="0" disabled aria-label="고른 소재의 각도" />
-            <button type="button" class="rot__zero" data-act="straight" disabled>0°</button>
-            <b class="rot__val" id="rotVal">—</b>
+            <div class="ctl"><span class="ctl__label">각도</span>
+              <input type="range" id="rotRange" min="-90" max="90" step="1" value="0" disabled aria-label="고른 소재의 각도" />
+              <button type="button" class="ctl__val" id="rotVal" data-act="straight" disabled>—</button></div>
+            <div class="ctl"><span class="ctl__label">크기</span>
+              <input type="range" id="sizeRange" min="40" max="160" step="1" value="100" disabled aria-label="고른 소재의 크기" />
+              <button type="button" class="ctl__val" id="sizeVal" data-act="unsize" disabled>—</button></div>
           </div>
           <button type="button" class="tools__reset" data-act="reset">배치 처음대로</button>
           <button type="button" class="tools__clear" data-act="clear" id="clearBtn">구성 모두 비우기</button>
@@ -349,10 +384,10 @@
     </div>
   </div>
 
-  <script src="js/materials.js?v=31"></script>
-  <script src="js/kinds.js?v=31"></script>
-  <script src="js/arrange.js?v=31"></script>
-  <script src="js/link.js?v=31"></script>
+  <script src="js/materials.js?v=32"></script>
+  <script src="js/kinds.js?v=33"></script>
+  <script src="js/arrange.js?v=32"></script>
+  <script src="js/link.js?v=32"></script>
   <script src="js/info.js?v=41"></script>
   <script>
   (() => {
@@ -367,8 +402,8 @@
     const START_VESSEL = { vase: { vs: "bl" }, bouquet: { w: "bl" }, centerpiece: { pt: "cp" } };
     const startOptions = (k) => { const o = WP.fixOptions(k); if ("k" in o) o.k = "no"; return Object.assign(o, START_VESSEL[k]); };
     const state = { b: [], L: [], o: startOptions(kind), p: "wine", t: "", f: "", m: "" };
-    const HEADS = { vase: "ARRANGE A VASE", bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
-    const KIND_ICONS = { vase: "assets/m/vase-black-long.webp", bouquet: "assets/m/black-wrap.webp", centerpiece: "assets/m/bowl-compote-silver.webp", wreath: "assets/m/wreath.webp" };
+    const HEADS = { bare: "JUST FLOWERS", vase: "ARRANGE A VASE", bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
+    const KIND_ICONS = { vase: "assets/m/vase-black-long.webp", bouquet: "assets/m/black-wrap.webp", centerpiece: "assets/m/bowl-compote-silver.webp", wreath: "assets/m/wreath.webp", bare: "assets/m/rose.webp" };
     let sel = -1; // 미리보기에서 고른 꽃 번호
     // 메인 사이트에서 넘어온 꽃 구성: create.html?b=wb,an,hi&w=kraft&k=tb
     if (q.get("b")) {
@@ -510,8 +545,7 @@
     const buildOptions = () => {
       $("#flow").innerHTML = ""; stepNo = 0;
       const baseOpts = K.options.filter((o) => o.key !== "k"), finOpts = K.options.filter((o) => o.key === "k");
-      const v = addStep("그릇 준비", "VESSEL");
-      baseOpts.forEach((o) => optRow(v, o, baseOpts.length > 1));
+      if (baseOpts.length) { const v = addStep("그릇 준비", "VESSEL"); baseOpts.forEach((o) => optRow(v, o, baseOpts.length > 1)); }
       WP.ROLES.forEach((r) => matRow(addStep(r.ko, r.en, r.hint), r));
       if (finOpts.length) { const f = addStep("마무리", "FINISH", "리본이나 방울로 마무리."); finOpts.forEach((o) => optRow(f, o, false)); }
       $("#paperNo").textContent = nextNo(); $("#msgNo").textContent = nextNo();
@@ -540,23 +574,26 @@
     // 미리보기에서 직접 꾸미기: 꽃을 눌러 고르고 끌어서 옮긴다
     const bq = $("#bouquet");
     const stemEl = (i) => bq.querySelector(`.stem[data-i="${i}"]`);
-    const rotRange = $("#rotRange"), rotVal = $("#rotVal");
+    const rotRange = $("#rotRange"), rotVal = $("#rotVal"), sizeRange = $("#sizeRange"), sizeVal = $("#sizeVal");
     /* 슬라이더를 고른 소재의 각도에 맞춘다 */
     const syncRot = () => {
       const on = sel >= 0 && state.L[sel];
       $("#rot").setAttribute("aria-disabled", !on);
-      rotRange.disabled = !on; $("#rot .rot__zero").disabled = !on;
-      if (!on) { rotVal.textContent = "—"; return; }
+      [rotRange, rotVal, sizeRange, sizeVal].forEach((x) => (x.disabled = !on));
+      if (!on) { rotVal.textContent = sizeVal.textContent = "—"; return; }
       rotRange.min = K.limits.r[0]; rotRange.max = K.limits.r[1];
       rotRange.value = Math.round(state.L[sel].r);
       rotVal.textContent = Math.round(state.L[sel].r) + "°";
+      sizeRange.min = Math.round(K.limits.s[0] * 100); sizeRange.max = Math.round(K.limits.s[1] * 100);
+      sizeRange.value = Math.round(state.L[sel].s * 100);
+      sizeVal.textContent = Math.round(state.L[sel].s * 100) + "%";
     };
     const select = (i) => {
       sel = i; baseSel = false; bq.classList.remove("base-sel");
       bq.querySelectorAll(".stem").forEach((s) => s.classList.toggle("is-sel", +s.dataset.i === sel));
       $("#toolsSel").querySelectorAll("button").forEach((b) => (b.disabled = sel < 0));
       bq.classList.toggle("has-sel", sel >= 0);
-      syncRot(); showTag();
+      syncRot(); showTag(); renderLayers();
     };
     /* 그릇·포장을 고르면 '빼기'만 켜진다 */
     const selectBase = () => {
@@ -568,6 +605,12 @@
       const [key, none] = WP.VESSEL[kind];
       state.o[key] = none; select(-1); lastBouquet = ""; render(true);
     };
+    sizeRange.addEventListener("input", () => {
+      if (sel < 0) return;
+      bq.classList.remove("is-anim");
+      state.L[sel].s = +sizeRange.value / 100; update(sel);
+      sizeVal.textContent = sizeRange.value + "%";
+    });
     rotRange.addEventListener("input", () => {
       if (sel < 0) return;
       bq.classList.remove("is-anim");
@@ -588,6 +631,66 @@
       selTag.style.top = Math.max(26, r.top + r.height * 0.14 - card.top - 4) + "px"; // 소재 둘레의 투명 여백(약 15%)만큼 내린다
       selTag.classList.add("is-on");
     };
+    /* 꽃 레이어 패널: 맨 위가 맨 앞. 누르면 고르고, ≡를 끌거나 ▲▼로 층을 바꾼다 */
+    const layersEl = $("#layers");
+    const layerOrder = () => state.b.map((_, i) => i).sort((a, b) => (state.L[b]?.z ?? 0) - (state.L[a]?.z ?? 0) || b - a);
+    const setOrder = (order) => { // 앞에서부터의 순서대로 z를 다시 매긴다
+      const n = order.length;
+      order.forEach((i, k) => { if (state.L[i]) state.L[i].z = n - k; });
+      bq.classList.remove("is-anim"); order.forEach((i) => update(i)); renderLayers();
+    };
+    let layerDrag = null;
+    function renderLayers() {
+      const order = layerOrder();
+      layersEl.hidden = !order.length;
+      const list = layersEl.querySelector(".layers__list"); list.innerHTML = "";
+      order.forEach((i, k) => {
+        const m = WP.material(state.b[i]); if (!m) return;
+        const role = WP.ROLES.find((r) => r.id === m.role);
+        const row = document.createElement("li");
+        row.className = "layer" + (i === sel ? " is-on" : "") + (layerDrag && layerDrag.i === i ? " is-drag" : "");
+        row.dataset.i = i;
+        row.innerHTML = '<span class="layer__grip" aria-hidden="true">≡</span><img alt="" /><span class="layer__name"><b></b><small></small></span>' +
+          '<button type="button" class="layer__up" aria-label="한 층 앞으로">▲</button><button type="button" class="layer__down" aria-label="한 층 뒤로">▼</button>' +
+          '<button type="button" class="layer__add" aria-label="같은 꽃 하나 더">+</button><button type="button" class="layer__del" aria-label="이 꽃 빼기">−</button>';
+        row.querySelector("img").src = m.src;
+        row.querySelector("b").textContent = m.ko;
+        row.querySelector("small").textContent = role ? role.ko : "";
+        row.querySelector(".layer__up").disabled = k === 0;
+        row.querySelector(".layer__down").disabled = k === order.length - 1;
+        list.append(row);
+      });
+    }
+    layersEl.addEventListener("click", (e) => {
+      const row = e.target.closest(".layer"); if (!row) return;
+      const i = +row.dataset.i, order = layerOrder(), k = order.indexOf(i);
+      if (e.target.closest(".layer__up") && k > 0) { [order[k - 1], order[k]] = [order[k], order[k - 1]]; setOrder(order); return; }
+      if (e.target.closest(".layer__down") && k < order.length - 1) { [order[k + 1], order[k]] = [order[k], order[k + 1]]; setOrder(order); return; }
+      if (e.target.closest(".layer__add")) { const m = WP.material(state.b[i]); if (m) addOne(m.role, m.id); return; }
+      if (e.target.closest(".layer__del")) { if (i === sel) select(-1); removeAt(i); return; }
+      if (e.target.closest("button")) return;
+      select(i === sel ? -1 : i);
+    });
+    // ≡ 손잡이를 끌어 층 순서 바꾸기
+    layersEl.addEventListener("pointerdown", (e) => {
+      const grip = e.target.closest(".layer__grip"); if (!grip) return;
+      e.preventDefault();
+      layerDrag = { i: +grip.closest(".layer").dataset.i };
+      try { layersEl.setPointerCapture(e.pointerId); } catch (_) {}
+      select(layerDrag.i);
+    });
+    layersEl.addEventListener("pointermove", (e) => {
+      if (!layerDrag) return;
+      const rows = [...layersEl.querySelectorAll(".layer")];
+      let to = rows.findIndex((r) => e.clientY < r.getBoundingClientRect().top + r.offsetHeight / 2);
+      if (to < 0) to = rows.length - 1;
+      const order = layerOrder(), from = order.indexOf(layerDrag.i);
+      if (to === from) return;
+      order.splice(from, 1); order.splice(to, 0, layerDrag.i); setOrder(order);
+    });
+    const endLayerDrag = () => { if (layerDrag) { layerDrag = null; renderLayers(); } };
+    layersEl.addEventListener("pointerup", endLayerDrag);
+    layersEl.addEventListener("pointercancel", endLayerDrag);
     const selInfo = $("#selInfo");
     const showInfo = (m) => {
       if (!m) { selInfo.classList.remove("is-on"); return; }
@@ -616,7 +719,7 @@
       if (role) { const s = document.createElement("small"); s.textContent = role.ko; selTag.append(s); }
       requestAnimationFrame(placeTag);
     };
-    const update = (i) => { const el = stemEl(i); if (el) WP.applyStem(el, state.L[i]); if (i === sel) requestAnimationFrame(placeTag); };
+    const update = (i) => { const el = stemEl(i); if (el) WP.applyStem(el, state.L[i]); if (i === sel) { requestAnimationFrame(placeTag); syncRot(); } };
     window.addEventListener("resize", () => requestAnimationFrame(placeTag));
     let drag = null, twist = null;
     const fingers = new Map(); // 화면에 닿은 손가락(pointerId → 위치)
@@ -716,14 +819,20 @@
       const l = state.L[sel];
       bq.classList.remove("is-anim");
       const lim = K.limits;
-      if (act === "smaller") l.s = Math.max(lim.s[0], l.s - 0.08);
-      if (act === "bigger") l.s = Math.min(lim.s[1], l.s + 0.08);
+      if (act === "unsize") l.s = 1;
       if (act === "left") l.r = Math.max(lim.r[0], l.r - 5);
       if (act === "right") l.r = Math.min(lim.r[1], l.r + 5);
       if (act === "straight") l.r = 0;
       if (act === "flip") l.f = l.f === -1 ? 1 : -1;
-      if (act === "front") l.z = Math.min(20, Math.max(...state.L.map((x) => x.z)) + 1);
+      if (act === "front") l.z = Math.min(lim.z[1], Math.max(...state.L.map((x) => x.z)) + 1);
+      if (act === "back") {
+        const others = state.L.filter((x) => x !== l).map((x) => x.z);
+        let z = Math.min(...others) - 1;
+        if (z < lim.z[0]) { state.L.forEach((x) => { if (x !== l) { x.z = Math.min(lim.z[1], x.z + 1); } }); state.L.forEach((_, j) => j !== sel && update(j)); z = lim.z[0]; }
+        l.z = z;
+      }
       update(sel); syncRot();
+      if (act === "front" || act === "back") renderLayers();
     });
 
     // 메시지 예시

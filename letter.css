@@ -68,6 +68,7 @@ a { color: inherit; }
 .bouquet.is-low .stem { bottom: var(--pot-stem, 20%); }
 /* 화병: 좁은 병 위로 길게. 앞 바탕은 병 몸통만 보이게 해 줄기가 병 안에 잠긴 것처럼 */
 .bouquet[data-kind="vase"] .base { width: 60%; bottom: -6%; }
+.bouquet[data-kind="bare"] .stem { bottom: 8%; }
 .bouquet[data-kind="vase"] .base--front { clip-path: inset(34% 0 0 0); opacity: .9; }
 .bouquet[data-kind="vase"] .stem { bottom: 16%; width: 60%; }
 /* 그릇 없음: 꽃만 내려서 보여 준다 */

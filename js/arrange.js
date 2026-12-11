@@ -76,6 +76,7 @@
     },
   });
   const BASES = {
+    bare: { back(el) { el.classList.remove("has-wrap", "is-low", "no-base"); el.style.removeProperty("--pot-stem"); el.style.removeProperty("--pot-clip"); }, front() {} }, // 꽃만: 바탕 없음
     vase: potBase(WP.VASES, "vs"),
     centerpiece: potBase(WP.POTS, "pt"),
     wreath: {

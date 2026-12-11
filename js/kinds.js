@@ -88,7 +88,7 @@
     vase: {
       ko: "화병",
       rule: "stem",
-      max: 9,
+      max: 20,
       slots: [
         { x: 0, y: -6, r: 0, s: 1.0, f: 1, z: 6 },
         { x: -14, y: 0, r: -16, s: 0.92, f: 1, z: 5 },
@@ -107,7 +107,7 @@
       ko: "꽃다발",
       cls: "bouquet",       // 그리는 칸에 붙는 클래스 (letter.css)
       rule: "stem",
-      max: 9,
+      max: 20,
       defaults: ["wb", "an", "hi"],
       /* 꽃마다 위치(x,y %)·각도(r)·크기(s)·뒤집기(f)·앞뒤(z) */
       slots: [
@@ -130,7 +130,7 @@
     centerpiece: {
       ko: "센터피스",
       rule: "stem",
-      max: 11,
+      max: 20,
       defaults: ["ps", "pi", "wb", "eu", "pc"],
       slots: [
         { x: 0, y: 0, r: 0, s: 0.95, f: 1, z: 6 },
@@ -150,12 +150,28 @@
     wreath: {
       ko: "리스",
       rule: "ring",
-      max: 12,
+      max: 20,
       defaults: ["ps", "wb", "pc", "ho", "or", "cc"],
       /* 기본 자리: 개수에 맞춰 링을 고르게 나눈다 */
       slot: (i, n) => ({ x: Math.round(-180 + (360 / n) * (i + 0.5)), y: 0, r: 70, s: 1, f: 1, z: 5 + (i % 2) }),
       limits: { x: [-180, 180], y: [-35, 35], r: [-180, 180], s: [0.3, 1.5], z: [1, 20] },
       options: [{ key: "fr", ko: "리스 틀", items: FRAMES }, { key: "k", ko: "리본", items: TIES }],
+    },
+    /* 꽃만: 그릇·포장 없이 꽃과 잎만 모은다 */
+    bare: {
+      ko: "꽃만",
+      rule: "stem",
+      max: 20,
+      slots: [
+        { x: 0, y: 0, r: 0, s: 1.0, f: 1, z: 5 },
+        { x: -24, y: 6, r: -22, s: 0.92, f: 1, z: 4 },
+        { x: 24, y: 6, r: 22, s: 0.92, f: 1, z: 4 },
+        { x: -40, y: 16, r: -40, s: 0.8, f: 1, z: 3 },
+        { x: 40, y: 16, r: 40, s: 0.8, f: 1, z: 3 },
+      ],
+      limits: { x: [-70, 70], y: [-60, 40], r: [-90, 90], s: [0.4, 1.6], z: [1, 20] },
+      spread: { x: 20, y: 8, r: 20, s: 0.09 },
+      options: [],
     },
   };
 
