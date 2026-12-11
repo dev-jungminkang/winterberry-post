@@ -4,13 +4,13 @@
    assets/m/ 소재는 파일이 들어오면 자동으로 나타난다(없으면 목록에서 숨김) */
 (() => {
   const WP = (window.WP = window.WP || {});
-  const V = "?v=17";
+  const V = "?v=18";
   const m = (id, file, ko, cat, extra) => ({ id, src: "assets/m/" + file + ".webp" + V, ko, cat, ...extra });
   const MATERIALS = [
     { id: "an", src: "assets/anthurium.webp" + V, ko: "안스리움", cat: "flower" },
     m("ps", "poinsettia", "포인세티아", "flower"),
-    m("cm", "camellia", "빨간 동백", "flower"),
-    m("ro", "rose", "빨간 장미", "flower"),
+    m("cm", "camellia", "버건디 동백", "flower"),
+    m("ro", "rose", "버건디 장미", "flower"),
     m("ra", "ranunculus", "흰 라넌큘러스", "flower"),
     m("am", "amaryllis", "아마릴리스", "flower"),
     m("he", "hellebore", "크리스마스 로즈", "flower"),
@@ -22,7 +22,7 @@
     m("sc", "scabiosa", "스카비오사", "flower"),
     m("xc", "xmas-cactus", "크리스마스 선인장", "flower"),
     m("ae", "anemone", "아네모네", "flower"),
-    m("tu", "tulip", "빨간 튤립", "flower"),
+    m("tu", "tulip", "버건디 튤립", "flower"),
     { id: "hi", src: "assets/cypress.webp" + V, ko: "편백", cat: "green" },
     { id: "fe", src: "assets/fern.webp" + V, ko: "아스파라거스 펀", cat: "green" },
     { id: "eu", src: "assets/eucalyptus.webp" + V, ko: "유칼립투스", cat: "green" },

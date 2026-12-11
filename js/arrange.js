@@ -60,9 +60,20 @@
     return img;
   };
 
+  /* 묶음 장식(리본·방울)을 맨 앞에 단다. 늘어지는 리본(hang)은 매듭을 위에 두고 꼬리를 아래로 늘어뜨린다 */
+  const addTie = (el, it, cls, delay) => {
+    if (!it || !it.src) return;
+    const k = document.createElement("div");
+    k.className = "tie tie--img " + cls + (it.hang ? " tie--hang" : "");
+    addImg(k, "", it.src, () => { k.remove(); el.classList.remove("has-hang"); });
+    if (delay != null) k.style.animationDelay = delay + "s";
+    el.appendChild(k);
+    if (it.hang) el.classList.add("has-hang");
+  };
+
   /* 작품별 바탕: 소재 뒤(back)와 앞(front)에 그릴 것 */
-  /* 바탕 이미지를 뒤에 하나, 앞(아래쪽만 보이게)에 하나 깔아 줄기 끝을 덮는다 */
-  const potBase = (items, key) => ({
+  /* 바탕 이미지를 뒤에 하나, 앞(아래쪽만 보이게)에 하나 깔아 줄기 끝을 덮는다. ties: 그릇에 다는 리본 */
+  const potBase = (items, key, ties) => ({
     back(el, o) {
       const it = items[o[key]];
       el.classList.toggle("is-low", !!(it && it.low));
@@ -82,22 +93,19 @@
     },
     front(el, o, n, animate, it) {
       if (it && it.src) addImg(el, "base base--front", it.src);
+      // 리본은 그릇이 있을 때만 그릇 목에 단다
+      if (ties && it && it.src && n) addTie(el, ties[o.k], "tie--pot", animate ? 0.2 + n * 0.18 : null);
     },
   });
   const BASES = {
     bare: { back(el) { el.classList.remove("has-wrap", "is-low", "no-base"); el.style.removeProperty("--pot-stem"); el.style.removeProperty("--pot-clip"); }, front() {} }, // 꽃만: 바탕 없음
-    vase: potBase(WP.VASES, "vs"),
+    vase: potBase(WP.VASES, "vs", WP.VASE_TIES),
     centerpiece: potBase(WP.POTS, "pt"),
     wreath: {
       back(el, o) { const fr = WP.FRAMES[o.fr] || WP.FRAMES[""]; if (fr.src) addImg(el, "base base--ring", fr.src); },
       front(el, o, n, animate) {
         const t = WP.TIES[o.k] ? o.k : "";
-        if (t === "no" || !n) return;
-        const k = document.createElement("div");
-        k.className = "tie tie--img tie--ring";
-        addImg(k, "", WP.TIES[t].src, () => k.remove());
-        if (animate) k.style.animationDelay = 0.2 + n * 0.14 + "s";
-        el.appendChild(k);
+        if (n) addTie(el, WP.TIES[t], "tie--ring", animate ? 0.2 + n * 0.14 : null);
       },
     },
     bouquet: {
@@ -110,13 +118,7 @@
       front(el, o, n, animate, w) {
         if (w) addImg(el, "wrap wrap--front", w.src);
         const t = WP.TIES[o.k] ? o.k : "";
-        if (t !== "no" && n) {
-          const k = document.createElement("div");
-          k.className = "tie tie--img";
-          addImg(k, "", WP.TIES[t].src, () => k.remove());
-          if (animate) k.style.animationDelay = 0.2 + n * 0.18 + "s";
-          el.appendChild(k);
-        }
+        if (n) addTie(el, WP.TIES[t], "", animate ? 0.2 + n * 0.18 : null);
       },
     },
   };
@@ -125,6 +127,7 @@
     const K = WP.kindOf(kind), base = BASES[kind] || BASES.bouquet;
     const o = WP.fixOptions(kind, opts);
     el.innerHTML = "";
+    el.classList.remove("has-hang");
     el.dataset.kind = kind; el.dataset.rule = K.rule;
     const list = ids.slice(0, K.max);
     const L = fixLayout(kind, list, layout);

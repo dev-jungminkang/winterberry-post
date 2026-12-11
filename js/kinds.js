@@ -27,12 +27,24 @@
     wt: { ko: "하얀 화분", src: "assets/m/white-pot.webp" + V },
     tc: { ko: "토분", src: "assets/m/terracotta-pot.webp" + V },
   };
+  /* 늘어지는 벨벳 리본: 매듭 아래로 꼬리가 좌우 다른 길이로 떨어진다. hang = 매듭을 위에 두고 아래로 늘어뜨린다 */
+  const streamer = (file, ko) => ({ ko, src: "assets/m/streamer-" + file + ".webp" + V, hang: true });
+  const STREAMERS = {
+    sk: streamer("black", "블랙 롱 리본"),
+    sw: streamer("burgundy", "버건디 롱 리본"),
+    sr: streamer("red", "레드 롱 리본"),
+    si: streamer("white", "화이트 롱 리본"),
+    ss: streamer("silver", "실버 롱 리본"),
+  };
   const TIES = {
     "": { ko: "벨벳 리본", src: "assets/m/velvet-bow.webp" + V },
     tb: { ko: "체크 리본", src: "assets/m/tartan-bow.webp" + V },
     jb: { ko: "금색 방울", src: "assets/m/jingle-bells.webp" + V },
+    ...STREAMERS,
     no: { ko: "없음" },
   };
+  /* 화병 목에 다는 리본: 기본은 없음(예전 링크는 그대로 보인다) */
+  const VASE_TIES = { "": { ko: "없음" }, ...STREAMERS };
 
   /* 화병: 목이 좁은 병에 길게 꽂는다 */
   const VASES = {
@@ -100,7 +112,7 @@
       ],
       limits: { x: [-60, 60], y: [-60, 40], r: [-80, 80], s: [0.4, 1.6], z: [1, 20] },
       spread: { x: 12, y: 6, r: 16, s: 0.08 },
-      options: [{ key: "vs", ko: "화병", items: VASES }],
+      options: [{ key: "vs", ko: "화병", items: VASES }, { key: "k", ko: "리본", items: VASE_TIES }],
     },
 
     bouquet: {
@@ -192,5 +204,5 @@
     return out;
   };
 
-  Object.assign(WP, { KINDS, PAPERS, WRAPS, TIES, VASES, POTS, FRAMES, VESSEL, kindOf, slotOf, fixOptions });
+  Object.assign(WP, { KINDS, PAPERS, WRAPS, TIES, VASE_TIES, VASES, POTS, FRAMES, VESSEL, kindOf, slotOf, fixOptions });
 })();
