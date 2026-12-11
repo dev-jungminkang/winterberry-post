@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>꽃 편지가 도착했어요 — Winterberry Post</title>
+<meta name="description" content="시들지 않는 겨울 꽃 편지가 도착했어요. 눌러서 열어 보세요." />
+<meta property="og:title" content="꽃 편지가 도착했어요" />
+<meta property="og:description" content="시들지 않는 겨울 꽃 한 다발, 눌러서 열어 보세요." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="letter.css?v=13" />
+<style>
+  body { overflow: hidden; }
+  body.is-open { overflow: auto; }
+  .scene { position: relative; z-index: 1; min-height: 100dvh; display: grid; place-items: center; padding: 90px 6vw 40px; }
+
+  /* 1) 봉투 */
+  .arrive { display: grid; justify-items: center; gap: 26px; text-align: center; transition: opacity .6s ease, transform .9s cubic-bezier(.6,0,.3,1); }
+  .arrive__eyebrow { font: 500 11px var(--sans); letter-spacing: .28em; color: var(--lime); }
+  .arrive__title { font-family: var(--ko-serif); font-size: clamp(22px, 3vw, 34px); line-height: 1.4; }
+  .arrive__title b { font-weight: 400; color: var(--gold); }
+  .env { position: relative; width: min(84vw, 440px); aspect-ratio: 1.5; perspective: 1200px; cursor: pointer; animation: hover 3.2s ease-in-out infinite; }
+  .env__back, .env__front, .env__flap { position: absolute; inset: 0; border-radius: 6px; }
+  .env__back { background: #4a0d14; box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(217,180,106,.25); }
+  .env__front { background: linear-gradient(170deg, #6b1820, #3a0a10); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); z-index: 3; }
+  .env__front::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217,180,106,.35); clip-path: inherit; }
+  .env__flap { background: linear-gradient(180deg, #7a1d26, #551119); clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: 50% 0; z-index: 4; transition: transform .8s cubic-bezier(.5,0,.3,1); }
+  .env__seal { position: absolute; left: 50%; top: 58%; width: 22%; transform: translate(-50%, -50%); z-index: 5; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); transition: transform .4s, opacity .4s; }
+  .env__peek { position: absolute; left: 8%; right: 8%; top: 8%; height: 70%; border-radius: 4px; background: #fbf6e4; z-index: 2; transition: transform .9s cubic-bezier(.3,.7,.2,1) .35s; }
+  .env:hover .env__seal { transform: translate(-50%, -50%) scale(1.06) rotate(-4deg); }
+  .arrive__tap { font-size: 13px; color: var(--muted); }
+  .arrive__tap span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes hover { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+  body.is-opening .env { animation: none; }
+  body.is-opening .env__seal { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  body.is-opening .env__flap { transform: rotateX(180deg); z-index: 1; }
+  body.is-opening .env__peek { transform: translateY(-38%); }
+  body.is-open .arrive { opacity: 0; transform: translateY(40vh) scale(.9); pointer-events: none; position: absolute; }
+
+  /* 2) 펼쳐진 편지 */
+  .opened { display: none; width: min(92vw, 460px); text-align: center; }
+  body.is-open .opened { display: block; }
+  .opened .bouquet { width: 86%; margin: 0 auto -22px; }
+  .opened .note { text-align: left; opacity: 0; transform: translateY(30px) rotate(-1deg); animation: noteIn 1s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes noteIn { to { opacity: 1; transform: rotate(-1deg); } }
+  .note__msg .ch { opacity: 0; animation: ch .4s forwards; }
+  @keyframes ch { to { opacity: 1; } }
+  .after { margin-top: 34px; display: grid; gap: 12px; justify-items: center; opacity: 0; animation: noteIn .8s ease forwards; }
+  .after p { font-family: var(--ko-serif); font-size: 15px; color: rgba(244,239,230,.75); }
+  .after__row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .after small { font: 10px var(--sans); letter-spacing: .2em; color: var(--muted); margin-top: 14px; }
+
+  /* 꽃잎 */
+  .petal { position: fixed; top: -5vh; z-index: 2; width: 14px; height: 10px; border-radius: 60% 40% 60% 40%; background: #b3202e; opacity: .85; pointer-events: none; animation: fall linear forwards; }
+  .petal.berry { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff6b6b, #a0101c 70%); }
+  @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); opacity: .9; } }
+
+  .invalid { text-align: center; display: grid; gap: 14px; justify-items: center; }
+  .invalid h1 { font-family: var(--ko-serif); font-weight: 400; font-size: 24px; }
+  .invalid p { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span class="bar__left"></span>
+    <a class="bar__mark" href="index.html" aria-label="Winterberry Post"><img src="assets/mark.webp?v=13" alt="" /></a>
+    <span class="bar__right"></span>
+  </header>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main class="scene" id="scene">
+    <section class="arrive" id="arrive">
+      <p class="arrive__eyebrow">A LETTER FOR YOU</p>
+      <h1 class="arrive__title"><b id="aTo">당신</b>에게<br />꽃 편지가 도착했어요</h1>
+      <button class="env" id="env" aria-label="편지 열기">
+        <div class="env__back"></div>
+        <div class="env__peek"></div>
+        <div class="env__front"></div>
+        <div class="env__flap"></div>
+        <img class="env__seal" src="assets/mark.webp?v=13" alt="" />
+      </button>
+      <p class="arrive__tap">봉투를 눌러 열어 보세요 <span>↓</span></p>
+    </section>
+
+    <section class="opened" id="opened" aria-live="polite">
+      <div class="bouquet" id="bouquet"></div>
+      <div class="note" id="note">
+        <p class="note__to">To. <b id="oTo">You</b></p>
+        <p class="note__msg" id="oMsg"></p>
+        <p class="note__from" id="oFrom"></p>
+        <img class="note__mark" src="assets/mark.webp?v=13" alt="" />
+      </div>
+      <div class="after" id="after" hidden>
+        <p>이 꽃은 시들지 않아요. 링크를 간직해 두세요.</p>
+        <div class="after__row">
+          <a class="pill pill--solid" href="create.html">나도 꽃 편지 보내기</a>
+          <button class="pill" id="replay" type="button">다시 열기</button>
+        </div>
+        <small>WINTERBERRY POST</small>
+      </div>
+    </section>
+  </main>
+
+  <script src="letter-common.js?v=13"></script>
+  <script>
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    const sp = $("#sparkles");
+    for (let i = 0; i < 26; i++) { const s = document.createElement("i"); s.className = "spark"; s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%"; s.style.animationDelay = Math.random() * 3 + "s"; sp.appendChild(s); }
+
+    // 링크에 편지가 없으면 예시 편지를 보여 준다
+    const SAMPLE = { v: 1, b: ["wb", "an", "hi", "eu"], p: "wine", t: "엄마", f: "막내", m: "올해도 곁에 있어 줘서 고마워요.\n시들지 않는 꽃 한 다발 보내요." };
+    const raw = location.hash.slice(1);
+    const data = raw ? WP.decode(raw) : SAMPLE;
+
+    if (!data || !Array.isArray(data.b)) {
+      $("#scene").innerHTML = '<div class="invalid"><h1>편지를 열 수 없어요</h1><p>링크가 잘렸을 수 있어요. 보낸 분께 다시 받아 주세요.</p><a class="pill" href="create.html">꽃 편지 쓰기</a></div>';
+      document.body.style.overflow = "auto";
+      return;
+    }
+    const to = (data.t || "").slice(0, 12), from = (data.f || "").slice(0, 12), msg = (data.m || "").slice(0, 120);
+    const paper = WP.PAPERS[data.p] ? data.p : "wine";
+    if (to) { $("#aTo").textContent = to + "님"; document.title = to + "님, 꽃 편지가 도착했어요"; }
+    $("#oTo").textContent = to || "You";
+    $("#oFrom").textContent = from ? "— " + from : "";
+    $("#note").classList.add("paper--" + paper);
+
+    const petals = () => {
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement("i");
+        p.className = "petal" + (Math.random() < 0.4 ? " berry" : "");
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.setProperty("--dx", (Math.random() * 30 - 15) + "vw");
+        p.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+        p.style.animationDuration = 4 + Math.random() * 4 + "s";
+        p.style.animationDelay = Math.random() * 1.5 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 10000);
+      }
+    };
+
+    const typeMsg = (startDelay) => {
+      const el = $("#oMsg"); el.innerHTML = "";
+      [...msg].forEach((c, i) => {
+        if (c === "\n") { el.appendChild(document.createElement("br")); return; }
+        const s = document.createElement("span"); s.className = "ch"; s.textContent = c;
+        s.style.animationDelay = startDelay + i * 0.045 + "s"; el.appendChild(s);
+      });
+      return startDelay + msg.length * 0.045;
+    };
+
+    const open = () => {
+      if (document.body.classList.contains("is-opening")) return;
+      document.body.classList.add("is-opening");
+      setTimeout(() => {
+        document.body.classList.add("is-open");
+        WP.renderBouquet($("#bouquet"), data.b, { animate: true, layout: WP.unpackLayout(data.l), wrap: WP.WRAPS[data.w] ? data.w : "", tie: WP.TIES[data.k] ? data.k : "" });
+        const bloomEnd = 0.3 + data.b.length * 0.18 + 0.6;
+        $("#note").style.animationDelay = bloomEnd + "s";
+        const end = typeMsg(bloomEnd + 0.6);
+        const after = $("#after"); after.hidden = false; after.style.animationDelay = end + 0.4 + "s";
+        petals();
+        window.scrollTo({ top: 0 });
+      }, 1100);
+    };
+    $("#env").addEventListener("click", open);
+    $("#replay").addEventListener("click", () => {
+      document.body.classList.remove("is-open", "is-opening");
+      $("#after").hidden = true; $("#note").style.animation = "none"; void $("#note").offsetWidth; $("#note").style.animation = "";
+    });
+  })();
+  </script>
+</body>
+</html>

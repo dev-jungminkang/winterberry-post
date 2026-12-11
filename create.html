@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>꽃 편지 쓰기 — Winterberry Post</title>
+<meta name="description" content="직접 고른 겨울 꽃으로 꽃다발을 묶고, 한 줄 마음을 적어 링크로 보내세요." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="letter.css?v=13" />
+<style>
+  main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
+  .head { grid-column: 1 / -1; text-align: center; margin-bottom: 4px; }
+  .head__eyebrow { font: 500 11px var(--sans); letter-spacing: .25em; color: var(--lime); }
+  .head h1 { font: 300 clamp(34px, 4.6vw, 64px) / 1 var(--sans); letter-spacing: -.01em; margin: 14px 0 12px; }
+  .head p { font-family: var(--ko-serif); font-size: clamp(15px, 1.2vw, 19px); color: rgba(244,239,230,.75); }
+
+  /* 단계 */
+  .steps { display: grid; gap: 34px; }
+  .step__label { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .step__no { font: 500 11px var(--sans); letter-spacing: .2em; color: var(--gold); }
+  .step__title { font-family: var(--ko-serif); font-size: 20px; }
+  .step__hint { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+  .cats { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+  .cats button { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 12px var(--sans); color: rgba(244,239,230,.7); transition: .25s; }
+  .cats button[aria-selected="true"] { border-color: var(--gold); color: #000; background: var(--gold); }
+  .cats button i { font-style: normal; opacity: .6; margin-left: 4px; }
+  .flower[hidden] { display: none; }
+  .flowers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .flower { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px 10px; background: radial-gradient(circle at 50% 35%, #15120f, #050505 75%); transition: border-color .25s, transform .25s, background .25s; }
+  .flower img { width: 72%; margin: 0 auto; aspect-ratio: 1; object-fit: contain; transition: transform .35s; }
+  .flower span { display: block; margin-top: 6px; font-size: 13px; text-align: center; color: rgba(244,239,230,.8); }
+  .flower:hover img { transform: translateY(-4px) rotate(-3deg); }
+  .flower[aria-pressed="true"] { border-color: var(--gold); background: radial-gradient(circle at 50% 35%, #2a1d10, #0a0705 75%); }
+  .flower__no { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #000; font: 600 11px/22px var(--sans); text-align: center; opacity: 0; transform: scale(.5); transition: .25s; }
+  .flower[aria-pressed="true"] .flower__no { opacity: 1; transform: none; }
+
+  .papers { display: flex; gap: 12px; }
+  .swatch { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
+  .swatch i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); flex: none; }
+  .swatch[aria-pressed="true"] { border-color: var(--gold); }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field textarea { width: 100%; background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); padding: 12px 14px; font: 15px var(--ko); outline: none; transition: border-color .2s; }
+  .field textarea { font-family: var(--ko-hand); font-size: 16px; line-height: 1.7; resize: none; min-height: 118px; }
+  .field input:focus, .field textarea:focus { border-color: var(--gold); }
+  .field--full { grid-column: 1 / -1; }
+  .count { text-align: right; font: 11px var(--sans); color: var(--muted); margin-top: 6px; }
+  .ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .idea { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: rgba(244,239,230,.8); }
+  .idea:hover { border-color: var(--gold); color: var(--ink); }
+
+  .make { margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .make .pill { padding: 14px 36px; font-size: 13px; }
+  .make small { font-size: 12px; color: var(--muted); }
+
+  /* 미리보기 */
+  .preview { position: sticky; top: 96px; }
+  .preview__label { font: 500 11px var(--sans); letter-spacing: .25em; color: var(--muted); text-align: center; margin-bottom: 14px; }
+  .preview__card { border-radius: 18px; padding: 18px 18px 22px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 20%, #17120d, #000 70%); }
+  .preview .bouquet { width: 82%; margin: -6px auto -6px; touch-action: pan-y; }
+  .preview .bouquet .stem { cursor: grab; touch-action: none; }
+  .preview .bouquet .stem.is-sel { filter: drop-shadow(0 0 2px #f3d98f) drop-shadow(0 0 10px rgba(217,180,106,.7)) drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
+  .preview .bouquet.is-drag .stem { transition: none; cursor: grabbing; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0 0 16px; position: relative; z-index: 40; }
+  .tools button { height: 32px; min-width: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font: 500 12px var(--sans); color: rgba(244,239,230,.85); background: rgba(0,0,0,.5); transition: .2s; }
+  .tools button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .tools button:disabled { opacity: .3; cursor: default; }
+  .tools__magic { border-color: var(--gold) !important; color: var(--gold) !important; }
+  .tools__sel { display: flex; gap: 4px; }
+  .tools__hint { flex-basis: 100%; text-align: center; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .opt__label { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: rgba(244,239,230,.85); transition: .25s; }
+  .chip img { width: 30px; height: 30px; object-fit: contain; }
+  .chip i { width: 30px; height: 30px; display: grid; place-items: center; font-style: normal; color: var(--muted); }
+  .chip[aria-pressed="true"] { border-color: var(--gold); background: rgba(217,180,106,.12); color: #fff; }
+  .preview .note { margin: 0 6px; }
+
+  /* 완성 */
+  .done { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 6vw; background: rgba(0,0,0,.78); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .35s; }
+  .done.is-on { opacity: 1; pointer-events: auto; }
+  .done__box { width: min(480px, 100%); border: 1px solid rgba(244,239,230,.35); border-radius: 20px; background: #0b0a09; padding: 32px 26px 26px; text-align: center; transform: translateY(20px); transition: transform .35s; }
+  .done.is-on .done__box { transform: none; }
+  .done__seal { width: 76px; margin: -70px auto 10px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
+  .done h2 { font-family: var(--ko-serif); font-weight: 400; font-size: 24px; }
+  .done p { font-size: 14px; color: var(--muted); margin: 8px 0 18px; line-height: 1.6; }
+  .linkbox { display: flex; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 6px 12px; align-items: center; }
+  .linkbox input { flex: 1; min-width: 0; background: none; border: 0; color: var(--ink); font: 12px var(--sans); outline: none; }
+  .done__actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .done__close { margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; gap: 30px; padding-top: 96px; }
+    .preview { position: relative; top: 0; order: -1; grid-row: 2; }
+    .preview__card { padding: 12px 12px 16px; }
+    .preview .bouquet { width: 70%; }
+    .head { grid-row: 1; }
+    .fields { grid-template-columns: 1fr; }
+    .papers { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill bar__left" href="index.html">← BACK</a>
+    <a class="bar__mark" href="index.html" aria-label="Winterberry Post 처음으로"><img src="assets/mark.webp?v=13" alt="" /></a>
+    <span class="bar__right"></span>
+  </header>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main>
+    <div class="head">
+      <p class="head__eyebrow">WRITE A LETTER</p>
+      <h1>TIE A BOUQUET</h1>
+      <p>꽃을 고르고, 한 줄 마음을 적으면 링크 하나로 전해져요.</p>
+    </div>
+
+    <form class="steps" id="form" autocomplete="off">
+      <section>
+        <div class="step__label"><span class="step__no">01</span><span class="step__title">꽃 고르기</span><span class="step__hint" id="pickHint">최대 5송이</span></div>
+        <div class="cats" id="cats" role="tablist"></div>
+        <div class="flowers" id="flowers"></div>
+      </section>
+
+      <section>
+        <div class="step__label"><span class="step__no">02</span><span class="step__title">꽃다발 꾸미기</span><span class="step__hint">미리보기에서 꽃을 끌어 옮겨요</span></div>
+        <p class="opt__label">포장</p>
+        <div class="chips" id="wraps"></div>
+        <p class="opt__label">묶음 장식</p>
+        <div class="chips" id="ties"></div>
+      </section>
+
+      <section>
+        <div class="step__label"><span class="step__no">03</span><span class="step__title">편지지 고르기</span></div>
+        <div class="papers" id="papers"></div>
+      </section>
+
+      <section>
+        <div class="step__label"><span class="step__no">04</span><span class="step__title">마음 적기</span></div>
+        <div class="fields">
+          <div class="field"><label for="to">받는 사람</label><input id="to" maxlength="12" placeholder="예: 엄마" /></div>
+          <div class="field"><label for="from">보내는 사람</label><input id="from" maxlength="12" placeholder="예: 막내 정민" /></div>
+          <div class="field field--full">
+            <label for="msg">메시지</label>
+            <textarea id="msg" maxlength="120" placeholder="올해 고마웠던 마음을 적어 주세요."></textarea>
+            <div class="count"><span id="count">0</span> / 120</div>
+            <div class="ideas" id="ideas"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="make">
+        <button type="submit" class="pill pill--solid">편지 링크 만들기</button>
+        <small>받는 사람은 앱 없이 링크만 열면 돼요.</small>
+      </div>
+    </form>
+
+    <aside class="preview" aria-label="미리보기">
+      <p class="preview__label">PREVIEW</p>
+      <div class="preview__card">
+        <div class="bouquet" id="bouquet"></div>
+        <div class="tools" id="tools">
+          <button type="button" class="tools__magic" data-act="shuffle">✦ 알아서 예쁘게</button>
+          <div class="tools__sel" id="toolsSel">
+            <button type="button" data-act="smaller" aria-label="작게">－</button>
+            <button type="button" data-act="bigger" aria-label="크게">＋</button>
+            <button type="button" data-act="left" aria-label="왼쪽으로 기울이기">⟲</button>
+            <button type="button" data-act="right" aria-label="오른쪽으로 기울이기">⟳</button>
+            <button type="button" data-act="flip" aria-label="좌우 뒤집기">⇋</button>
+            <button type="button" data-act="front">맨 앞</button>
+          </div>
+          <button type="button" class="tools__reset" data-act="reset">처음대로</button>
+          <p class="tools__hint" id="toolsHint">꽃을 눌러 고른 뒤 끌어서 옮기고, 크기와 각도를 바꿔 보세요.</p>
+        </div>
+        <div class="note" id="note">
+          <p class="note__to">To. <b id="pTo">You</b></p>
+          <p class="note__msg" id="pMsg"></p>
+          <p class="note__from" id="pFrom"></p>
+          <img class="note__mark" src="assets/mark.webp?v=13" alt="" />
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="done__box">
+      <img class="done__seal" src="assets/stamp.webp?v=13" alt="" />
+      <h2 id="doneTitle">꽃 편지가 묶였어요</h2>
+      <p>아래 링크를 카카오톡이나 문자로 보내 주세요.<br />받는 사람이 열면 꽃다발이 피어나요.</p>
+      <div class="linkbox"><input id="link" readonly aria-label="편지 링크" /><button class="pill pill--solid" id="copy" type="button">복사</button></div>
+      <div class="done__actions">
+        <a class="pill" id="open" href="#" target="_blank" rel="noopener">미리 열어 보기</a>
+        <button class="pill" id="share" type="button" hidden>공유하기</button>
+      </div>
+      <button class="done__close" id="closeDone" type="button">계속 고치기</button>
+    </div>
+  </div>
+
+  <script src="letter-common.js?v=13"></script>
+  <script>
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    const state = { b: ["wb", "an", "hi"], L: [], w: "", k: "", p: "wine", t: "", f: "", m: "" };
+    let sel = -1; // 미리보기에서 고른 꽃 번호
+    // 메인 사이트에서 넘어온 꽃 구성: create.html?b=wb,an,hi&w=kraft&k=tb
+    const q = new URLSearchParams(location.search);
+    if (q.get("b")) {
+      const picked = [...new Set(q.get("b").split(","))].filter((id) => WP.FLOWERS.some((f) => f.id === id)).slice(0, 5);
+      if (picked.length) state.b = picked;
+    }
+    if (WP.WRAPS[q.get("w")]) state.w = q.get("w");
+    if (WP.TIES[q.get("k")]) state.k = q.get("k");
+
+    // 반짝이
+    const sp = $("#sparkles");
+    for (let i = 0; i < 22; i++) { const s = document.createElement("i"); s.className = "spark"; s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%"; s.style.animationDelay = Math.random() * 3 + "s"; sp.appendChild(s); }
+
+    // 꽃 고르기
+    const flowersEl = $("#flowers");
+    const catsEl = $("#cats");
+    let cat = "flower";
+    const showCat = () => {
+      flowersEl.querySelectorAll(".flower").forEach((b) => { b.hidden = b.dataset.cat !== cat || b.dataset.missing === "1"; });
+      catsEl.querySelectorAll("button").forEach((t) => t.setAttribute("aria-selected", t.dataset.cat === cat));
+    };
+    const countCats = () => catsEl.querySelectorAll("button").forEach((t) => {
+      const n = flowersEl.querySelectorAll(`.flower[data-cat="${t.dataset.cat}"]:not([data-missing="1"])`).length;
+      t.querySelector("i").textContent = n; t.hidden = n === 0;
+    });
+    Object.entries(WP.CATS).forEach(([k, ko]) => {
+      const t = document.createElement("button");
+      t.type = "button"; t.role = "tab"; t.dataset.cat = k; t.innerHTML = `${ko}<i></i>`;
+      t.addEventListener("click", () => { cat = k; showCat(); });
+      catsEl.appendChild(t);
+    });
+    WP.FLOWERS.forEach((f) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "flower"; b.dataset.id = f.id; b.dataset.cat = f.cat;
+      b.innerHTML = `<i class="flower__no"></i><img src="${f.src}" alt="" /><span>${f.ko}</span>`;
+      // 아직 파일이 없는 소재는 숨긴다
+      b.querySelector("img").addEventListener("error", () => { b.dataset.missing = "1"; showCat(); countCats(); });
+      b.addEventListener("click", () => {
+        const i = state.b.indexOf(f.id);
+        if (i >= 0) { state.b.splice(i, 1); state.L.splice(i, 1); sel = -1; }
+        else if (state.b.length < 5) state.b.push(f.id);
+        else { $("#pickHint").textContent = "5송이까지 고를 수 있어요"; return; }
+        $("#pickHint").textContent = "최대 5송이";
+        render(true);
+      });
+      flowersEl.appendChild(b);
+    });
+    const firstPick = WP.FLOWERS.find((f) => f.id === state.b[0]);
+    if (firstPick) cat = firstPick.cat;
+    showCat(); countCats();
+
+    // 편지지
+    const papersEl = $("#papers");
+    Object.entries(WP.PAPERS).forEach(([key, p]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "swatch"; b.dataset.key = key;
+      b.innerHTML = `<i style="background:${p.bg}"></i>${p.ko}`;
+      b.addEventListener("click", () => { state.p = key; render(); });
+      papersEl.appendChild(b);
+    });
+
+    // 포장 · 묶음 장식
+    const chipRow = (el, items, keyName) => Object.entries(items).forEach(([key, it]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.key = key; b.dataset.group = keyName;
+      b.innerHTML = (it.src ? `<img src="${it.src}" alt="" />` : "<i>—</i>") + it.ko;
+      if (it.src) b.querySelector("img").addEventListener("error", () => b.remove());
+      b.addEventListener("click", () => { state[keyName] = key; render(true); });
+      el.appendChild(b);
+    });
+    chipRow($("#wraps"), WP.WRAPS, "w");
+    chipRow($("#ties"), WP.TIES, "k");
+
+    // 미리보기에서 직접 꾸미기: 꽃을 눌러 고르고 끌어서 옮긴다
+    const bq = $("#bouquet");
+    const stemEl = (i) => bq.querySelector(`.stem[data-i="${i}"]`);
+    const select = (i) => {
+      sel = i;
+      bq.querySelectorAll(".stem").forEach((s) => s.classList.toggle("is-sel", +s.dataset.i === sel));
+      $("#toolsSel").querySelectorAll("button").forEach((b) => (b.disabled = sel < 0));
+    };
+    const update = (i) => { const el = stemEl(i); if (el) WP.applyStem(el, state.L[i]); };
+    let drag = null;
+    bq.addEventListener("pointerdown", (e) => {
+      const st = e.target.closest(".stem");
+      if (!st) { select(-1); return; }
+      e.preventDefault();
+      bq.classList.remove("is-anim");
+      const i = +st.dataset.i;
+      select(i);
+      drag = { i, x: e.clientX, y: e.clientY, w: st.offsetWidth, h: st.offsetHeight, l0: { ...state.L[i] } };
+      st.setPointerCapture(e.pointerId);
+      bq.classList.add("is-drag");
+    });
+    bq.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const l = state.L[drag.i];
+      l.x = Math.max(-70, Math.min(70, drag.l0.x + ((e.clientX - drag.x) / drag.w) * 100));
+      l.y = Math.max(-60, Math.min(40, drag.l0.y + ((e.clientY - drag.y) / drag.h) * 100));
+      update(drag.i);
+    });
+    const endDrag = () => { drag = null; bq.classList.remove("is-drag"); };
+    bq.addEventListener("pointerup", endDrag);
+    bq.addEventListener("pointercancel", endDrag);
+    // PC: 고른 꽃 위에서 휠을 굴리면 크기 조절
+    bq.addEventListener("wheel", (e) => {
+      if (sel < 0 || !e.target.closest(".stem")) return;
+      e.preventDefault();
+      const l = state.L[sel]; l.s = Math.max(0.4, Math.min(1.6, l.s - Math.sign(e.deltaY) * 0.05)); update(sel);
+    }, { passive: false });
+
+    $("#tools").addEventListener("click", (e) => {
+      const act = e.target.closest("button")?.dataset.act;
+      if (!act) return;
+      if (act === "shuffle") { state.L = WP.shuffleLayout(state.b.length); lastBouquet = ""; render(true); return; }
+      if (act === "reset") { state.L = []; lastBouquet = ""; render(true); return; }
+      if (sel < 0) return;
+      const l = state.L[sel];
+      bq.classList.remove("is-anim");
+      if (act === "smaller") l.s = Math.max(0.4, l.s - 0.08);
+      if (act === "bigger") l.s = Math.min(1.6, l.s + 0.08);
+      if (act === "left") l.r = Math.max(-90, l.r - 8);
+      if (act === "right") l.r = Math.min(90, l.r + 8);
+      if (act === "flip") l.f = l.f === -1 ? 1 : -1;
+      if (act === "front") l.z = Math.min(20, Math.max(...state.L.map((x) => x.z)) + 1);
+      update(sel);
+    });
+
+    // 메시지 예시
+    const IDEAS = ["올해도 곁에 있어 줘서 고마워요.", "덕분에 따뜻한 한 해였어요.", "내년에도 같이 웃어요.", "시들지 않는 꽃 한 다발 보내요."];
+    IDEAS.forEach((t) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "idea"; b.textContent = t;
+      b.addEventListener("click", () => { const m = $("#msg"); m.value = (m.value ? m.value.trim() + "\n" : "") + t; m.value = m.value.slice(0, 120); sync(); });
+      $("#ideas").appendChild(b);
+    });
+
+    const sync = () => {
+      state.t = $("#to").value.trim(); state.f = $("#from").value.trim(); state.m = $("#msg").value;
+      $("#count").textContent = state.m.length; render();
+    };
+    ["#to", "#from", "#msg"].forEach((s) => $(s).addEventListener("input", sync));
+
+    let lastBouquet = "";
+    function render(animate = false) {
+      document.querySelectorAll(".flower").forEach((b) => {
+        const i = state.b.indexOf(b.dataset.id);
+        b.setAttribute("aria-pressed", i >= 0);
+        b.querySelector(".flower__no").textContent = i >= 0 ? i + 1 : "";
+      });
+      document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", b.dataset.key === state.p));
+      document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", state[b.dataset.group] === b.dataset.key));
+      state.L = WP.fixLayout(state.b, state.L);
+      const key = [state.b.join(","), state.w, state.k].join("|");
+      if (key !== lastBouquet) {
+        WP.renderBouquet(bq, state.b, { animate, layout: state.L, wrap: state.w, tie: state.k });
+        lastBouquet = key; select(sel < state.b.length ? sel : -1);
+      }
+      $("#bouquet").classList.toggle("is-empty", state.b.length === 0);
+      $("#note").className = "note paper--" + state.p;
+      $("#pTo").textContent = state.t || "You";
+      $("#pMsg").textContent = state.m || "올해도 곁에 있어 줘서 고마워요.\n시들지 않는 꽃 한 다발 보내요.";
+      $("#pFrom").textContent = state.f ? "— " + state.f : "";
+    }
+
+    // 링크 만들기
+    const done = $("#done");
+    $("#form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!state.b.length) { $("#pickHint").textContent = "꽃을 한 송이 이상 골라 주세요"; flowersEl.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!state.m.trim()) { $("#msg").focus(); $("#msg").placeholder = "한 줄이라도 마음을 적어 주세요."; return; }
+      const data = { v: 1, b: state.b, l: WP.packLayout(state.L), p: state.p, t: state.t, f: state.f, m: state.m.trim() };
+      if (state.w) data.w = state.w;
+      if (state.k) data.k = state.k;
+      const url = WP.letterUrl(data);
+      $("#link").value = url; $("#open").href = url;
+      $("#share").hidden = !navigator.share;
+      $("#copy").textContent = "복사";
+      done.classList.add("is-on");
+    });
+    $("#copy").addEventListener("click", async () => {
+      const v = $("#link").value;
+      try { await navigator.clipboard.writeText(v); } catch { $("#link").select(); document.execCommand("copy"); }
+      $("#copy").textContent = "복사됨";
+    });
+    $("#share").addEventListener("click", () => navigator.share({ title: "꽃 편지가 도착했어요", text: (state.t ? state.t + "님, " : "") + "꽃 편지가 도착했어요.", url: $("#link").value }).catch(() => {}));
+    $("#closeDone").addEventListener("click", () => done.classList.remove("is-on"));
+    done.addEventListener("click", (e) => { if (e.target === done) done.classList.remove("is-on"); });
+
+    render(true);
+  })();
+  </script>
+</body>
+</html>

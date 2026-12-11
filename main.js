@@ -15,17 +15,17 @@
 
   /* ───── 소재 목록 (흐르는 띠, 터지는 띠, 도감에서 공통 사용) ───── */
   const HERBS = [
-    { src: "assets/winterberry.webp?v=12", en: "Winterberry", ko: "낙상홍",
+    { id: "wb", src: "assets/winterberry.webp?v=13", en: "Winterberry", ko: "낙상홍",
       desc: "잎 없이 빨간 열매만 달린 겨울 가지예요. 물에 꽂아 2~3주, 마른 뒤에도 그대로 예뻐요." },
-    { src: "assets/anthurium.webp?v=12", en: "Anthurium", ko: "안스리움",
+    { id: "an", src: "assets/anthurium.webp?v=13", en: "Anthurium", ko: "안스리움",
       desc: "빨간 하트는 꽃잎이 아니라 잎이 변한 포엽이에요. 생화 중에서도 오래가요." },
-    { src: "assets/cypress.webp?v=12", en: "Hinoki", ko: "편백",
+    { id: "hi", src: "assets/cypress.webp?v=13", en: "Hinoki", ko: "편백",
       desc: "비늘 같은 잎이 부채처럼 겹쳐요. 뒷면의 흰 Y자 무늬와 은은한 나무 향이 특징이에요." },
-    { src: "assets/fern.webp?v=12", en: "Asparagus Fern", ko: "아스파라거스 펀",
+    { id: "fe", src: "assets/fern.webp?v=13", en: "Asparagus Fern", ko: "아스파라거스 펀",
       desc: "머리카락처럼 가는 잎이 층층이 퍼져요. 가장 먼저 마르니 마지막에 꽂아 주세요." },
-    { src: "assets/eucalyptus.webp?v=12", en: "Eucalyptus Pods", ko: "유칼립투스 열매",
+    { id: "eu", src: "assets/eucalyptus.webp?v=13", en: "Eucalyptus Pods", ko: "유칼립투스 열매",
       desc: "은빛 회녹색이 빨강과 초록 사이를 차분하게 이어 줘요. 말라도 모양이 그대로예요." },
-    { src: "assets/pinecone.webp?v=12", en: "Pinecone", ko: "솔방울",
+    { id: "pc", src: "assets/pinecone.webp?v=13", en: "Pinecone", ko: "솔방울",
       desc: "리스와 스웨그에 질감을 더해요. 와이어로 감아 고정하세요." },
   ];
 
@@ -140,6 +140,7 @@
     $("#herbKo").textContent = HERBS[current].ko;
     $("#herbName").textContent = HERBS[current].en;
     $("#herbDesc").textContent = HERBS[current].desc;
+    $("#herbGo").href = "create.html?b=" + HERBS[current].id;
   };
   $("#prev").addEventListener("click", () => go(current - 1));
   $("#next").addEventListener("click", () => go(current + 1));
