@@ -190,6 +190,8 @@
     "비늘잎이 부채처럼 겹칩니다. 은은한 나무 향이 납니다.": "Scale-like leaves fan out in layers, with a soft woody scent.",
     "빨간 열매가 송이송이 달린 청미래덩굴입니다. 한국 겨울 장식의 단골입니다.": "A vine heavy with red berry clusters. A Korean winter favorite.",
     "빨강, 금색, 초록 유리 방울입니다. 빛을 받아 반짝입니다.": "Red, gold and green glass baubles that catch the light.",
+    "와인빛 벨벳 매듭입니다. 여러 개를 달아 가지 끝마다 묶어도 좋습니다.": "A wine-red velvet bow. Add a few and tie one to each branch tip.",
+    "빨강과 초록 체크 매듭입니다. 가장 크리스마스다운 무늬입니다.": "A red and green tartan bow. The most Christmas of patterns.",
     "산타가 선물을 넣는 빨간 양말입니다.": "The red stocking Santa fills with gifts.",
     "살구빛 장미입니다. 빨강 사이에 온기를 더합니다.": "An apricot rose that adds warmth among the reds.",
     "생강과 계피로 구운 사람 모양 쿠키입니다.": "A gingerbread person baked with ginger and cinnamon.",
@@ -303,11 +305,20 @@
     a.href = u.search + u.hash; a.textContent = en ? "한국어" : "EN"; // 상대 주소: 하위 경로에서도 같은 페이지
     a.setAttribute("aria-label", en ? "한국어로 보기" : "View in English");
     const st = document.createElement("style");
-    st.textContent = ".lang-switch{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));right:max(14px,4vw);transform:translateY(46px);font:500 11px/1 Archivo,Pretendard,sans-serif;letter-spacing:.14em;color:rgba(244,239,230,.6);text-decoration:none;padding:8px 4px}.lang-switch:hover{color:#f4efe6}.lang-switch--bar{position:static;transform:none;padding:10px 4px}";
+    st.textContent = ".lang-switch{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));right:max(14px,4vw);transform:translateY(46px);font:500 11px/1 Archivo,Pretendard,sans-serif;letter-spacing:.14em;color:rgba(244,239,230,.6);text-decoration:none;padding:8px 4px}.lang-switch:hover{color:#f4efe6}.lang-switch--bar{position:static;transform:none;padding:10px 4px}.topbar__right{justify-self:end;position:relative;margin-top:12px}.lang-switch--top{position:absolute;top:100%;right:0;transform:none;padding:8px 18px 6px 8px}@media (max-width:760px){.topbar__right{margin-top:0}.lang-switch--top{padding-right:14px}}";
     document.head.appendChild(st);
     // 만들기·받는 화면은 위쪽 바 오른쪽 칸에 넣는다(내용을 가리지 않게)
     const slot = document.querySelector("header.bar .bar__right");
-    if (slot) { a.classList.add("lang-switch--bar"); slot.appendChild(a); } else document.body.appendChild(a);
+    const menuBtn = document.querySelector("header.topbar #menuBtn");
+    if (slot) { a.classList.add("lang-switch--bar"); slot.appendChild(a); }
+    else if (menuBtn) {
+      // 홈: MENU 바로 아래, 글자 오른쪽 끝을 MENU 글자와 맞춘다
+      const wrap = document.createElement("div"); wrap.className = "topbar__right";
+      menuBtn.replaceWith(wrap); wrap.append(menuBtn, a); a.classList.add("lang-switch--top");
+      // 버튼 안쪽 여백은 화면 폭마다 다르므로 그대로 읽어 온다
+      const pad = () => { a.style.paddingRight = getComputedStyle(menuBtn).paddingRight; };
+      pad(); addEventListener("resize", pad);
+    } else document.body.appendChild(a);
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
 })();

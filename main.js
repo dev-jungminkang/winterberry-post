@@ -262,7 +262,8 @@
   });
   layoutCards();
 
-  /* ───── 소재 도감 캐러셀: 그린·메인 꽃·서브 꽃·필러·포인트로 나눠, 고른 묶음 안에서만 넘긴다 ───── */
+  /* ───── 소재 도감 캐러셀: 그린 → 메인 꽃 → 서브 꽃 → 필러 → 포인트를 한 줄로 이어서 모두 넘긴다.
+     탭은 그 묶음의 첫 소재로 건너뛰는 바로가기이고, 지금 보는 소재의 묶음에 불이 들어온다 ───── */
   const carousel = $("#carousel"), dots = $("#dots"), herbTabs = $("#herbTabs");
   const roleOf = (id) => (window.WP && WP.material && WP.material(id) ? WP.material(id).role : "accent");
   const rankOf = (h) => { const k = ((window.WP && WP.SHOW_ORDER) || {})[roleOf(h.id)]?.indexOf(h.id) ?? -1; return k < 0 ? 999 : k; };
@@ -270,7 +271,9 @@
     id: r.id, ko: r.ko,
     items: r.id === "all" ? HERBS : HERBS.filter((h) => roleOf(h.id) === r.id).sort((a, b) => rankOf(a) - rankOf(b)),
   })).filter((g) => g.items.length);
-  let group = GROUPS.find((g) => g.id === "focal") || GROUPS[0], list = group.items, herbEls = [], current = 0;
+  const list = GROUPS.flatMap((g) => g.items); // ROLES 순서: 그린이 맨 앞
+  const startOf = (g) => list.indexOf(g.items[0]);
+  let herbEls = [], current = 0;
   const build = () => {
     carousel.innerHTML = "";
     herbEls = list.map((h, i) => {
@@ -307,22 +310,20 @@
     const w = window.WP && WP.infoOf ? WP.infoOf(h.id).w : null;
     $("#herbMean").textContent = w ? "꽃말 · " + w : ""; $("#herbMean").hidden = !w;
     $("#herbGo").href = "create.html?b=" + h.id;
+    const gid = roleOf(h.id);
+    herbTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === gid));
   };
-  const pickGroup = (g) => {
-    group = g; list = g.items;
-    herbTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === g.id));
-    build(); go(0);
-  };
+
   GROUPS.forEach((g) => {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.g = g.id;
     b.innerHTML = `${g.ko}<small>${g.items.length}</small>`;
-    b.addEventListener("click", () => pickGroup(g));
+    b.addEventListener("click", () => go(startOf(g)));
     herbTabs.appendChild(b);
   });
   $("#prev").addEventListener("click", () => go(current - 1));
   $("#next").addEventListener("click", () => go(current + 1));
-  pickGroup(group);
+  build(); go(0);
 
   /* ───── 미니 만들기: 고른 꽃을 역할별 자리에 담는다 (만들기 화면과 같은 자리 표의 일부) ───── */
   {

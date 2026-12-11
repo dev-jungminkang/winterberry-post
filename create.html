@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=48" />
+<link rel="stylesheet" href="letter.css?v=51" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -118,8 +118,9 @@
 
   .make { margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .make .pill { padding: 14px 36px; font-size: 13px; }
-  .finish { display: block; width: 100%; margin-top: 14px; padding: 14px 20px; font-size: 13px; letter-spacing: .04em; }
-  .finish:disabled { opacity: .35; cursor: default; }
+  /* 완성하기: 상자 없이 글자만. 홈의 "이어서 꾸미기"와 같은 모양 */
+  .finish { display: block; margin: 18px auto 0; padding: 8px 2px 2px; background: none; border: 0; border-bottom: 1px solid currentColor; font: 400 14px var(--sans); color: var(--lime); cursor: pointer; transition: opacity .3s; }
+  .finish:disabled { opacity: .3; cursor: default; }
   .make small { font-size: 12px; color: var(--muted); }
 
   /* 미리보기 */
@@ -326,7 +327,7 @@
   .tools__flip i { font-style: normal; font-size: 14px; }
   .layer__name b { font-size: 12px !important; }
 </style>
-  <script src="js/i18n.js?v=6"></script>
+  <script src="js/i18n.js?v=9"></script>
 </head>
 <body>
   <header class="bar">
@@ -419,7 +420,7 @@
         </div>
       </div>
       <!-- 다 꾸몄으면: 편지지·메시지로 내려가고, 메시지까지 썼으면 바로 링크를 만든다 -->
-      <button type="button" class="pill pill--solid finish" id="finishBtn" disabled>완성하기 →</button>
+      <button type="button" class="finish" id="finishBtn" disabled>완성하기 →</button>
     </aside>
   </main>
 
@@ -436,11 +437,11 @@
     </div>
   </div>
 
-  <script src="js/materials.js?v=34"></script>
-  <script src="js/kinds.js?v=37"></script>
-  <script src="js/arrange.js?v=38"></script>
+  <script src="js/materials.js?v=36"></script>
+  <script src="js/kinds.js?v=38"></script>
+  <script src="js/arrange.js?v=39"></script>
   <script src="js/link.js?v=33"></script>
-  <script src="js/info.js?v=42"></script>
+  <script src="js/info.js?v=43"></script>
   <script>
   (() => {
     const $ = (s) => document.querySelector(s);
@@ -453,7 +454,7 @@
     /* 처음 고른 그릇: 화병·꽃다발은 블랙, 센터피스는 실버 */
     const START_VESSEL = { vase: { vs: "bl" }, bouquet: { w: "bl" }, centerpiece: { pt: "cp" } };
     const startOptions = (k) => { const o = WP.fixOptions(k); if ("k" in o) o.k = "no"; return Object.assign(o, START_VESSEL[k]); };
-    const state = { b: [], L: [], o: startOptions(kind), p: "wine", t: "", f: "", m: "", tp: null };
+    const state = { b: [], L: [], o: startOptions(kind), p: "paper", t: "", f: "", m: "", tp: null };
     const HEADS = { bare: "JUST FLOWERS", vase: "ARRANGE A VASE", bouquet: "TIE A BOUQUET", centerpiece: "FILL A CENTERPIECE", wreath: "DRESS A WREATH" };
     const KIND_ICONS = { vase: "assets/m/vase-black-long.webp", bouquet: "assets/m/black-wrap.webp", centerpiece: "assets/m/bowl-compote-silver.webp", wreath: "assets/m/wreath.webp", bare: "assets/m/rose.webp" };
     let sel = -1; // 미리보기에서 고른 꽃 번호

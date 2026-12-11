@@ -38,7 +38,7 @@ a { color: inherit; }
 /* 리본은 보내는 사람이 옮긴 만큼 따로 움직인다 */
 .bouquet .tie { translate: calc(var(--tx, 0) * 1cqw) calc(var(--ty, 0) * 1cqw); }
 .bouquet .stem { position: absolute; left: 50%; bottom: 20%; width: 70%; transform-origin: 50% 100%;
-  transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1));
+  transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(calc(var(--s) * var(--k, 1))) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1));
   filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .bouquet .tie { position: absolute; left: 50%; bottom: 12%; width: 26%; transform: translateX(-50%); z-index: 9; }
 /* 포장지: 꽃 뒤에 깔고, 앞 자락은 꽃 줄기를 덮는다 */
@@ -55,8 +55,8 @@ a { color: inherit; }
 .bouquet.is-anim .stem { animation: bloom 1.6s cubic-bezier(.25,.1,.25,1) both; }
 .bouquet.is-anim .tie { animation: tieIn .6s ease both; }
 @keyframes bloom {
-  from { opacity: 0; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--y) + 2.5%)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(calc(var(--s) * .97)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
-  to { opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
+  from { opacity: 0; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--y) + 2.5%)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(calc(var(--s) * var(--k, 1) * .97)) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
+  to { opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) translateY(var(--lift, 0%)) rotate(var(--r)) scale(calc(var(--s) * var(--k, 1))) scaleX(var(--fx, 1)) translateY(calc((var(--fy, 1) - 1) * 50%)) scaleY(var(--fy, 1)); }
 }
 @keyframes tieIn { from { opacity: 0; transform: translateX(-50%) translateY(4%) scale(.96); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
 /* 센터피스 화분: 화분 테두리에서 꽃이 넓고 낮게 퍼진다 */
@@ -92,13 +92,13 @@ a { color: inherit; }
 .bouquet .base--ring { left: 4%; top: 4%; bottom: auto; width: 92%; transform: none; }
 .bouquet.is-anim .base--ring { animation: ringBase .7s ease both; }
 .bouquet[data-rule="ring"] .stem { left: 50%; top: 50%; bottom: auto; width: 29%; transform-origin: 50% 50%;
-  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) scaleY(var(--fy, 1)); }
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(calc(var(--s) * var(--k, 1))) scaleX(var(--fx, 1)) scaleY(var(--fy, 1)); }
 .bouquet[data-rule="ring"].is-anim .stem { animation: ringIn 1.4s cubic-bezier(.25,.1,.25,1) both; }
 .bouquet .tie--ring { left: 50%; top: calc(50% + 30cqw); bottom: auto; width: 26%; transform: translate(-50%, -50%); z-index: 40; }
 .bouquet[data-rule="ring"].is-anim .tie--ring { animation: ringTie .6s ease both; }
 @keyframes ringIn {
-  from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(calc(var(--s) * .85)) scaleX(var(--fx, 1)) scaleY(var(--fy, 1)); }
-  to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)) scaleY(var(--fy, 1)); }
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(calc(var(--s) * var(--k, 1) * .85)) scaleX(var(--fx, 1)) scaleY(var(--fy, 1)); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(calc(var(--s) * var(--k, 1))) scaleX(var(--fx, 1)) scaleY(var(--fy, 1)); }
 }
 @keyframes ringBase { from { opacity: 0; transform: rotate(-30deg) scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes ringTie { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
@@ -131,9 +131,9 @@ html[lang="en"] .bouquet:empty::after, html[lang="en"] .bouquet.is-empty::after 
 .paper--pine { background: radial-gradient(circle at 50% 30%, #23402c, #08140c 80%); color: #f4efe6; }
 /* 크리스마스 편지지: 금박 테두리·눈송이 모서리는 모양 그대로, 가운데만 늘어난다(9칸 자르기) */
 .note[class*="paper--"] { border-image: var(--paper) 96 fill / 32px / 0 round; }
-.paper--wine { --paper: url("assets/m/paper-wine.webp?v=1"); }
-.paper--paper { --paper: url("assets/m/paper-ivory.webp?v=1"); }
-.paper--pine { --paper: url("assets/m/paper-pine.webp?v=1"); }
+.paper--wine { --paper: url("assets/m/paper-wine-silver.webp?v=1"); }
+.paper--paper { --paper: url("assets/m/paper-ivory-silver.webp?v=1"); }
+.paper--pine { --paper: url("assets/m/paper-pine-silver.webp?v=1"); }
 /* 오른쪽 위 모서리에 얹는 호랑가시·솔가지 장식 */
 .note[class*="paper--"]::before { content: ""; position: absolute; top: -22px; right: -18px; width: min(26%, 118px); aspect-ratio: 821 / 832; background: url("assets/m/paper-sprig.webp?v=1") center / contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); pointer-events: none; z-index: 2; }
 .paper--paper .note__mark { filter: grayscale(1) brightness(.35); }
@@ -167,3 +167,4 @@ html[lang="en"] .bouquet:empty::after, html[lang="en"] .bouquet.is-empty::after 
 .paper--gold { box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(58,42,18,.35), 0 30px 60px rgba(0,0,0,.55); }
 .paper--vellum { box-shadow: inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(59,42,26,.3), inset 0 0 40px rgba(120,80,30,.25), 0 30px 60px rgba(0,0,0,.55); }
 .paper--silver .note__mark, .paper--gold .note__mark, .paper--vellum .note__mark { filter: grayscale(1) brightness(.35); }
+

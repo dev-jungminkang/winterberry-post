@@ -62,6 +62,9 @@
     m("sn", "snowflake", "눈송이", "deco"),
     m("gs", "gold-star", "금별", "deco"),
     m("om", "ornaments", "오너먼트", "deco"),
+    /* 리본 매듭: 꽃처럼 개수를 늘리고 하나씩 옮긴다(묶음 리본과는 따로) */
+    m("rv", "velvet-bow", "벨벳 리본", "deco", { k: 0.5 }),
+    m("rk", "tartan-bow", "체크 리본", "deco", { k: 0.5 }),
     m("gp", "gold-pinecones", "금은 솔방울", "deco"),
     /* 센터피스 1차 추가 */
     m("sx", "smilax", "스마일락스", "green"),
@@ -118,7 +121,7 @@
     // 흰 잔꽃 → 분홍·빨강 → 밀
     filler: ["bb", "rf", "wx", "bt", "co", "sr", "gm", "wh"],
     // 열매 → 과일 → 솔방울·말린 소재 → 장식
-    accent: ["wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
+    accent: ["wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "rv", "rk", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
   };
 
   Object.assign(WP, { V, MATERIALS, CATS, ROLES, SHOW_ORDER, material, materialsFor });

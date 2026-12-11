@@ -189,9 +189,9 @@
 
   /* 편지지 (작품과 상관없이 공통) */
   const PAPERS = {
-    wine:  { ko: "와인", bg: "radial-gradient(circle at 50% 30%, #7a1d26, #2a070b 80%)", ink: "#f4efe6", accent: "#d9b46a", img: "assets/m/paper-wine.webp" + V },
-    paper: { ko: "아이보리", bg: "linear-gradient(160deg, #fbf6e4, #efe5c8)", ink: "#2a2420", accent: "#8a1d26", img: "assets/m/paper-ivory.webp" + V },
-    pine:  { ko: "솔잎", bg: "radial-gradient(circle at 50% 30%, #23402c, #08140c 80%)", ink: "#f4efe6", accent: "#c9d86a", img: "assets/m/paper-pine.webp" + V },
+    wine:  { ko: "와인", bg: "radial-gradient(circle at 50% 30%, #7a1d26, #2a070b 80%)", ink: "#f4efe6", accent: "#d9b46a", img: "assets/m/paper-wine-silver.webp" + V },
+    paper: { ko: "아이보리", bg: "linear-gradient(160deg, #fbf6e4, #efe5c8)", ink: "#2a2420", accent: "#8a1d26", img: "assets/m/paper-ivory-silver.webp" + V },
+    pine:  { ko: "솔잎", bg: "radial-gradient(circle at 50% 30%, #23402c, #08140c 80%)", ink: "#f4efe6", accent: "#c9d86a", img: "assets/m/paper-pine-silver.webp" + V },
     black: { ko: "블랙", bg: "radial-gradient(circle at 50% 30%, #2a2a2c, #050506 80%)", ink: "#f4efe6", accent: "#d9b46a" },
     silver: { ko: "실버", bg: "linear-gradient(150deg, #f1f2f4, #c9ccd2 55%, #e6e8eb)", ink: "#26282c", accent: "#6b7079" },
     gold:  { ko: "골드", bg: "linear-gradient(150deg, #f3e2b0, #c99e4f 55%, #ead08c)", ink: "#3a2a12", accent: "#7a1d26" },
