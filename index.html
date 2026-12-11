@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Winterberry Post — 시들지 않는 겨울 꽃 편지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+
+  <!-- ───────── 고정 레이어: 헤더, SNS, 양옆 식물, 눈알, 반짝이 ───────── -->
+  <header class="topbar">
+    <a class="pill" href="#letter">WRITE A LETTER</a>
+    <a class="topbar__mark" href="#top" aria-label="Winterberry Post 처음으로">
+      <img src="assets/mark.png?v=9" alt="" />
+    </a>
+    <button class="pill pill--ghost" id="menuBtn" aria-expanded="false">MENU</button>
+  </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <a href="#post-office">우체국 안내</a>
+    <a href="#season">이번 시즌 꽃다발</a>
+    <a href="#letter">꽃 편지</a>
+    <a href="#herbarium">소재 도감</a>
+    <a href="#story">이야기</a>
+    <a href="#subscribe">구독</a>
+  </nav>
+
+  <ul class="sns">
+    <li><a href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+    </a></li>
+  </ul>
+
+  <div class="top-fade" id="topFade" aria-hidden="true"></div>
+
+  <div class="flora" aria-hidden="true">
+    <img class="flora__left" src="assets/corner-left.png?v=9" alt="" data-depth="18" />
+    <img class="flora__right" src="assets/corner-right.png?v=9" alt="" data-depth="-14" />
+  </div>
+
+  <div class="eye" id="eye" aria-hidden="true">
+    <div class="eye__iris"><div class="eye__pupil"></div><div class="eye__shine"></div></div>
+  </div>
+
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main id="top">
+
+    <!-- 1. 첫 화면 -->
+    <section class="hero" data-eye="72,68">
+      <img class="hero__logo reveal" src="assets/logo.png?v=9" alt="Winterberry Post" />
+      <p class="hero__tag reveal">
+        HANDMADE WINTER FLOWERS,<br />
+        POSTED AS LETTERS THAT NEVER WILT.
+      </p>
+      <img class="float float--anth" src="assets/anthurium.png?v=9" alt="" data-depth="30" />
+      <svg class="ribbon" viewBox="0 0 120 40" data-depth="24" aria-hidden="true">
+        <path id="ribbonPath" d="" />
+        <circle id="ribbonHead" r="3.2" />
+      </svg>
+    </section>
+
+    <!-- 2. 큰 문장 -->
+    <section class="statement" data-eye="22,40">
+      <p class="eyebrow reveal">BREATHE IN</p>
+      <h2 class="display reveal">WHO WARMED<br />YOUR YEAR<br />THE MOST?</h2>
+      <p class="sub-ko reveal">올해 가장 따뜻했던 사람을 떠올려 보세요.</p>
+      <img class="cardinal" id="cardinal" src="assets/cardinal.png?v=9" alt="" />
+    </section>
+
+    <!-- 3. 작은 문장 + 전구 불빛 -->
+    <section class="whisper" data-eye="30,62">
+      <div class="bokeh" aria-hidden="true"></div>
+      <p class="whisper__text reveal">
+        FLOWERS FADE IN A WEEK.<br />
+        A LETTER OF FLOWERS STAYS.
+      </p>
+    </section>
+
+    <!-- 4. 소재가 터지는 띠 -->
+    <section class="strip-wrap" data-eye="18,70">
+      <div class="strip slide-x" data-from="60">
+        <canvas id="burst"></canvas>
+        <div class="glass">
+          <p>EVERY BERRY, SPRIG AND PETAL,<br />FOLDED INTO A LETTER THAT OPENS WITH ONE LINK.</p>
+        </div>
+      </div>
+      <img class="deco vine vine--strip flip" src="assets/vine-b.png?v=9" alt="" data-speed="0.3" />
+    </section>
+
+    <!-- 6. 우체국 안내 -->
+    <section class="branches" id="post-office" data-eye="18,30">
+      <h2 class="title reveal">OUR POST OFFICE</h2>
+      <div class="branches__cols reveal">
+        <div>
+          <h3>SEND</h3>
+          <ul><li>꽃 편지 쓰기</li><li>꽃다발 사진 담기</li><li>이름과 한 줄 새기기</li><li>링크로 보내기</li></ul>
+          <p class="branches__foot">FOR THE ONES YOU LOVE</p>
+        </div>
+        <div>
+          <h3>LEARN</h3>
+          <ul><li>겨울 소재 도감</li><li>오래 두는 법</li><li>색 조합 가이드</li><li>원데이 클래스</li></ul>
+          <p class="branches__foot">FOR THE ONES WHO MAKE</p>
+        </div>
+      </div>
+      <img class="deco vine vine--branches" src="assets/vine-a.png?v=9" alt="" data-speed="0.3" />
+    </section>
+
+    <!-- 7. 이번 시즌 꽃다발 + 흐르는 띠 -->
+    <section class="season" id="season" data-eye="76,58">
+      <p class="eyebrow reveal">THIS SEASON'S BOUQUETS</p>
+      <ol class="season__list reveal">
+        <li>WINTERBERRY &amp; ANTHURIUM</li>
+        <li>HINOKI EVERGREEN</li>
+        <li>SILVER EUCALYPTUS</li>
+        <li>PINECONE HEARTH</li>
+        <li>THE CARDINAL'S GIFT</li>
+      </ol>
+      <p class="eyebrow">PICKED · TIED · POSTED</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- 8. 엽서 더미 -->
+    <section class="cards" id="letter" data-eye="66,40">
+      <div class="stack" id="stack">
+        <div class="card card--plain card--wine"><img src="assets/winterberry.png?v=9" alt="" /></div>
+        <div class="card card--pink"><span class="script">with love</span></div>
+        <div class="card card--plain"><img src="assets/cypress.png?v=9" alt="" /></div>
+        <div class="card card--post">
+          <div class="post__left">
+            <span class="script post__title">To. You</span>
+            <p class="post__msg">올해도 곁에 있어 줘서 고마워요.<br />시들지 않는 꽃 한 다발 보내요.</p>
+            <img class="post__mark" src="assets/mark.png?v=9" alt="" />
+          </div>
+          <div class="post__right">
+            <img class="post__stamp" src="assets/stamp.png?v=9" alt="" />
+            <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="pmCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+              <circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="36" />
+              <text><textPath href="#pmCircle">WINTERBERRY POST · SEOUL ·</textPath></text>
+              <text x="60" y="56" text-anchor="middle" class="pm-date">DEC 25</text>
+              <text x="60" y="72" text-anchor="middle" class="pm-date">2026</text>
+            </svg>
+            <svg class="waves" viewBox="0 0 90 40" aria-hidden="true">
+              <path d="M0 8 q11 -6 22 0 t22 0 t22 0 t22 0" /><path d="M0 18 q11 -6 22 0 t22 0 t22 0 t22 0" />
+              <path d="M0 28 q11 -6 22 0 t22 0 t22 0 t22 0" />
+            </svg>
+            <p class="post__addr">A NAME, A LINE OF THANKS,<br />AND <a href="#subscribe">WE'LL POST IT FOR YOU</a>.</p>
+          </div>
+        </div>
+      </div>
+      <p class="hint">카드를 눌러 넘겨 보세요</p>
+      <img class="deco vine vine--cards" src="assets/vine-b.png?v=9" alt="" data-speed="0.3" />
+    </section>
+
+    <!-- 9. 소재 도감 -->
+    <section class="herbarium" id="herbarium" data-eye="14,62">
+      <h2 class="title reveal">THE HERBARIUM</h2>
+      <p class="eyebrow">이번 겨울에 쓴 소재</p>
+      <div class="carousel" id="carousel"></div>
+      <div class="carousel__ui">
+        <button class="arrow" id="prev" aria-label="이전">←</button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow" id="next" aria-label="다음">→</button>
+      </div>
+      <div class="herb-info">
+        <p class="herb-info__ko" id="herbKo"></p>
+        <h3 class="script herb-info__name" id="herbName"></h3>
+        <p class="herb-info__desc" id="herbDesc"></p>
+      </div>
+      <img class="deco vine vine--herb flip" src="assets/vine-a.png?v=9" alt="" data-speed="0.3" />
+    </section>
+
+    <!-- 10. 책 펼침면 -->
+    <section class="book-wrap" id="story" data-eye="86,24">
+      <div class="book reveal">
+        <div class="book__page book__page--left">
+          <p>MERRY CHRISTMAS</p>
+          <p class="hangul">메리 크리스마스</p>
+          <p class="script">Joyeux Noël</p>
+          <p>FELIZ NAVIDAD</p>
+          <p class="cjk">メリークリスマス</p>
+          <p class="cjk">圣诞快乐</p>
+          <p>FROHE WEIHNACHTEN</p>
+          <div class="tabs" id="tabs">
+            <button class="is-on" data-lang="ko">KO</button>
+            <button data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="book__page book__page--right">
+          <div class="story" data-lang="ko">
+            <p>WINTERBERRY POST는<br />낙상홍 한 단에서 시작했어요.</p>
+            <p>꽃은 일주일이면 시들지만,<br />꽃을 고르고 묶던 마음은 오래 남아요.</p>
+            <p>직접 만든 꽃다발을 사진에 담고<br />이름과 고마움 한 줄을 적어<br />링크 하나로 보내요.</p>
+            <p>앱도, 기다림도 필요 없어요.<br />여는 순간 피어나요.</p>
+            <p>올겨울, 당신의 꽃을 대신 전할게요.</p>
+          </div>
+          <div class="story" data-lang="en" hidden>
+            <p>WINTERBERRY POST BEGAN<br />WITH ONE BUNCH OF WINTERBERRIES.</p>
+            <p>FLOWERS FADE IN A WEEK,<br />BUT THE CARE THAT TIED THEM STAYS.</p>
+            <p>WE PHOTOGRAPH YOUR BOUQUET,<br />ADD A NAME AND A LINE OF THANKS,<br />AND SEND IT AS ONE LINK.</p>
+            <p>NO APP, NO WAITING.<br />IT BLOOMS THE MOMENT IT OPENS.</p>
+            <p>THIS WINTER, LET US DELIVER YOUR FLOWERS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. 구독 + 푸터 -->
+    <section class="subscribe" id="subscribe" data-eye="24,60">
+      <form class="sub-box reveal" id="subForm">
+        <p class="script sub-box__title">Leave your address, and our first winter letter is yours.</p>
+        <div class="sub-box__row">
+          <input type="email" required placeholder="EMAIL ADDRESS" aria-label="이메일 주소" />
+          <button type="submit" class="pill pill--small">SUBSCRIBE</button>
+        </div>
+        <p class="sub-box__done" id="subDone" hidden>고마워요. 첫 겨울 편지를 곧 보내 드릴게요.</p>
+      </form>
+      <div class="spin-mark"><img src="assets/mark.png?v=9" alt="" /></div>
+      <img class="deco vine vine--sub" src="assets/vine-c.png?v=9" alt="" data-speed="0.25" />
+      <footer class="foot">WINTERBERRY POST ®<br />ALL RIGHTS RESERVED 2026</footer>
+    </section>
+
+  </main>
+
+  <script src="main.js?v=9"></script>
+</body>
+</html>
