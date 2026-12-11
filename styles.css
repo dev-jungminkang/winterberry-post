@@ -262,6 +262,7 @@ section { position: relative; }
 .herb-info { text-align: center; max-width: 440px; min-height: 150px; }
 .herb-info__ko { font-family: var(--ko-serif); font-weight: 300; font-size: 16px; letter-spacing: 0.04em; color: var(--lime); }
 .herb-info__name { font-size: clamp(46px, 3.4vw, 72px); margin: 2px 0 6px; }
+.herb-info__mean { margin: 0 0 6px; font-family: var(--ko); font-size: 13px; letter-spacing: .02em; color: var(--gold, #d9b46a); }
 .herb-info__desc { font-family: var(--ko); font-size: 14px; line-height: 1.7; color: var(--muted); }
 
 /* ───────── 10. 책 ───────── */

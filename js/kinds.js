@@ -34,6 +34,23 @@
     no: { ko: "없음" },
   };
 
+  /* 화병: 목이 좁은 병에 길게 꽂는다 */
+  const VASES = {
+    "": { ko: "유리 화병", src: "assets/m/glass-vase.webp" + V },
+    wc: { ko: "법랑 물뿌리개", src: "assets/m/watering-can.webp" + V },
+    gc: { ko: "유리 실린더", src: "assets/m/vase-glass-cylinder.webp" + V },
+    cs: { ko: "크리스탈 컷 화병", src: "assets/m/vase-crystal.webp" + V },
+    gb: { ko: "초록 유리병", src: "assets/m/vase-green-bottle.webp" + V },
+    ab: { ko: "앰버 유리병", src: "assets/m/vase-amber-bottle.webp" + V },
+    mk: { ko: "밀크 글라스", src: "assets/m/vase-milk-glass.webp" + V },
+    mc: { ko: "머큐리 글라스", src: "assets/m/vase-mercury.webp" + V },
+    bg: { ko: "버건디 유광 병", src: "assets/m/vase-burgundy-bottle.webp" + V },
+    wl: { ko: "하얀 롱 화병", src: "assets/m/vase-white-long.webp" + V },
+    bl: { ko: "블랙 롱 화병", src: "assets/m/vase-black-long.webp" + V },
+    ap: { ko: "테라코타 항아리", src: "assets/m/vase-amphora.webp" + V },
+    no: { ko: "없음" },
+  };
+
   /* 센터피스: 화분 */
   const POTS = {
     "": { ko: "토분", src: "assets/m/terracotta-pot.webp" + V },
@@ -41,14 +58,56 @@
     rd: { ko: "빨간 화분", src: "assets/m/red-pot.webp" + V },
     gd: { ko: "골드 화분", src: "assets/m/gold-pot.webp" + V },
     rt: { ko: "라탄 바구니", src: "assets/m/rattan-pot.webp" + V },
+    /* stem·clip: 입구가 낮은 그릇은 줄기 끝 높이(%)와 앞쪽 그릇이 보이기 시작하는 높이(%)를 따로 준다 */
+    bk: { ko: "손잡이 바구니", src: "assets/m/basket.webp" + V, stem: 22, clip: 47 },
+    hb: { ko: "플라워 박스", src: "assets/m/hat-box.webp" + V, stem: 22, clip: 46 },
+    cr: { ko: "나무 상자", src: "assets/m/wood-crate.webp" + V, stem: 30, clip: 31 },
+    tm: { ko: "크림 트러프", src: "assets/m/trough-cream.webp" + V, low: true },
+    tw: { ko: "화이트 트러프", src: "assets/m/trough-white.webp" + V, low: true },
+    tk: { ko: "블랙 트러프", src: "assets/m/trough-black.webp" + V, low: true },
+    sh: { ko: "조개 볼", src: "assets/m/shell-bowl.webp" + V, low: true },
+    dk: { ko: "블랙 원형 접시", src: "assets/m/dish-black.webp" + V, low: true },
+    cb: { ko: "크림 원형 볼", src: "assets/m/bowl-cream-round.webp" + V, low: true },
+    wy: { ko: "긴 나무 트레이", src: "assets/m/bowl-wood-tray.webp" + V, low: true, stem: 27, clip: 45 },
+    cp: { ko: "실버 콤포트 볼", src: "assets/m/bowl-compote-silver.webp" + V },
+    no: { ko: "없음" },
   };
+  /* low: 키가 낮은 그릇(트러프·볼·접시) — 꽃을 그릇에 더 가깝게 내려 꽂는다 */
 
+  /* 리스: 둥근 덩굴 틀 */
+  const FRAMES = {
+    "": { ko: "덩굴 틀", src: "assets/m/wreath.webp" + V },
+    no: { ko: "없음" },
+  };
+  /* 작품마다 그릇(바탕)을 고르는 옵션 키와 '없음' 값. 미리보기에서 그릇을 뺄 때 쓴다 */
+  const VESSEL = { vase: ["vs", "no"], bouquet: ["w", ""], centerpiece: ["pt", "no"], wreath: ["fr", "no"] };
+
+  /* 고르는 화면에 이 순서대로 보인다: 화병 → 꽃다발 → 화분 → 리스 */
   const KINDS = {
+    /* 화병: 좁은 병 입구 한 점에서 위로 길게 솟고 양옆으로 살짝 기운다 */
+    vase: {
+      ko: "화병",
+      rule: "stem",
+      max: 9,
+      slots: [
+        { x: 0, y: -6, r: 0, s: 1.0, f: 1, z: 6 },
+        { x: -14, y: 0, r: -16, s: 0.92, f: 1, z: 5 },
+        { x: 14, y: 0, r: 16, s: 0.92, f: -1, z: 5 },
+        { x: -24, y: 8, r: -32, s: 0.82, f: 1, z: 4 },
+        { x: 24, y: 8, r: 32, s: 0.82, f: -1, z: 4 },
+        { x: -8, y: 6, r: -8, s: 0.72, f: 1, z: 7 },
+        { x: 8, y: 6, r: 10, s: 0.72, f: -1, z: 7 },
+      ],
+      limits: { x: [-60, 60], y: [-60, 40], r: [-80, 80], s: [0.4, 1.6], z: [1, 20] },
+      spread: { x: 12, y: 6, r: 16, s: 0.08 },
+      options: [{ key: "vs", ko: "화병", items: VASES }],
+    },
+
     bouquet: {
       ko: "꽃다발",
       cls: "bouquet",       // 그리는 칸에 붙는 클래스 (letter.css)
       rule: "stem",
-      max: 5,
+      max: 9,
       defaults: ["wb", "an", "hi"],
       /* 꽃마다 위치(x,y %)·각도(r)·크기(s)·뒤집기(f)·앞뒤(z) */
       slots: [
@@ -69,9 +128,9 @@
 
     /* 센터피스: 낮은 화분 가장자리에서 넓고 낮게 퍼진다 */
     centerpiece: {
-      ko: "센터피스 화분",
+      ko: "센터피스",
       rule: "stem",
-      max: 7,
+      max: 11,
       defaults: ["ps", "pi", "wb", "eu", "pc"],
       slots: [
         { x: 0, y: 0, r: 0, s: 0.95, f: 1, z: 6 },
@@ -91,12 +150,12 @@
     wreath: {
       ko: "리스",
       rule: "ring",
-      max: 10,
+      max: 12,
       defaults: ["ps", "wb", "pc", "ho", "or", "cc"],
       /* 기본 자리: 개수에 맞춰 링을 고르게 나눈다 */
       slot: (i, n) => ({ x: Math.round(-180 + (360 / n) * (i + 0.5)), y: 0, r: 70, s: 1, f: 1, z: 5 + (i % 2) }),
       limits: { x: [-180, 180], y: [-35, 35], r: [-180, 180], s: [0.3, 1.5], z: [1, 20] },
-      options: [{ key: "k", ko: "리본", items: TIES }],
+      options: [{ key: "fr", ko: "리스 틀", items: FRAMES }, { key: "k", ko: "리본", items: TIES }],
     },
   };
 
@@ -117,5 +176,5 @@
     return out;
   };
 
-  Object.assign(WP, { KINDS, PAPERS, WRAPS, TIES, POTS, kindOf, slotOf, fixOptions });
+  Object.assign(WP, { KINDS, PAPERS, WRAPS, TIES, VASES, POTS, FRAMES, VESSEL, kindOf, slotOf, fixOptions });
 })();

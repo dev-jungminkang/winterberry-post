@@ -127,6 +127,40 @@
       desc: "빨강, 금색, 초록 유리 방울이에요. 가지 끝에 걸면 빛을 받아 반짝여요." },
     { id: "gp", src: "assets/m/gold-pinecones.webp?v=16", en: "Gilded Pinecones", ko: "금은 솔방울",
       desc: "솔방울에 금색과 은색을 입혔어요. 리스와 다발에 반짝임을 더해요." },
+    { id: "sx", src: "assets/m/smilax.webp?v=22", en: "Smilax", ko: "스마일락스",
+      desc: "가늘고 긴 덩굴에 작은 하트 잎이 줄지어 달려요. 식탁 위로 길게 흘려 두는 덩굴이에요." },
+    { id: "ne", src: "assets/m/willow-eucalyptus.webp?v=22", en: "Nicoli Eucalyptus", ko: "니콜리 유칼립투스",
+      desc: "버들처럼 가늘고 긴 은빛 잎이 아래로 처져요. 움직임이 가장 부드러운 그린이에요." },
+    { id: "sl", src: "assets/m/salal.webp?v=22", en: "Salal (Lemon Leaf)", ko: "레몬잎",
+      desc: "둥글고 넓은 잎이 겹겹이 달려요. 화분을 가장 넓게 덮는 기본 그린이에요." },
+    { id: "nf", src: "assets/m/noble-fir.webp?v=22", en: "Noble Fir", ko: "노블 전나무",
+      desc: "부드럽고 빽빽한 청록 잎의 전나무 가지예요. 크리스마스 센터피스의 대표 바탕이에요." },
+    { id: "bj", src: "assets/m/blackjack-eucalyptus.webp?v=22", en: "Blackjack Eucalyptus", ko: "블랙잭 유칼립투스",
+      desc: "작고 동그란 잎이 줄기를 따라 빽빽해요. 빈틈을 은은하게 채워요." },
+    { id: "hd", src: "assets/m/hydrangea.webp?v=22", en: "Hydrangea", ko: "수국",
+      desc: "한 송이로 화분을 꽉 채우는 큰 꽃이에요. 겨울에는 앤틱 그린빛이 멋스러워요." },
+    { id: "cy", src: "assets/m/cymbidium.webp?v=22", en: "Cymbidium", ko: "심비디움",
+      desc: "겨울 선물로 가장 사랑받는 난초예요. 꽃이 오래 가요." },
+    { id: "da", src: "assets/m/dahlia.webp?v=22", en: "Burgundy Dahlia", ko: "버건디 다알리아",
+      desc: "와인빛 꽃잎이 겹겹이 동그랗게 말려 있어요. 깊고 진한 메인 꽃이에요." },
+    { id: "kp", src: "assets/m/king-protea.webp?v=22", en: "King Protea", ko: "킹 프로테아",
+      desc: "왕관처럼 큰 꽃이에요. 하나만 꽂아도 시선이 모여요." },
+    { id: "pe", src: "assets/m/peach-rose.webp?v=22", en: "Peach Rose", ko: "피치 장미",
+      desc: "살구빛 장미예요. 빨강 사이에 부드러운 온기를 더해요." },
+    { id: "at", src: "assets/m/amaranthus.webp?v=22", en: "Amaranthus", ko: "아마란서스",
+      desc: "진홍색 꽃이 꼬리처럼 길게 늘어져요. 센터피스 가장자리에 드라마를 더해요." },
+    { id: "wx", src: "assets/m/waxflower.webp?v=22", en: "Waxflower", ko: "왁스플라워",
+      desc: "작은 별 모양 꽃이 가지에 빽빽해요. 빈틈을 사랑스럽게 채워요." },
+    { id: "sr", src: "assets/m/spray-rose.webp?v=22", en: "Spray Rose", ko: "스프레이 장미",
+      desc: "한 줄기에 작은 장미가 여러 송이 달려요. 메인 꽃 사이를 이어 줘요." },
+    { id: "gm", src: "assets/m/gomphrena.webp?v=22", en: "Gomphrena", ko: "천일홍",
+      desc: "동그란 진홍색 꽃이에요. 말려도 색이 그대로 남아요." },
+    { id: "rf", src: "assets/m/rice-flower.webp?v=22", en: "Rice Flower", ko: "라이스플라워",
+      desc: "쌀알 같은 아주 작은 꽃이 뭉쳐 피어요. 가장 섬세한 채움 꽃이에요." },
+    { id: "mg", src: "assets/m/greenbrier.webp?v=22", en: "Greenbrier", ko: "망개 덩굴",
+      desc: "빨간 열매가 송이송이 달린 청미래덩굴이에요. 한국 겨울 장식의 단골이에요." },
+    { id: "sb", src: "assets/m/brunia.webp?v=22", en: "Silver Brunia", ko: "실버 브루니아",
+      desc: "은색 작은 구슬이 가지 끝마다 달려요. 그린 사이에 반짝이는 디테일을 줘요." },
   ];
 
   /* ───── 메뉴 ───── */
@@ -260,6 +294,8 @@
     $("#herbKo").textContent = HERBS[current].ko;
     $("#herbName").textContent = HERBS[current].en;
     $("#herbDesc").textContent = HERBS[current].desc;
+    const w = window.WP && WP.infoOf ? WP.infoOf(HERBS[current].id).w : null;
+    $("#herbMean").textContent = w ? "꽃말 · " + w : ""; $("#herbMean").hidden = !w;
     $("#herbGo").href = "create.html?b=" + HERBS[current].id;
   };
   $("#prev").addEventListener("click", () => go(current - 1));

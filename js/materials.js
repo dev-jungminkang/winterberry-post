@@ -63,12 +63,50 @@
     m("gs", "gold-star", "금별", "deco"),
     m("om", "ornaments", "오너먼트", "deco"),
     m("gp", "gold-pinecones", "금은 솔방울", "deco"),
+    /* 센터피스 1차 추가 */
+    m("sx", "smilax", "스마일락스", "green"),
+    m("ne", "willow-eucalyptus", "니콜리 유칼립투스", "green"),
+    m("sl", "salal", "레몬잎", "green"),
+    m("nf", "noble-fir", "노블 전나무", "green"),
+    m("bj", "blackjack-eucalyptus", "블랙잭 유칼립투스", "green"),
+    m("hd", "hydrangea", "수국", "flower"),
+    m("cy", "cymbidium", "심비디움", "flower"),
+    m("da", "dahlia", "버건디 다알리아", "flower"),
+    m("kp", "king-protea", "킹 프로테아", "flower"),
+    m("pe", "peach-rose", "피치 장미", "flower"),
+    m("at", "amaranthus", "아마란서스", "flower"),
+    m("wx", "waxflower", "왁스플라워", "flower"),
+    m("sr", "spray-rose", "스프레이 장미", "flower"),
+    m("gm", "gomphrena", "천일홍", "flower"),
+    m("rf", "rice-flower", "라이스플라워", "flower"),
+    m("mg", "greenbrier", "망개 덩굴", "berry"),
+    m("sb", "brunia", "실버 브루니아", "berry"),
   ];
   const CATS = { flower: "꽃", green: "잎·가지", berry: "열매·건조", deco: "장식" };
+
+  /* 꽃꽂이 역할: 실제로 꽂는 순서대로. 만들기 화면은 이 순서로 한 단계씩 고른다(단계별 개수 제한 없음, 작품 전체 한도만 있다) */
+  const ROLES = [
+    { id: "green", ko: "그린",    en: "GREENERY",  hint: "잎과 가지로 전체 모양과 크기를 먼저 잡아요." },
+    { id: "focal", ko: "메인 꽃", en: "FOCAL",     hint: "가장 크고 눈에 띄는 꽃을 가운데 높이 놓아요." },
+    { id: "second", ko: "서브 꽃", en: "SECONDARY", hint: "메인 꽃 곁을 받쳐 줄 중간 크기 꽃이에요." },
+    { id: "filler", ko: "필러",    en: "FILLER",    hint: "작은 꽃으로 빈틈을 부드럽게 메워요." },
+    { id: "accent", ko: "포인트",  en: "ACCENT",    hint: "열매와 건조 소재, 장식으로 질감과 색을 더해요." },
+  ];
+  const ROLE_OF = {
+    green: "hi fe eu ho mi pi bi dm ju lf pw br ru ol ce iv sx ne sl nf bj",
+    focal: "an ps ro am cm he ge hd cy da kp pe",
+    second: "ra cn ae tu hy pa sc xc at",
+    filler: "bb bt co wh wx sr gm rf",
+    accent: "wb na rh pc lo or ci sa ac ca pg py st gb gi cc cd sn gs om gp mg sb",
+  };
+  Object.entries(ROLE_OF).forEach(([role, ids]) => ids.split(" ").forEach((id) => {
+    const x = MATERIALS.find((m) => m.id === id); if (x) x.role = role;
+  }));
+  MATERIALS.forEach((x) => { if (!x.role) x.role = x.cat === "green" ? "green" : x.cat === "flower" ? "second" : "accent"; });
 
   const material = (id) => MATERIALS.find((x) => x.id === id);
   /* 작품에 쓸 수 있는 소재만 */
   const materialsFor = (kind) => MATERIALS.filter((x) => !x.fits || x.fits.includes(kind));
 
-  Object.assign(WP, { V, MATERIALS, CATS, material, materialsFor });
+  Object.assign(WP, { V, MATERIALS, CATS, ROLES, material, materialsFor });
 })();

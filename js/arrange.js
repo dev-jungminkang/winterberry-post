@@ -62,13 +62,24 @@
   /* 작품별 바탕: 소재 뒤(back)와 앞(front)에 그릴 것 */
   /* 바탕 이미지를 뒤에 하나, 앞(아래쪽만 보이게)에 하나 깔아 줄기 끝을 덮는다 */
   const potBase = (items, key) => ({
-    back(el, o) { const it = items[o[key]]; if (it && it.src) addImg(el, "base", it.src); return it; },
-    front(el, o, n, animate, it) { if (it && it.src) addImg(el, "base base--front", it.src); },
+    back(el, o) {
+      const it = items[o[key]];
+      el.classList.toggle("is-low", !!(it && it.low));
+      el.classList.toggle("no-base", !(it && it.src)); // 그릇 없음: 꽃만 보인다
+      const setVar = (k, v) => (v == null ? el.style.removeProperty(k) : el.style.setProperty(k, v + "%"));
+      setVar("--pot-stem", it && it.stem); setVar("--pot-clip", it && it.clip);
+      if (it && it.src) addImg(el, "base", it.src);
+      return it;
+    },
+    front(el, o, n, animate, it) {
+      if (it && it.src) addImg(el, "base base--front", it.src);
+    },
   });
   const BASES = {
+    vase: potBase(WP.VASES, "vs"),
     centerpiece: potBase(WP.POTS, "pt"),
     wreath: {
-      back(el) { addImg(el, "base base--ring", "assets/m/wreath.webp" + WP.V); },
+      back(el, o) { const fr = WP.FRAMES[o.fr] || WP.FRAMES[""]; if (fr.src) addImg(el, "base base--ring", fr.src); },
       front(el, o, n, animate) {
         const t = WP.TIES[o.k] ? o.k : "";
         if (t === "no" || !n) return;

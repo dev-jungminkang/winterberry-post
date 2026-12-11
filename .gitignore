@@ -5,3 +5,6 @@ assets/*.png
 assets/m/_raw/
 assets/_tabto/
 assets/*.zip
+assets/_tabto2/
+.DS_Store
+assets/_tabto3/
