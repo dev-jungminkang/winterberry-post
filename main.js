@@ -15,17 +15,17 @@
 
   /* ───── 소재 목록 (흐르는 띠, 터지는 띠, 도감에서 공통 사용) ───── */
   const HERBS = [
-    { src: "assets/winterberry.png?v=10", en: "Winterberry", ko: "낙상홍",
+    { src: "assets/winterberry.webp?v=11", en: "Winterberry", ko: "낙상홍",
       desc: "잎 없이 빨간 열매만 달린 겨울 가지예요. 물에 꽂아 2~3주, 마른 뒤에도 그대로 예뻐요." },
-    { src: "assets/anthurium.png?v=10", en: "Anthurium", ko: "안스리움",
+    { src: "assets/anthurium.webp?v=11", en: "Anthurium", ko: "안스리움",
       desc: "빨간 하트는 꽃잎이 아니라 잎이 변한 포엽이에요. 생화 중에서도 오래가요." },
-    { src: "assets/cypress.png?v=10", en: "Hinoki", ko: "편백",
+    { src: "assets/cypress.webp?v=11", en: "Hinoki", ko: "편백",
       desc: "비늘 같은 잎이 부채처럼 겹쳐요. 뒷면의 흰 Y자 무늬와 은은한 나무 향이 특징이에요." },
-    { src: "assets/fern.png?v=10", en: "Asparagus Fern", ko: "아스파라거스 펀",
+    { src: "assets/fern.webp?v=11", en: "Asparagus Fern", ko: "아스파라거스 펀",
       desc: "머리카락처럼 가는 잎이 층층이 퍼져요. 가장 먼저 마르니 마지막에 꽂아 주세요." },
-    { src: "assets/eucalyptus.png?v=10", en: "Eucalyptus Pods", ko: "유칼립투스 열매",
+    { src: "assets/eucalyptus.webp?v=11", en: "Eucalyptus Pods", ko: "유칼립투스 열매",
       desc: "은빛 회녹색이 빨강과 초록 사이를 차분하게 이어 줘요. 말라도 모양이 그대로예요." },
-    { src: "assets/pinecone.png?v=10", en: "Pinecone", ko: "솔방울",
+    { src: "assets/pinecone.webp?v=11", en: "Pinecone", ko: "솔방울",
       desc: "리스와 스웨그에 질감을 더해요. 와이어로 감아 고정하세요." },
   ];
 
@@ -44,6 +44,8 @@
     entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-in"));
   }, { threshold: 0.2 });
   $$(".reveal").forEach((el) => io.observe(el));
+  // 첫 화면은 스크롤 없이 바로 보이게
+  setTimeout(() => $$(".hero .reveal").forEach((el) => el.classList.add("is-in")), 200);
 
   /* ───── 반짝이 ───── */
   const sparkles = $("#sparkles");
@@ -291,7 +293,9 @@
       const dist = Math.abs(r.top + r.height / 2 - vh / 2);
       if (dist < bestDist) { bestDist = dist; best = s; }
     });
-    const [ex, ey] = best.dataset.eye.split(",").map(Number);
+    let [ex, ey] = best.dataset.eye.split(",").map(Number);
+    // 휴대폰: 글자와 겹치지 않게 눈알을 화면 가장자리로
+    if (vw < 760) { ex = ex < 50 ? 8 : 92; ey = ey < 50 ? 16 : 84; }
     const bob = Math.sin(t * 0.0015) * 8;
     eyePos.x = lerp(eyePos.x, (ex / 100) * vw, 0.05);
     eyePos.y = lerp(eyePos.y, (ey / 100) * vh + bob, 0.05);
