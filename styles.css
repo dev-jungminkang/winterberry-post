@@ -504,3 +504,10 @@ section { position: relative; }
 /* ── 배경 면 없음 ── */
 .pill:not(.pill--solid), .menu a, .glass, .arrow, .dots, .sub-box, .dday, .how__steps li, .cards .hint, .sub-box input { background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
 .menu { background: rgba(0,0,0,.92); }
+
+/* 소재 도감 묶음 탭: 글자만, 고른 묶음은 밝게 */
+.herb-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 4px 0 -6px; }
+.herb-tabs button { background: none; border: 0; padding: 6px 0; font: 400 14px var(--ko); color: rgba(244,239,230,.45); cursor: pointer; transition: color .2s; }
+.herb-tabs button small { margin-left: 5px; font: 400 11px var(--sans); opacity: .7; }
+.herb-tabs button:hover { color: rgba(244,239,230,.8); }
+.herb-tabs button[aria-pressed="true"] { color: #f4efe6; font-weight: 600; }

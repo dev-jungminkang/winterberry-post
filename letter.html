@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=41" />
+<link rel="stylesheet" href="letter.css?v=42" />
 <style>
   body { overflow: hidden; }
   body.is-open { overflow: auto; }
@@ -58,7 +58,7 @@
   .note__msg .ch { opacity: 0; animation: ch .4s forwards; }
   @keyframes ch { to { opacity: 1; } }
   .after { margin-top: 34px; display: grid; gap: 12px; justify-items: center; opacity: 0; animation: noteIn .8s ease forwards; }
-  .after p { font-family: var(--ko-serif); font-size: 15px; color: rgba(244,239,230,.75); }
+  .after p { font-family: var(--ko); font-size: 13px; letter-spacing: .01em; color: rgba(244,239,230,.6); text-align: center; padding: 0 24px; }
   .after__row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .after small { font: 10px var(--sans); letter-spacing: .2em; color: var(--muted); margin-top: 14px; }
 
@@ -103,7 +103,7 @@
         <img class="note__mark" src="assets/mark.webp?v=13" alt="" />
       </div>
       <div class="after" id="after" hidden>
-        <p>이 꽃은 시들지 않습니다. 링크를 간직해 두십시오.</p>
+        <p>시들지 않는 꽃입니다. 이 링크로 언제든 다시 열 수 있습니다.</p>
         <div class="after__row">
           <a class="pill pill--solid" href="create.html">나도 꽃 편지 보내기</a>
           <button class="pill" id="replay" type="button">다시 열기</button>
@@ -113,9 +113,9 @@
     </section>
   </main>
 
-  <script src="js/materials.js?v=33"></script>
+  <script src="js/materials.js?v=34"></script>
   <script src="js/kinds.js?v=35"></script>
-  <script src="js/arrange.js?v=36"></script>
+  <script src="js/arrange.js?v=37"></script>
   <script src="js/link.js?v=32"></script>
   <script>
   (() => {
@@ -124,7 +124,11 @@
     for (let i = 0; i < 26; i++) { const s = document.createElement("i"); s.className = "spark"; s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%"; s.style.animationDelay = Math.random() * 3 + "s"; sp.appendChild(s); }
 
     // 링크에 편지가 없으면 예시 편지를 보여 준다
-    const SAMPLE = { v: 1, b: ["wb", "an", "hi", "eu"], p: "wine", t: "지혜", f: "정민", m: "Merry Christmas!" };
+    // 예시: 블랙 포장 꽃다발 — 그린이 윤곽, 장미·다알리아가 가운데, 라넌큘러스·왁스플라워·낙상홍이 둘레 (만들기 화면의 기본 자리와 같다)
+    const SAMPLE = { v: 3, a: "bouquet", b: ["nf", "eu", "ro", "da", "ra", "wx", "wb"],
+      l: [[-26, 10, -40, 105, 1, 2], [28, 8, 42, 105, -1, 2], [-3, -8, -4, 100, 1, 12], [14, -1, 12, 95, -1, 11],
+          [-12, -7, -10, 88, 1, 9], [9, -17, 10, 80, -1, 6], [-8, 15, -8, 72, 1, 15]],
+      o: { w: "bl" }, p: "wine", t: "지혜", f: "정민", m: "Merry Christmas!" };
     const raw = location.hash.slice(1);
     // v1(예전 꽃다발)·v3 링크를 같은 모양으로 읽는다
     const data = WP.readLetter(raw ? WP.decode(raw) : SAMPLE);

@@ -262,19 +262,28 @@
   });
   layoutCards();
 
-  /* ───── 소재 도감 캐러셀 ───── */
-  const carousel = $("#carousel"), dots = $("#dots");
-  let current = 0;
-  const herbEls = HERBS.map((h, i) => {
-    const d = document.createElement("div");
-    d.className = "herb";
-    d.innerHTML = `<img src="${h.src}" alt="${h.ko}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
-    d.addEventListener("click", () => go(i));
-    carousel.appendChild(d);
-    return d;
-  });
+  /* ───── 소재 도감 캐러셀: 그린·메인 꽃·서브 꽃·필러·포인트로 나눠, 고른 묶음 안에서만 넘긴다 ───── */
+  const carousel = $("#carousel"), dots = $("#dots"), herbTabs = $("#herbTabs");
+  const roleOf = (id) => (window.WP && WP.material && WP.material(id) ? WP.material(id).role : "accent");
+  const rankOf = (h) => { const k = ((window.WP && WP.SHOW_ORDER) || {})[roleOf(h.id)]?.indexOf(h.id) ?? -1; return k < 0 ? 999 : k; };
+  const GROUPS = ((window.WP && WP.ROLES) || [{ id: "all", ko: "전체" }]).map((r) => ({
+    id: r.id, ko: r.ko,
+    items: r.id === "all" ? HERBS : HERBS.filter((h) => roleOf(h.id) === r.id).sort((a, b) => rankOf(a) - rankOf(b)),
+  })).filter((g) => g.items.length);
+  let group = GROUPS.find((g) => g.id === "focal") || GROUPS[0], list = group.items, herbEls = [], current = 0;
+  const build = () => {
+    carousel.innerHTML = "";
+    herbEls = list.map((h, i) => {
+      const d = document.createElement("div");
+      d.className = "herb";
+      d.innerHTML = `<img src="${h.src}" alt="${h.ko}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
+      d.addEventListener("click", () => go(i));
+      carousel.appendChild(d);
+      return d;
+    });
+  };
   const go = (i) => {
-    const n = HERBS.length;
+    const n = list.length;
     current = (i + n) % n;
     const narrow = innerWidth < 760;
     const gap = narrow ? 110 : innerWidth * 0.17;
@@ -290,17 +299,30 @@
       el.style.zIndex = 10 - abs;
       el.style.filter = off === 0 ? "none" : "saturate(0.8) brightness(0.8)";
     });
+    const h = list[current];
     dots.textContent = String(current + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
-    $("#herbKo").textContent = HERBS[current].ko;
-    $("#herbName").textContent = HERBS[current].en;
-    $("#herbDesc").textContent = HERBS[current].desc;
-    const w = window.WP && WP.infoOf ? WP.infoOf(HERBS[current].id).w : null;
+    $("#herbKo").textContent = h.ko;
+    $("#herbName").textContent = h.en;
+    $("#herbDesc").textContent = h.desc;
+    const w = window.WP && WP.infoOf ? WP.infoOf(h.id).w : null;
     $("#herbMean").textContent = w ? "꽃말 · " + w : ""; $("#herbMean").hidden = !w;
-    $("#herbGo").href = "create.html?b=" + HERBS[current].id;
+    $("#herbGo").href = "create.html?b=" + h.id;
   };
+  const pickGroup = (g) => {
+    group = g; list = g.items;
+    herbTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === g.id));
+    build(); go(0);
+  };
+  GROUPS.forEach((g) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.g = g.id;
+    b.innerHTML = `${g.ko}<small>${g.items.length}</small>`;
+    b.addEventListener("click", () => pickGroup(g));
+    herbTabs.appendChild(b);
+  });
   $("#prev").addEventListener("click", () => go(current - 1));
   $("#next").addEventListener("click", () => go(current + 1));
-  go(0);
+  pickGroup(group);
 
   /* ───── 책 언어 탭 ───── */
   $$("#tabs button").forEach((btn) => btn.addEventListener("click", () => {

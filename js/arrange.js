@@ -143,14 +143,14 @@
         img.complete ? lift() : img.addEventListener("load", lift, { once: true });
       }
       applyStem(img, L[i]);
-      if (animate) img.style.animationDelay = 0.15 + i * (K.rule === "ring" ? 0.14 : 0.18) + "s";
+      if (animate) img.style.animationDelay = 0.2 + i * (K.rule === "ring" ? 0.08 : 0.07) + "s"; // 거의 함께, 살짝 번지듯
     });
     base.front(el, o, list.length, animate, ctx);
     el.classList.toggle("is-anim", animate);
     return L;
   };
   /* 작품이 다 피어나는 데 걸리는 시간(초) */
-  const bloomTime = (kind, n) => 0.3 + n * (WP.kindOf(kind).rule === "ring" ? 0.14 : 0.18) + 0.6;
+  const bloomTime = (kind, n) => 0.2 + n * (WP.kindOf(kind).rule === "ring" ? 0.08 : 0.07) + 1.6;
 
   Object.assign(WP, { fixLayout, packLayout, unpackLayout, shuffleLayout, applyStem, renderArrangement, bloomTime });
 })();

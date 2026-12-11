@@ -108,5 +108,18 @@
   /* 작품에 쓸 수 있는 소재만 */
   const materialsFor = (kind) => MATERIALS.filter((x) => !x.fits || x.fits.includes(kind));
 
-  Object.assign(WP, { V, MATERIALS, CATS, ROLES, material, materialsFor });
+  /* 단계 안 소재 순서: 비슷한 결·색끼리 모아 둔다. 표에 없는 새 소재는 맨 뒤에 */
+  const SHOW_ORDER = {
+    // 침엽(전나무·편백·삼나무) → 은빛 잎(유칼립투스·은사철·올리브) → 잎·덩굴 → 크리스마스 잎 → 가지
+    green: ["nf", "hi", "ce", "ju", "pi", "bi", "eu", "ne", "bj", "dm", "ol", "sl", "lf", "fe", "ru", "sx", "iv", "ho", "mi", "pw", "br"],
+    // 버건디·빨강 → 분홍·피치 → 흰색·초록
+    focal: ["ro", "da", "cm", "am", "ps", "an", "pe", "ge", "kp", "he", "hd", "cy"],
+    second: ["tu", "cn", "ae", "at", "sc", "ra", "hy", "pa", "xc"],
+    // 흰 잔꽃 → 분홍·빨강 → 밀
+    filler: ["bb", "rf", "wx", "bt", "co", "sr", "gm", "wh"],
+    // 열매 → 과일 → 솔방울·말린 소재 → 장식
+    accent: ["wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
+  };
+
+  Object.assign(WP, { V, MATERIALS, CATS, ROLES, SHOW_ORDER, material, materialsFor });
 })();

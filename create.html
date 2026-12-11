@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=41" />
+<link rel="stylesheet" href="letter.css?v=42" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -396,9 +396,9 @@
     </div>
   </div>
 
-  <script src="js/materials.js?v=33"></script>
+  <script src="js/materials.js?v=34"></script>
   <script src="js/kinds.js?v=35"></script>
-  <script src="js/arrange.js?v=36"></script>
+  <script src="js/arrange.js?v=37"></script>
   <script src="js/link.js?v=32"></script>
   <script src="js/info.js?v=42"></script>
   <script>
@@ -553,24 +553,12 @@
       c.textContent = text; c.classList.add("is-warn");
       clearTimeout(c._t); c._t = setTimeout(() => { c.classList.remove("is-warn"); render(); }, 1800);
     };
-    /* 단계 안 소재 순서: 비슷한 결·색끼리 모아 둔다. 표에 없는 새 소재는 맨 뒤에 */
-    const SHOW_ORDER = {
-      // 침엽(전나무·편백·삼나무) → 은빛 잎(유칼립투스·은사철·올리브) → 잎·덩굴 → 크리스마스 잎 → 가지
-      green: ["nf", "hi", "ce", "ju", "pi", "bi", "eu", "ne", "bj", "dm", "ol", "sl", "lf", "fe", "ru", "sx", "iv", "ho", "mi", "pw", "br"],
-      // 버건디·빨강 → 분홍·피치 → 흰색·초록
-      focal: ["ro", "da", "cm", "am", "ps", "an", "pe", "ge", "kp", "he", "hd", "cy"],
-      second: ["tu", "cn", "ae", "at", "sc", "ra", "hy", "pa", "xc"],
-      // 흰 잔꽃 → 분홍·빨강 → 밀
-      filler: ["bb", "rf", "wx", "bt", "co", "sr", "gm", "wh"],
-      // 열매 → 과일 → 솔방울·말린 소재 → 장식
-      accent: ["wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
-    };
     const matRow = (box, r) => {
       const label = box.querySelector(".step__label");
       const cnt = document.createElement("span"); cnt.className = "step__count"; cnt.dataset.role = r.id;
       label.insertBefore(cnt, label.querySelector(".step__en"));
       const row = document.createElement("div"); row.className = "mats";
-      const rank = (id) => { const k = (SHOW_ORDER[r.id] || []).indexOf(id); return k < 0 ? 999 : k; };
+      const rank = (id) => { const k = (WP.SHOW_ORDER[r.id] || []).indexOf(id); return k < 0 ? 999 : k; };
       WP.materialsFor(kind).filter((f) => f.role === r.id).sort((a, b) => rank(a.id) - rank(b.id)).forEach((f) => {
         const m = document.createElement("div");
         m.className = "mat"; m.dataset.id = f.id;
