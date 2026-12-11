@@ -49,13 +49,13 @@ a { color: inherit; }
 .bouquet .tie--img { width: 30%; }
 .bouquet .tie--img img { width: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
 .bouquet.is-anim .wrap { animation: tieIn .6s ease both; }
-.bouquet.is-anim .stem { animation: bloom 1.1s cubic-bezier(.2,.8,.2,1.15) both; }
+.bouquet.is-anim .stem { animation: bloom .9s cubic-bezier(.22,.61,.36,1) both; }
 .bouquet.is-anim .tie { animation: tieIn .6s ease both; }
 @keyframes bloom {
-  from { opacity: 0; transform: translateX(-50%) translateY(30%) rotate(0deg) scale(.2); }
+  from { opacity: 0; transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--y) + 6%)) rotate(calc(var(--r) * .85)) scale(calc(var(--s) * .9)) scaleX(var(--fx, 1)); }
   to { opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(var(--y)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)); }
 }
-@keyframes tieIn { from { opacity: 0; transform: translateX(-50%) scale(.4); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes tieIn { from { opacity: 0; transform: translateX(-50%) translateY(4%) scale(.96); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
 /* 센터피스 화분: 화분 테두리에서 꽃이 넓고 낮게 퍼진다 */
 .bouquet .base { position: absolute; left: 50%; bottom: -2%; width: 52%; transform: translateX(-50%); z-index: 0; pointer-events: none;
   filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
@@ -81,11 +81,11 @@ a { color: inherit; }
 .bouquet.is-anim .base--ring { animation: ringBase .7s ease both; }
 .bouquet[data-rule="ring"] .stem { left: 50%; top: 50%; bottom: auto; width: 29%; transform-origin: 50% 50%;
   transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)); }
-.bouquet[data-rule="ring"].is-anim .stem { animation: ringIn .8s cubic-bezier(.2,.8,.2,1.2) both; }
+.bouquet[data-rule="ring"].is-anim .stem { animation: ringIn .8s cubic-bezier(.22,.61,.36,1) both; }
 .bouquet .tie--ring { left: 50%; top: calc(50% + 30cqw); bottom: auto; width: 26%; transform: translate(-50%, -50%); z-index: 40; }
 .bouquet[data-rule="ring"].is-anim .tie--ring { animation: ringTie .6s ease both; }
 @keyframes ringIn {
-  from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(.2); }
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(calc(var(--s) * .85)) scaleX(var(--fx, 1)); }
   to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--rad) * -1)) rotate(var(--r)) scale(var(--s)) scaleX(var(--fx, 1)); }
 }
 @keyframes ringBase { from { opacity: 0; transform: rotate(-30deg) scale(.7); } to { opacity: 1; transform: none; } }

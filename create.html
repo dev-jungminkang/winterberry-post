@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=35" />
+<link rel="stylesheet" href="letter.css?v=36" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -433,6 +433,32 @@
     };
     /* 작품마다 퍼지는 정도: 화병은 좁고 곧게, 화분은 넓고 낮게 */
     const KIND_SPREAD = { vase: { x: 0.6, r: 0.75, y: 0 }, bouquet: { x: 1, r: 1, y: 0 }, centerpiece: { x: 1.25, r: 1.6, y: 6 } };
+    /* 알아서 예쁘게: 역할 자리(roleSlot)를 바탕으로, 누를 때마다 둥근 돔 → 한쪽으로 흐름 → 높게 솟음을 번갈아 */
+    const SHAPES = [
+      { fx: 1, fr: 1, dy: 0, lean: 0 },          // 둥근 돔
+      { fx: 1, fr: 1, dy: 0, lean: 1 },          // 한쪽으로 흐름
+      { fx: 0.62, fr: 0.55, dy: -8, lean: 0 },   // 높게 솟음
+    ];
+    let shapeNo = -1;
+    const niceLayout = () => {
+      if (K.rule !== "stem") return WP.shuffleLayout(kind, state.b.length);
+      shapeNo = (shapeNo + 1) % SHAPES.length;
+      const sh = SHAPES[shapeNo], dir = Math.random() < 0.5 ? -1 : 1, lim = K.limits;
+      const cl = (v, [a, c]) => Math.max(a, Math.min(c, v)), jit = (a) => (Math.random() * 2 - 1) * a;
+      const seen = {};
+      return state.b.map((id) => {
+        const role = WP.material(id).role, j = (seen[role] = (seen[role] ?? -1) + 1), b = roleSlot(role, j);
+        let x = b.x * sh.fx, r = b.r * sh.fr, y = b.y;
+        if (sh.lean) { // 흐르는 쪽은 길게, 반대쪽은 짧게
+          const along = Math.sign(x) === dir;
+          x = x * (along ? 1.3 : 0.7) + dir * (role === "focal" ? 6 : 10);
+          r = r * (along ? 1.2 : 0.7) + dir * 8;
+        }
+        if (sh.dy) y += role === "focal" || role === "second" ? sh.dy - j * 3 : sh.dy * 0.3;
+        return { x: cl(x + jit(4), lim.x), y: cl(y + jit(3), lim.y), r: cl(r + jit(6), lim.r),
+          s: cl(b.s + jit(0.05), lim.s), f: Math.random() < 0.2 ? -b.f : b.f, z: b.z };
+      });
+    };
     const roleSlot = (role, j) => {
       if (K.rule !== "stem") return undefined;
       const b = ROLE_BASE[role], f = KIND_SPREAD[kind] || KIND_SPREAD.bouquet;
@@ -798,7 +824,10 @@
     $("#tools").addEventListener("click", (e) => {
       const act = e.target.closest("button")?.dataset.act;
       if (!act) return;
-      if (act === "shuffle") { state.L = WP.shuffleLayout(kind, state.b.length); lastBouquet = ""; render(true); return; }
+      if (act === "shuffle") {
+        state.L = niceLayout(); bq.classList.remove("is-anim");
+        state.L.forEach((_, i) => update(i)); renderLayers(); requestAnimationFrame(placeTag); return;
+      }
       if (act === "reset") { state.L = []; applyPicks(); lastBouquet = ""; render(true); return; }
       if (act === "clear") {
         // 실수로 지우지 않게 한 번 더 눌러야 비운다
@@ -850,7 +879,7 @@
     };
     ["#to", "#from", "#msg"].forEach((s) => $(s).addEventListener("input", sync));
 
-    let lastBouquet = "";
+    let lastBouquet = "", lastIds = [];
     function render(animate = false) {
       document.querySelectorAll(".mat").forEach((m) => {
         const n = state.b.filter((id) => id === m.dataset.id).length;
@@ -868,7 +897,19 @@
       state.L = WP.fixLayout(kind, state.b, state.L);
       const key = [kind, state.b.join(","), JSON.stringify(state.o)].join("|");
       if (key !== lastBouquet) {
+        const sameBase = lastBouquet && lastBouquet.split("|")[0] === kind && lastBouquet.split("|")[2] === JSON.stringify(state.o);
         WP.renderArrangement(bq, kind, state.b, { animate, layout: state.L, opts: state.o });
+        if (animate && sameBase) {
+          const left = {}; lastIds.forEach((id) => (left[id] = (left[id] || 0) + 1));
+          let n = 0;
+          bq.querySelectorAll(".stem").forEach((st) => {
+            const id = state.b[+st.dataset.i];
+            if (left[id]) { left[id]--; st.style.animation = "none"; } // 있던 꽃: 그대로
+            else st.style.animationDelay = n++ * 0.12 + "s";           // 새 꽃: 곧바로 피어난다
+          });
+          bq.querySelectorAll(".base, .wrap, .tie").forEach((x) => (x.style.animation = "none"));
+        }
+        lastIds = state.b.slice();
         lastBouquet = key; select(sel < state.b.length ? sel : -1);
       }
       $("#bouquet").classList.toggle("is-empty", state.b.length === 0);
