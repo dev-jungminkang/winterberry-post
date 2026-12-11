@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=33" />
+<link rel="stylesheet" href="letter.css?v=34" />
 <style>
   body { overflow: hidden; }
   body.is-open { overflow: auto; }
@@ -123,7 +123,7 @@
     for (let i = 0; i < 26; i++) { const s = document.createElement("i"); s.className = "spark"; s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%"; s.style.animationDelay = Math.random() * 3 + "s"; sp.appendChild(s); }
 
     // 링크에 편지가 없으면 예시 편지를 보여 준다
-    const SAMPLE = { v: 1, b: ["wb", "an", "hi", "eu"], p: "wine", t: "엄마", f: "막내", m: "올해도 고마웠습니다.\n시들지 않는 꽃 한 다발 보냅니다." };
+    const SAMPLE = { v: 1, b: ["wb", "an", "hi", "eu"], p: "wine", t: "지혜", f: "정민", m: "메리 크리스마스!" };
     const raw = location.hash.slice(1);
     // v1(예전 꽃다발)·v3 링크를 같은 모양으로 읽는다
     const data = WP.readLetter(raw ? WP.decode(raw) : SAMPLE);
@@ -136,6 +136,7 @@
     const to = data.t, from = data.f, msg = data.m, paper = data.p;
     if (to) { const nim = /님$/.test(to) ? to : to + "님"; $("#aTo").textContent = nim; document.title = nim + ", 꽃 편지 도착"; }
     $("#oTo").textContent = to || "You";
+    $("#oTo").classList.toggle("is-ko", /[ㄱ-ㅎ가-힣]/.test(to || ""));
     $("#oFrom").textContent = from ? "— " + from : "";
     $("#note").classList.add("paper--" + paper);
 

@@ -96,6 +96,8 @@ a { color: inherit; }
 .note::after { content: ""; position: absolute; inset: 8px; border: 1px solid currentColor; opacity: .25; border-radius: 3px; pointer-events: none; }
 .note__to { font-family: var(--script); font-size: 34px; line-height: 1.1; }
 .note__to b { font-weight: 400; }
+/* 한글 이름: 영문 필기체에 한글이 없어 손글씨체로, 크기를 맞춘다 */
+.note__to b.is-ko { font-family: var(--ko-hand); font-size: .66em; letter-spacing: .02em; }
 .note__msg { font-family: var(--ko-hand); font-size: 16px; line-height: 1.85; margin: 12px 0 16px; white-space: pre-wrap; min-height: 1.85em; }
 .note__from { font-family: var(--ko-serif); font-size: 15px; text-align: right; }
 .note__mark { position: absolute; left: 20px; bottom: 16px; width: 34px; opacity: .55; }
