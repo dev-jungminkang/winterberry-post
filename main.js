@@ -123,7 +123,7 @@
   const layoutCards = () => {
     const n = order.length;
     order.forEach((card, i) => {
-      const fromTop = n - 1 - i;
+      const fromTop = Math.min(n - 1 - i, 5); // 뒤쪽 카드는 5장 위치에 겹쳐 둔다
       const base = [-4, -13, -7, -18][fromTop % 4];
       const spread = fanned ? fromTop * 7 : 0;
       const rot = fromTop === 0 ? -4 : base - spread;
