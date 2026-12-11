@@ -14,12 +14,13 @@
     return ids.map((_, i) => {
       const d = WP.slotOf(kind, i, ids.length), l = layout[i] || {};
       return { x: clamp(l.x, lim.x, d.x), y: clamp(l.y, lim.y, d.y), r: clamp(l.r, lim.r, d.r),
-        s: clamp(l.s, lim.s, d.s), f: l.f === -1 ? -1 : 1, z: clamp(l.z, lim.z, d.z) };
+        s: clamp(l.s, lim.s, d.s), f: l.f === -1 ? -1 : 1, v: l.v === -1 ? -1 : 1, z: clamp(l.z, lim.z, d.z) };
     });
   };
   /* 링크에 담을 때는 짧은 숫자 배열로 */
-  const packLayout = (L) => L.map((l) => [Math.round(l.x), Math.round(l.y), Math.round(l.r), Math.round(l.s * 100), l.f, l.z]);
-  const unpackLayout = (a) => (Array.isArray(a) ? a.map((v) => (Array.isArray(v) ? { x: v[0], y: v[1], r: v[2], s: v[3] / 100, f: v[4], z: v[5] } : {})) : []);
+  /* 상하 반전(v)은 뒤집었을 때만 7번째 칸에 담는다 — 예전 링크는 그대로 읽힌다 */
+  const packLayout = (L) => L.map((l) => { const a = [Math.round(l.x), Math.round(l.y), Math.round(l.r), Math.round(l.s * 100), l.f, l.z]; if (l.v === -1) a.push(-1); return a; });
+  const unpackLayout = (a) => (Array.isArray(a) ? a.map((v) => (Array.isArray(v) ? { x: v[0], y: v[1], r: v[2], s: v[3] / 100, f: v[4], z: v[5], v: v[6] } : {})) : []);
 
   /* 알아서 예쁘게: 가운데를 높게, 양옆으로 부채꼴 + 약간의 흔들림 (리스는 링 위에 고르게) */
   const shuffleLayout = (kind, n) => {
@@ -47,7 +48,7 @@
   const applyStem = (img, l) => {
     img.style.setProperty("--x", l.x + "%"); img.style.setProperty("--y", l.y + "%");
     img.style.setProperty("--a", l.x + "deg"); img.style.setProperty("--rad", (RING_R * (1 + l.y / 100)).toFixed(2) + "cqw");
-    img.style.setProperty("--r", l.r + "deg"); img.style.setProperty("--s", l.s); img.style.setProperty("--fx", l.f);
+    img.style.setProperty("--r", l.r + "deg"); img.style.setProperty("--s", l.s); img.style.setProperty("--fx", l.f); img.style.setProperty("--fy", l.v === -1 ? -1 : 1);
     img.style.zIndex = l.z;
   };
 

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Pinyon+Script&family=Grandiflora+One&family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="letter.css?v=37" />
+<link rel="stylesheet" href="letter.css?v=38" />
 <style>
   main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 5vw 80px;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -263,14 +263,14 @@
   .layers[hidden] { display: none; }
   .layers__head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font: 500 11px/1 var(--sans); letter-spacing: .12em; color: rgba(244,239,230,.55); }
   .layers__head small { letter-spacing: 0; font-size: 10.5px; opacity: .7; }
-  .layers__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(244,239,230,.1); max-height: 246px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } /* 6줄까지 보이고 나머지는 패널 안에서 내린다 */
-  .layer { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 2px; border-bottom: 1px solid rgba(244,239,230,.1); cursor: pointer; color: rgba(244,239,230,.6); user-select: none; }
+  .layers__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(244,239,230,.1); max-height: 151px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } /* 5줄까지 보이고 나머지는 패널 안에서 내린다 */
+  .layer { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 2px; border-bottom: 1px solid rgba(244,239,230,.1); cursor: pointer; color: rgba(244,239,230,.6); user-select: none; }
   .layer__grip { width: 22px; text-align: center; font-size: 16px; color: rgba(244,239,230,.35); cursor: grab; touch-action: none; }
-  .layer img { width: 30px; height: 30px; object-fit: contain; opacity: .55; }
+  .layer img { width: 22px; height: 22px; object-fit: contain; opacity: .55; }
   .layer__name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; }
   .layer__name b { font-weight: 400; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
   .layer__name small { font-size: 10.5px; opacity: .55; }
-  .layer button { width: 30px; height: 30px; padding: 0; border: 0; background: none; color: rgba(244,239,230,.5); font-size: 10px; cursor: pointer; }
+  .layer button { width: 28px; height: 28px; padding: 0; border: 0; background: none; color: rgba(244,239,230,.5); font-size: 10px; cursor: pointer; }
   .layer button:disabled { opacity: .15; cursor: default; }
   .layer:hover img, .layer.is-on img { opacity: 1; }
   .layer.is-on { color: #d6dae0; }
@@ -282,6 +282,10 @@
   .flower__no, .flower[aria-pressed="true"] .flower__no { width: auto !important; height: auto !important; top: 4px !important; right: 6px !important;
     background: none !important; color: #d6dae0 !important; font: 500 12px/1 var(--sans) !important; letter-spacing: .02em; }
   .qty button { color: rgba(244,239,230,.7) !important; }
+
+  .tools__flip { display: inline-flex !important; align-items: center; gap: 4px; width: auto !important; padding: 0 6px !important; font-size: 12px !important; }
+  .tools__flip i { font-style: normal; font-size: 14px; }
+  .layer__name b { font-size: 12px !important; }
 </style>
 </head>
 <body>
@@ -344,7 +348,8 @@
           <div class="tools__sel" id="toolsSel">
             <button type="button" data-act="left" aria-label="왼쪽으로 기울이기">⟲</button>
             <button type="button" data-act="right" aria-label="오른쪽으로 기울이기">⟳</button>
-            <button type="button" data-act="flip" aria-label="좌우 뒤집기">⇋</button>
+            <button type="button" class="tools__flip" data-act="flip" aria-label="좌우 반전" title="좌우 반전"><i>⇋</i></button>
+            <button type="button" class="tools__flip" data-act="vflip" aria-label="상하 반전" title="상하 반전"><i>⇅</i></button>
             <button type="button" data-act="front">맨 앞</button>
             <button type="button" data-act="back">맨 뒤</button>
             <button type="button" class="tools__del" data-act="remove" aria-label="고른 소재 빼기">−</button>
@@ -391,7 +396,7 @@
 
   <script src="js/materials.js?v=32"></script>
   <script src="js/kinds.js?v=34"></script>
-  <script src="js/arrange.js?v=33"></script>
+  <script src="js/arrange.js?v=34"></script>
   <script src="js/link.js?v=32"></script>
   <script src="js/info.js?v=41"></script>
   <script>
@@ -438,31 +443,37 @@
     };
     /* 작품마다 퍼지는 정도: 화병은 좁고 곧게, 화분은 넓고 낮게 */
     const KIND_SPREAD = { vase: { x: 0.6, r: 0.75, y: 0 }, bouquet: { x: 1, r: 1, y: 0 }, centerpiece: { x: 1.25, r: 1.6, y: 6 } };
-    /* 알아서 예쁘게: 역할 자리(roleSlot)를 바탕으로, 누를 때마다 둥근 돔 → 한쪽으로 흐름 → 높게 솟음을 번갈아 */
-    const SHAPES = [
-      { fx: 1, fr: 1, dy: 0, lean: 0 },          // 둥근 돔
-      { fx: 1, fr: 1, dy: 0, lean: 1 },          // 한쪽으로 흐름
-      { fx: 0.62, fr: 0.55, dy: -8, lean: 0 },   // 높게 솟음
-    ];
+    /* 알아서 예쁘게: 부채꼴 돔 위에 자리를 고르게 나누고, 가운데 자리부터 메인 → 서브 → 포인트 → 필러 → 그린 순으로 앉힌다.
+       누를 때마다 둥근 돔과 한쪽으로 살짝 흐르는 모양을 번갈아, 같은 역할 안에서는 자리를 섞는다 */
+    const CENTRAL = { focal: 0, second: 1, accent: 2, filler: 3, green: 4 };
+    const ROLE_LOOK = { // y: 높이(음수가 위), s: 크기, z: 층
+      focal:  { y: -6, s: 1.0,  z: 12 },
+      second: { y: -2, s: 0.9,  z: 9 },
+      accent: { y: 10, s: 0.78, z: 14 },
+      filler: { y: 0,  s: 0.82, z: 7 },
+      green:  { y: 4,  s: 1.0,  z: 3 },
+    };
     let shapeNo = -1;
     const niceLayout = () => {
       if (K.rule !== "stem") return WP.shuffleLayout(kind, state.b.length);
-      shapeNo = (shapeNo + 1) % SHAPES.length;
-      const sh = SHAPES[shapeNo], dir = Math.random() < 0.5 ? -1 : 1, lim = K.limits;
+      shapeNo = (shapeNo + 1) % 2;
+      const n = state.b.length, lim = K.limits, f = KIND_SPREAD[kind] || KIND_SPREAD.bouquet;
       const cl = (v, [a, c]) => Math.max(a, Math.min(c, v)), jit = (a) => (Math.random() * 2 - 1) * a;
-      const seen = {};
-      return state.b.map((id) => {
-        const role = WP.material(id).role, j = (seen[role] = (seen[role] ?? -1) + 1), b = roleSlot(role, j);
-        let x = b.x * sh.fx, r = b.r * sh.fr, y = b.y;
-        if (sh.lean) { // 흐르는 쪽은 길게, 반대쪽은 짧게
-          const along = Math.sign(x) === dir;
-          x = x * (along ? 1.3 : 0.7) + dir * (role === "focal" ? 6 : 10);
-          r = r * (along ? 1.2 : 0.7) + dir * 8;
-        }
-        if (sh.dy) y += role === "focal" || role === "second" ? sh.dy - j * 3 : sh.dy * 0.3;
-        return { x: cl(x + jit(4), lim.x), y: cl(y + jit(3), lim.y), r: cl(r + jit(6), lim.r),
-          s: cl(b.s + jit(0.05), lim.s), f: Math.random() < 0.2 ? -b.f : b.f, z: b.z };
+      const lean = shapeNo === 1 ? (Math.random() < 0.5 ? -1 : 1) * 0.28 : 0;
+      // 자리: -1(왼쪽 끝) ~ 1(오른쪽 끝), 가운데에 가까운 자리부터
+      const slots = [...Array(n).keys()].map((k) => (n === 1 ? 0 : -1 + (2 * (k + 0.5)) / n)).sort((a, b) => Math.abs(a) - Math.abs(b));
+      const order = state.b.map((id, i) => ({ i, c: CENTRAL[WP.material(id).role] ?? 3, rnd: Math.random() }))
+        .sort((a, b) => a.c - b.c || a.rnd - b.rnd);
+      const W = Math.min(44, 12 + n * 2.6) * f.x, R = 40 * f.r, D = 14;
+      const L = [];
+      order.forEach(({ i }, k) => {
+        const role = WP.material(state.b[i]).role, look = ROLE_LOOK[role] || ROLE_LOOK.filler;
+        const t = cl(slots[k] * (1 - Math.abs(lean)) + lean, [-1, 1]);
+        L[i] = { x: cl(t * W + jit(3), lim.x), y: cl(t * t * D + look.y + f.y + jit(2), lim.y), r: cl(t * R + jit(5), lim.r),
+          s: cl(look.s + jit(0.04), lim.s), f: t > 0.05 ? -1 : t < -0.05 ? 1 : (Math.random() < 0.5 ? 1 : -1), v: 1,
+          z: look.z + (Math.random() < 0.5 ? 1 : 0) };
       });
+      return L;
     };
     const roleSlot = (role, j) => {
       if (K.rule !== "stem") return undefined;
@@ -858,6 +869,7 @@
       if (act === "right") l.r = Math.min(lim.r[1], l.r + 5);
       if (act === "straight") l.r = 0;
       if (act === "flip") l.f = l.f === -1 ? 1 : -1;
+      if (act === "vflip") l.v = l.v === -1 ? 1 : -1;
       if (act === "front") l.z = Math.min(lim.z[1], Math.max(...state.L.map((x) => x.z)) + 1);
       if (act === "back") {
         const others = state.L.filter((x) => x !== l).map((x) => x.z);
