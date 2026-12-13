@@ -136,7 +136,9 @@ section { position: relative; }
 .sub-ko { font-family: var(--ko-serif); font-weight: 300; color: rgba(244,239,230,0.78); text-align: center; font-size: clamp(18px, 1.35vw, 26px); letter-spacing: -0.01em; }
 
 /* ───────── 1. 첫 화면 ───────── */
-.hero { height: 100vh; min-height: 640px; display: grid; place-content: center; justify-items: center; gap: 28px; z-index: 3; }
+/* 위쪽 고정 바(가운데 회전 로고) 높이만큼 비워 두고 그 아래에서 가운데 정렬: 창이 낮아도 D-day 문구가 로고 밑으로 들어가지 않는다 */
+.hero { --bar: calc(clamp(104px, 6.8vw, 152px) + 40px);
+  min-height: max(100vh, 640px); padding: var(--bar) 0 48px; display: grid; place-content: center; justify-items: center; gap: 28px; z-index: 3; }
 .hero__logo { width: min(58vw, 1200px); filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6)); }
 .hero__tag { font-size: clamp(12px, 0.78vw, 17px); letter-spacing: 0.06em; line-height: 1.5; text-align: center; transition-delay: 0.2s; }
 .float { position: absolute; will-change: transform; }
@@ -327,6 +329,7 @@ section { position: relative; }
   .vine--sub { width: 30vw; }
 
   /* 첫 화면 */
+  .hero { --bar: 104px; }
   .hero__logo { width: 84vw; }
   .hero__tag { font-size: 11px; }
 
@@ -504,6 +507,10 @@ section { position: relative; }
 
 /* ── 배경 면 없음 ── */
 .pill:not(.pill--solid), .menu a, .glass, .arrow, .dots, .sub-box, .dday, .how__steps li, .cards .hint, .sub-box input { background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+/* D-day: 실버, 크게 */
+.dday { padding: 4px 0; font: 500 clamp(15px, 1.45vw, 21px)/1.2 var(--sans); letter-spacing: .32em; color: #e4e7ec;
+  text-shadow: 0 0 18px rgba(228,231,236,.28), 0 1px 0 rgba(255,255,255,.25); }
+@media (max-width: 760px) { .dday { font-size: 14px; letter-spacing: .28em; } }
 .menu { background: rgba(0,0,0,.92); }
 
 /* 소재 도감 묶음 탭: 글자만, 고른 묶음은 밝게 */
