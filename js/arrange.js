@@ -152,7 +152,7 @@
       img.alt = f.ko; img.dataset.i = i;
       if (f.k) img.style.setProperty("--k", f.k); // 소재 고유 크기(리본 매듭처럼 그림이 꽃보다 큰 것)
       // 줄기가 긴(세로로 긴) 이미지는 꽃 머리가 다른 꽃과 비슷한 높이에 오도록 그만큼 내려 꽂는다
-      if (K.rule !== "ring") {
+      if (K.rule !== "ring" && !f.hang) { // 늘어지는 리본은 매듭이 위에 있으니 내려 꽂지 않는다
         const lift = () => { const k = img.naturalHeight / img.naturalWidth; if (k > 1.1) img.style.setProperty("--lift", ((1 - 1 / k) * 85).toFixed(1) + "%"); };
         img.complete ? lift() : img.addEventListener("load", lift, { once: true });
       }

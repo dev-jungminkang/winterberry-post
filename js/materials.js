@@ -65,6 +65,12 @@
     /* 리본 매듭: 꽃처럼 개수를 늘리고 하나씩 옮긴다(묶음 리본과는 따로) */
     m("rv", "velvet-bow", "벨벳 리본", "deco", { k: 0.5 }),
     m("rk", "tartan-bow", "체크 리본", "deco", { k: 0.5 }),
+    /* 늘어지는 벨벳 롱 리본: 어느 작품에서든 꽃처럼 골라 놓는다 */
+    m("lw", "streamer-burgundy", "버건디 롱 리본", "deco", { k: 0.3, hang: true }),
+    m("lr", "streamer-red", "레드 롱 리본", "deco", { k: 0.3, hang: true }),
+    m("lk", "streamer-black", "블랙 롱 리본", "deco", { k: 0.3, hang: true }),
+    m("li", "streamer-white", "화이트 롱 리본", "deco", { k: 0.3, hang: true }),
+    m("ls", "streamer-silver", "실버 롱 리본", "deco", { k: 0.3, hang: true }),
     m("gp", "gold-pinecones", "금은 솔방울", "deco"),
     /* 센터피스 1차 추가 */
     m("sx", "smilax", "스마일락스", "green"),
@@ -121,7 +127,7 @@
     // 흰 잔꽃 → 분홍·빨강 → 밀
     filler: ["bb", "rf", "wx", "bt", "co", "sr", "gm", "wh"],
     // 리본 매듭(찾기 쉽게 맨 앞) → 열매 → 과일 → 솔방울·말린 소재 → 장식
-    accent: ["rv", "rk", "wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
+    accent: ["rv", "rk", "lw", "lr", "lk", "li", "ls", "wb", "na", "rh", "py", "mg", "ca", "pg", "or", "pc", "gp", "sb", "lo", "ac", "ci", "sa", "om", "gs", "sn", "cd", "cc", "gi", "gb", "st"],
   };
 
   Object.assign(WP, { V, MATERIALS, CATS, ROLES, SHOW_ORDER, material, materialsFor });
